@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RobotixFunnel Architecture Preview</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            padding: 20px;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            color: #333;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+
+        .mermaid {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin: 20px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>RobotixFunnel System Architecture</h1>
+
+    <p><em>Generated Preview for architecture.md</em></p>
+
+    <h2>Architecture Diagram</h2>
+
+    <div class="mermaid">
+        graph TD
+        subgraph CDNLayer ["CDN (cdn.mypni.com - Cloudflare)"]
+        CDN["CDN / Reverse Proxy"]
+        end
+
+        subgraph ClientLayer ["Client Layer"]
+        Storefront["Storefront (Next.js 15) :8000"]
+        Admin["Admin Panel (Next.js 16) :3001"]
+        Dashboard["Warehouse Dashboard :4000"]
+        end
+
+        subgraph CoreServices ["Core Services"]
+        PlatformBackend["Platform Backend (Current) :9000"]
+        BackendV2["Backend v2 - WIP (Fastify + Drizzle)"]
+        Orchestrator["Warehouse Orchestrator (Express + Gemini AI) :4000"]
+        end
+
+        subgraph DataLayer ["Data Layer"]
+        DB[("PostgreSQL (robotixfunnel)")]
+        Cache[("Redis")]
+        end
+
+        subgraph PlannedInfrastructure ["Planned Infrastructure (Not Active)"]
+        IsaacSim["NVIDIA Isaac Sim (Vultr Cloud GPU)"]
+        end
+
+        CDN --> Storefront
+        CDN --> Admin
+
+        Storefront -- "REST API" --> PlatformBackend
+        Admin -- "REST API (via /api/platform proxy)" --> PlatformBackend
+
+        PlatformBackend -- "SQL" --> DB
+        PlatformBackend -- "Cache" --> Cache
+
+        Orchestrator -- "WebSockets" --> Dashboard
+        Orchestrator -- "REST/Webhooks" --> PlatformBackend
+
+        IsaacSim -. "Python API (planned)" .-> Orchestrator
+    </div>
+
+    <h2>Component Overview</h2>
+
+    <h3>1. Storefront (<code>nextjs-storefront</code>)</h3>
+    <ul>
+        <li><strong>Port</strong>: 8000</li>
+        <li><strong>Tech</strong>: Next.js 15, React, Tailwind CSS</li>
+        <li><strong>Purpose</strong>: Public-facing e-commerce site.</li>
+    </ul>
+
+    <h3>2. Admin Panel (<code>Admin01</code>)</h3>
+    <ul>
+        <li><strong>Port</strong>: 3001</li>
+        <li><strong>Tech</strong>: Next.js 16</li>
+        <li><strong>Purpose</strong>: Store management interface. API proxied through <code>/api/platform</code>.</li>
+    </ul>
+
+    <h3>3. Platform Backend (<code>platform-backend</code>)</h3>
+    <ul>
+        <li><strong>Port</strong>: 9000</li>
+        <li><strong>Tech</strong>: Platform Backend (Node.js)</li>
+        <li><strong>Purpose</strong>: Headless commerce engine (Orders, Products, Payments).</li>
+    </ul>
+
+    <h3>4. Warehouse Orchestrator (<code>warehouse-orchestrator</code>)</h3>
+    <ul>
+        <li><strong>Port</strong>: 4000</li>
+        <li><strong>Tech</strong>: Express.js, Socket.IO</li>
+        <li><strong>Purpose</strong>: Warehouse logic, robot pathfinding, and status updates.</li>
+    </ul>
+
+    <h3>5. Backend v2 (<code>backend-v2</code>) — WIP</h3>
+    <ul>
+        <li><strong>Tech</strong>: Fastify 5, Drizzle ORM, TypeScript</li>
+        <li><strong>Purpose</strong>: Modern replacement for Platform Backend (in progress, not yet active).</li>
+    </ul>
+
+    <h3>6. Warehouse Digital Twin — PLANNED (Not Active)</h3>
+    <ul>
+        <li><strong>Host</strong>: Vultr Cloud GPU (planned)</li>
+        <li><strong>Tech</strong>: NVIDIA Omniverse / Isaac Sim</li>
+        <li><strong>Purpose</strong>: Photorealistic 3D physics simulation of the warehouse (not yet deployed).</li>
+    </ul>
+
+    <hr>
+
+    <h2>Key Terminology</h2>
+
+    <h3>Query Curious</h3>
+    <p>The <strong>creator/author</strong> of the project.</p>
+
+    <h3>RobotixFunnel</h3>
+    <p>The <strong>project name</strong> (Carpathian Commerce).</p>
+
+    <h3>Platform Backend</h3>
+    <p>The <strong>core e-commerce engine</strong> that handles logic like carts, orders, and products, replacing custom
+        backend code.</p>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    </script>
+
+</body>
+html

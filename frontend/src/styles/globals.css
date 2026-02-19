@@ -1,0 +1,288 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+/* ============================================
+   TEMA STAȚII INFOTRAFIC - MAGAZIN ELECTRONICE
+   Design modern, impact vizual, ușor de utilizat
+   ============================================ */
+
+:root {
+  /* Clay Theme Variables */
+  --bg-clay: #f2f5f7;
+  --text-primary: #2d3748;
+  --text-secondary: #718096;
+
+  /* Shadows */
+  --shadow-clay: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+  --shadow-clay-hover: 12px 12px 20px #d1d9e6, -12px -12px 20px #ffffff;
+  --shadow-inner: inset 5px 5px 10px #d1d9e6, inset -5px -5px 10px #ffffff;
+}
+
+/* Body base styles */
+body {
+  background-color: var(--bg-clay);
+  color: var(--text-primary);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer components {
+  .content-container {
+    @apply max-w-[1440px] w-full mx-auto px-4 small:px-6;
+  }
+
+  /* Clay Button Primary */
+  .btn-primary {
+    @apply px-6 py-3 bg-clay-bg text-clay-text-primary font-semibold rounded-2xl shadow-clay-button hover:shadow-clay-card hover:-translate-y-0.5 active:shadow-clay-button-active active:translate-y-0 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-accent-400;
+  }
+
+  /* Clay Button Secondary */
+  .btn-secondary {
+    @apply px-6 py-3 bg-white text-clay-text-primary font-semibold rounded-2xl shadow-clay-button hover:shadow-clay-card active:shadow-clay-button-active transition-all duration-300 ease-in-out;
+  }
+
+  /* Premium Glass Panel */
+  .glass-panel {
+    @apply bg-white/60 backdrop-blur-xl border border-white/40 shadow-glass-float rounded-3xl;
+  }
+
+  .glass-panel-light {
+    @apply bg-white/80 backdrop-blur-md border border-white/50 shadow-lg rounded-2xl;
+  }
+
+  /* Clay Card */
+  .product-card {
+    @apply bg-clay-card rounded-[32px] overflow-hidden shadow-clay-card border-none text-clay-text-primary transition-all duration-500 ease-in-out hover:-translate-y-2 hover:shadow-xl;
+  }
+
+  /* Badge-uri */
+  .badge {
+    @apply px-3 py-1 text-xs font-bold uppercase rounded-full shadow-inner;
+  }
+
+  .badge-sale {
+    @apply bg-red-100 text-red-600;
+  }
+
+  .badge-new {
+    @apply bg-purple-100 text-purple-600;
+  }
+
+  /* Inputs */
+  .input-dark {
+    @apply w-full px-4 py-3 bg-clay-bg border-none rounded-2xl text-clay-text-primary placeholder-clay-text-secondary shadow-inner focus:outline-none focus:ring-2 focus:ring-accent-200 transition-all duration-300;
+  }
+
+  /* Header Glass */
+  .header-dark {
+    @apply bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-sm;
+  }
+
+  /* Footer */
+  .footer-dark {
+    @apply bg-clay-bg border-t border-clay-border text-clay-text-secondary;
+  }
+
+  /* Navigation */
+  .nav-link {
+    @apply text-clay-text-secondary hover:text-clay-text-primary transition-colors duration-300 font-medium;
+  }
+
+  /* Typography Utilities */
+  .text-xsmall-regular {
+    @apply text-[10px] leading-4 font-normal;
+  }
+
+  .text-small-regular {
+    @apply text-xs leading-5 font-normal;
+  }
+
+  .text-small-semi {
+    @apply text-xs leading-5 font-semibold;
+  }
+
+  .text-base-regular {
+    @apply text-sm leading-6 font-normal;
+  }
+
+  .text-base-semi {
+    @apply text-sm leading-6 font-semibold;
+  }
+
+  .text-large-regular {
+    @apply text-base leading-6 font-normal;
+  }
+
+  .text-large-semi {
+    @apply text-base leading-6 font-semibold;
+  }
+
+  .text-xl-regular {
+    @apply text-2xl leading-[36px] font-normal;
+  }
+
+  .text-xl-semi {
+    @apply text-2xl leading-[36px] font-semibold;
+  }
+
+  .text-2xl-regular {
+    @apply text-[30px] leading-[48px] font-normal;
+  }
+
+  .text-2xl-semi {
+    @apply text-[30px] leading-[48px] font-semibold;
+  }
+
+  .text-3xl-regular {
+    @apply text-[32px] leading-[44px] font-normal;
+  }
+
+  .text-3xl-semi {
+    @apply text-[32px] leading-[44px] font-semibold;
+  }
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-dark-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-dark-500;
+}
+
+/* Radio signal animation for hero */
+@keyframes radio-signal {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.radio-signal {
+  animation: radio-signal 2s ease-in-out infinite;
+}
+
+/* ============================================
+   UI OVERRIDES - Dark Theme
+   ============================================ */
+
+/* Override Container backgrounds */
+[class*="bg-ui-bg"],
+.bg-ui-bg-base,
+.bg-ui-bg-subtle,
+.bg-ui-bg-field,
+.bg-ui-bg-field-hover {
+  background-color: #1e293b !important;
+  /* dark-700 */
+}
+
+/* Override UI text colors */
+.text-ui-fg-base,
+.text-ui-fg-subtle,
+.text-ui-fg-muted {
+  color: #e2e8f0 !important;
+  /* dark-200 */
+}
+
+/* Override UI borders */
+.border-ui-border-base,
+.border-ui-border-strong {
+  border-color: #334155 !important;
+  /* dark-600 */
+}
+
+/* Override UI Container component */
+[data-slot="container"],
+div[class*="rounded"][class*="bg-ui"] {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+/* Stripe card input dark theme */
+.StripeElement {
+  background-color: #1e293b !important;
+  border: 1px solid #334155 !important;
+  padding: 12px !important;
+  border-radius: 8px !important;
+}
+
+.StripeElement--focus {
+  border-color: #f97316 !important;
+  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.2) !important;
+}
+
+/* Radio buttons in checkout */
+[data-headlessui-state] {
+  background-color: transparent !important;
+}
+
+/* Payment container overrides */
+.border-ui-border-interactive {
+  border-color: #f97316 !important;
+}
+
+/* Headless UI radio options */
+[role="radio"] {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+[role="radio"][data-checked="true"],
+[role="radio"][aria-checked="true"] {
+  border-color: #f97316 !important;
+}
+
+/* Specs Description Tables */
+.specs-description table.specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+.specs-description table.specs-table tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.specs-description table.specs-table tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.specs-description table.specs-table td {
+  padding: 0.75rem 1rem;
+}
+
+.specs-description table.specs-table td:first-child {
+  color: rgba(255, 255, 255, 0.6);
+  width: 40%;
+}
+
+.specs-description table.specs-table td:last-child {
+  color: #fff;
+  font-weight: 500;
+}
+
+.specs-description h3 {
+  color: #fff;
+  font-size: 1.1rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid rgba(96, 165, 250, 0.3);
+}
