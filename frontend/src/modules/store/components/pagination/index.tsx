@@ -40,7 +40,7 @@ export function Pagination({
         "min-w-[40px] h-10 rounded-lg font-medium transition-all duration-200",
         isCurrent 
           ? "bg-primary-500 text-white shadow-lg shadow-primary-500/30" 
-          : "bg-dark-800 text-dark-300 hover:bg-dark-700 hover:text-white border border-dark-700"
+          : "bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-700 hover:text-neutral-900 dark:hover:text-white border border-neutral-200 dark:border-neutral-700"
       )}
       disabled={isCurrent}
       onClick={() => handlePageChange(p)}
@@ -53,7 +53,7 @@ export function Pagination({
   const renderEllipsis = (key: string) => (
     <span
       key={key}
-      className="min-w-[40px] h-10 flex items-center justify-center text-dark-500"
+      className="min-w-[40px] h-10 flex items-center justify-center text-neutral-500 dark:text-neutral-400"
     >
       ...
     </span>
@@ -112,7 +112,7 @@ export function Pagination({
   // Render the component
   return (
     <div className="flex justify-center w-full mt-12">
-      <div className="flex gap-2 items-center bg-dark-800/50 p-2 rounded-xl border border-dark-700" data-testid={dataTestid}>
+      <div className="flex gap-2 items-center bg-neutral-50 dark:bg-neutral-900 p-2 rounded-xl border border-neutral-200 dark:border-neutral-800" data-testid={dataTestid}>
         {/* Previous Button */}
         <button
           onClick={() => handlePageChange(page - 1)}

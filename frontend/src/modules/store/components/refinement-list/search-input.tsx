@@ -53,10 +53,10 @@ const SearchInput = ({ initialValue = "" }: SearchInputProps) => {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Search products..."
-          className="w-full px-4 py-3 pl-11 bg-dark-700 border border-dark-600 rounded-lg text-white placeholder-dark-400 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-colors"
+          className="w-full px-4 py-3 pl-11 bg-surface-dark dark:bg-surface-dark-dark border border-border dark:border-border-dark rounded-lg text-text-primary dark:text-text-inverse placeholder-text-secondary dark:placeholder-text-tertiary focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-colors"
         />
         <svg 
-          className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-dark-400"
+          className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-500 dark:text-neutral-400"
           fill="none" 
           stroke="currentColor" 
           viewBox="0 0 24 24"
@@ -68,9 +68,9 @@ const SearchInput = ({ initialValue = "" }: SearchInputProps) => {
           <button
             type="button"
             onClick={handleClear}
-            className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-dark-600 rounded-full transition-colors"
+            className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-neutral-200 dark:hover:bg-neutral-700 rounded-full transition-colors"
           >
-            <svg className="w-4 h-4 text-dark-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 text-neutral-500 dark:text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>

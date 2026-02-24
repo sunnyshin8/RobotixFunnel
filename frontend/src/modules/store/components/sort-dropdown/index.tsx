@@ -52,14 +52,14 @@ const SortDropdown = ({ sortBy }: SortDropdownProps) => {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-4 py-2.5 bg-dark-800 border border-dark-700 rounded-xl text-white hover:border-primary-500 transition-all min-w-[200px] justify-between"
+        className="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl text-neutral-900 dark:text-white hover:border-primary-500 transition-all min-w-[200px] justify-between"
       >
         <span className="flex items-center gap-2">
           <span>{currentOption.icon}</span>
           <span className="text-sm font-medium">{currentOption.label}</span>
         </span>
         <svg
-          className={`w-4 h-4 text-dark-400 transition-transform ${isOpen ? "rotate-180" : ""}`}
+          className={`w-4 h-4 text-neutral-500 dark:text-neutral-400 transition-transform ${isOpen ? "rotate-180" : ""}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -69,7 +69,7 @@ const SortDropdown = ({ sortBy }: SortDropdownProps) => {
       </button>
 
       {isOpen && (
-        <div className="absolute top-full left-0 mt-2 w-full bg-dark-800 border border-dark-700 rounded-xl shadow-xl z-50 overflow-hidden">
+        <div className="absolute top-full left-0 mt-2 w-full bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-md z-50 overflow-hidden">
           {sortOptions.map((option) => (
             <button
               key={option.value}
@@ -77,7 +77,7 @@ const SortDropdown = ({ sortBy }: SortDropdownProps) => {
               className={`w-full flex items-center gap-3 px-4 py-3 text-sm transition-colors ${
                 sortBy === option.value
                   ? "bg-primary-500/20 text-primary-400"
-                  : "text-dark-300 hover:bg-dark-700 hover:text-white"
+                  : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-700 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
               <span>{option.icon}</span>

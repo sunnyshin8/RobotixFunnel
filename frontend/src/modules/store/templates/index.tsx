@@ -54,10 +54,10 @@ const StoreTemplate = async ({
                 name="q"
                 defaultValue={searchQuery}
                 placeholder="Search products..."
-                className="w-full px-6 py-4 pl-14 bg-dark-800 border border-dark-700 rounded-2xl text-white placeholder-dark-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 text-lg shadow-xl"
+                className="w-full px-6 py-4 pl-14 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-lg"
               />
               <svg 
-                className="absolute left-5 top-1/2 -translate-y-1/2 w-6 h-6 text-dark-400"
+                className="absolute left-5 top-1/2 -translate-y-1/2 w-6 h-6 text-neutral-500 dark:text-neutral-400"
                 fill="none" 
                 stroke="currentColor" 
                 viewBox="0 0 24 24"
@@ -75,18 +75,20 @@ const StoreTemplate = async ({
         </div>
       </div>
 
-      <div className="flex flex-col small:flex-row small:items-start gap-6">
-        {/* Filters Sidebar - Simplified */}
-        <AdvancedFilters 
-          sortBy={sort} 
-          searchQuery={searchQuery}
-          categories={mappedCategories}
-          brands={brands}
-          products={[]}
-        />
+      <div className="flex flex-col small:flex-row small:items-start gap-6 relative">
+        {/* Filters Sidebar - With high z-index */}
+        <div className="relative z-30">
+          <AdvancedFilters 
+            sortBy={sort} 
+            searchQuery={searchQuery}
+            categories={mappedCategories}
+            brands={brands}
+            products={[]}
+          />
+        </div>
         
         {/* Products Section */}
-        <div className="flex-1 w-full">
+        <div className="flex-1 w-full relative z-10">
           {/* Title + Sort Dropdown */}
           <div className="flex flex-col small:flex-row small:items-center small:justify-between gap-4 mb-6">
             <div>
@@ -94,7 +96,7 @@ const StoreTemplate = async ({
                 <span className="w-1.5 h-7 bg-primary-500 rounded-full"></span>
                 {brand ? `${brand} Products` : searchQuery ? `Results for "${searchQuery}"` : "All Products"}
               </h1>
-              <p className="text-dark-400 mt-1 text-sm">
+              <p className="text-neutral-600 dark:text-neutral-400 mt-1 text-sm">
                 {brand
                   ? `All products from the brand ${brand}`
                   : searchQuery 
@@ -106,7 +108,7 @@ const StoreTemplate = async ({
             
             {/* Sort Dropdown */}
             <div className="flex items-center gap-3">
-              <span className="text-dark-400 text-sm hidden small:inline">Sort:</span>
+              <span className="text-neutral-600 dark:text-neutral-400 text-sm hidden small:inline">Sort:</span>
               <SortDropdown sortBy={sort} />
             </div>
           </div>

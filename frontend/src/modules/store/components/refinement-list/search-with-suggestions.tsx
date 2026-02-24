@@ -105,14 +105,14 @@ const SearchWithSuggestions = ({ initialValue = "", allProducts = [], isTopSearc
             onFocus={() => setShowSuggestions(true)}
             placeholder={isTopSearch ? "Search all products..." : "Search products..."}
             className={isTopSearch 
-              ? "w-full px-6 py-4 pl-14 bg-dark-800 border border-dark-700 rounded-2xl text-white placeholder-dark-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 text-lg shadow-xl"
-              : "w-full px-4 py-3 pl-11 bg-dark-700 border border-dark-600 rounded-lg text-white placeholder-dark-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all"
+              ? "w-full px-6 py-4 pl-14 bg-surface-card dark:bg-surface-card-dark border border-border dark:border-border-dark rounded-2xl text-text-primary dark:text-text-inverse placeholder-text-secondary dark:placeholder-text-tertiary focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 text-lg shadow-xl"
+              : "w-full px-4 py-3 pl-11 bg-surface-dark dark:bg-surface-dark-dark border border-border dark:border-border-dark rounded-lg text-text-primary dark:text-text-inverse placeholder-text-secondary dark:placeholder-text-tertiary focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all"
             }
           />
           <svg 
             className={isTopSearch 
-              ? "absolute left-5 top-1/2 -translate-y-1/2 w-6 h-6 text-dark-400"
-              : "absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-dark-400"
+              ? "absolute left-5 top-1/2 -translate-y-1/2 w-6 h-6 text-text-secondary dark:text-text-tertiary"
+              : "absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary dark:text-text-tertiary"
             }
             fill="none" 
             stroke="currentColor" 
@@ -126,11 +126,11 @@ const SearchWithSuggestions = ({ initialValue = "", allProducts = [], isTopSearc
               type="button"
               onClick={handleClear}
               className={isTopSearch
-                ? "absolute right-24 top-1/2 -translate-y-1/2 p-1 hover:bg-dark-700 rounded-full transition-colors"
-                : "absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-dark-600 rounded-full transition-colors"
+                ? "absolute right-24 top-1/2 -translate-y-1/2 p-1 hover:bg-surface-dark dark:hover:bg-surface-darker rounded-full transition-colors"
+                : "absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-surface-dark dark:hover:bg-surface-darker rounded-full transition-colors"
               }
             >
-              <svg className="w-4 h-4 text-dark-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 text-text-secondary dark:text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
@@ -161,7 +161,7 @@ const SearchWithSuggestions = ({ initialValue = "", allProducts = [], isTopSearc
 
       {/* Suggestions Dropdown */}
       {showSuggestions && value.trim().length >= 2 && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-dark-800 border border-dark-600 rounded-xl shadow-xl overflow-hidden z-50">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-surface-card dark:bg-surface-card-dark border border-border dark:border-border-dark rounded-xl shadow-xl overflow-hidden z-50">
           {isLoading ? (
             <div className="p-4 text-center text-dark-400">
               <svg className="animate-spin h-5 w-5 mx-auto" fill="none" viewBox="0 0 24 24">

@@ -45,6 +45,7 @@ logs/
 # Editor directories and files
 .idea/
 .vscode/
+.history/
 *.suo
 *.ntvs
 *.njsproj
@@ -83,3 +84,10 @@ logs/
 # Uploads
 uploads/
 **/uploads/
+
+# Database setup scripts with hardcoded credentials
+create-db.mjs
+run-migration.mjs
+seeddb.mjs
+test-db.js
+*.mjs.bak

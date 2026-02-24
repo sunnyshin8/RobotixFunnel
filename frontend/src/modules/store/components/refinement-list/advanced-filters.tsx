@@ -267,7 +267,7 @@ const AdvancedFilters = ({
   // Brand Logo component with fallback
   const BrandLogo = ({ brandName }: { brandName: string }) => {
     const slug = getBrandSlug(brandName)
-    const colors = BRAND_COLORS[slug] || { text: "text-dark-400", bg: "bg-dark-600" }
+    const colors = BRAND_COLORS[slug] || { text: "text-neutral-600 dark:text-neutral-400", bg: "bg-neutral-200 dark:bg-neutral-800" }
     
     if (logoErrors.has(slug)) {
       // Fallback to text
@@ -296,21 +296,21 @@ const AdvancedFilters = ({
 
   // Filter content component to reuse in both mobile and desktop
   const FilterContent = ({ isMobile = false }: { isMobile?: boolean }) => (
-    <div className={clx("p-4 space-y-6", isMobile ? "pb-24" : "max-h-[calc(100vh-200px)]", "overflow-y-auto")}>
+    <div className={clx("p-4 space-y-6", isMobile ? "pb-24" : "max-h-[calc(100vh-200px)]", "overflow-y-auto relative z-10")}>
       {/* Search */}
       <div>
-        <h3 className="text-xs font-semibold text-dark-400 uppercase tracking-wider mb-3">Search</h3>
+        <h3 className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-3">Search</h3>
         <SearchWithSuggestions initialValue={searchQuery} allProducts={products} />
       </div>
 
       {/* Divider */}
-      <div className="h-px bg-dark-700"></div>
+      <div className="h-px bg-neutral-200 dark:bg-neutral-800"></div>
 
       {/* Sort */}
       <SortProducts sortBy={sortBy} setQueryParams={setQueryParams} data-testid={dataTestId} />
 
       {/* Divider */}
-      <div className="h-px bg-dark-700"></div>
+      <div className="h-px bg-neutral-200 dark:bg-neutral-800"></div>
 
       {/* Categories - Grouped by Parent */}
       <div>
@@ -318,14 +318,14 @@ const AdvancedFilters = ({
           onClick={() => toggleSection('categories')}
           className="flex items-center justify-between w-full mb-3"
         >
-          <h3 className="text-xs font-semibold text-dark-400 uppercase tracking-wider flex items-center gap-2">
+          <h3 className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider flex items-center gap-2">
             Categories
-            <span className="text-[10px] text-dark-500 font-normal">
+            <span className="text-[10px] text-neutral-500 dark:text-neutral-500 font-normal">
               ({parentCategories.length} categories)
             </span>
           </h3>
           <svg 
-            className={clx("w-4 h-4 text-dark-500 transition-transform", sectionsOpen.categories && "rotate-180")}
+            className={clx("w-4 h-4 text-neutral-500 dark:text-neutral-500 transition-transform", sectionsOpen.categories && "rotate-180")}
             fill="none" 
             stroke="currentColor" 
             viewBox="0 0 24 24"
@@ -347,10 +347,10 @@ const AdvancedFilters = ({
                     {hasChildren && (
                       <button
                         onClick={() => toggleCategoryExpand(category.id)}
-                        className="p-1 mr-1 rounded hover:bg-dark-700 transition-colors"
+                        className="p-1 mr-1 rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
                       >
                         <svg 
-                          className={clx("w-3 h-3 text-dark-500 transition-transform", isExpanded && "rotate-90")}
+                          className={clx("w-3 h-3 text-neutral-500 dark:text-neutral-500 transition-transform", isExpanded && "rotate-90")}
                           fill="none" 
                           stroke="currentColor" 
                           viewBox="0 0 24 24"
@@ -362,12 +362,12 @@ const AdvancedFilters = ({
                     <LocalizedClientLink
                       href={`/categories/${category.handle}`}
                       className={clx(
-                        "flex-1 flex items-center justify-between px-3 py-2 rounded-lg hover:bg-dark-700 transition-colors group",
+                        "flex-1 flex items-center justify-between px-3 py-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors group",
                         !hasChildren && "ml-5"
                       )}
                       onClick={() => isMobile && setMobileOpen(false)}
                     >
-                      <span className="text-sm text-dark-200 group-hover:text-white transition-colors font-medium">
+                      <span className="text-sm text-neutral-700 dark:text-neutral-200 group-hover:text-neutral-900 dark:group-hover:text-white transition-colors font-medium">
                         {category.name}
                       </span>
                       {hasChildren && (
@@ -380,19 +380,19 @@ const AdvancedFilters = ({
                   
                   {/* Child categories */}
                   {hasChildren && isExpanded && (
-                    <ul className="ml-6 mt-1 space-y-0.5 border-l-2 border-dark-700 pl-2">
+                    <ul className="ml-6 mt-1 space-y-0.5 border-l-2 border-neutral-200 dark:border-neutral-800 pl-2">
                       {children.map((child) => (
                         <li key={child.id}>
                           <LocalizedClientLink
                             href={`/categories/${child.handle}`}
-                            className="flex items-center justify-between px-3 py-1.5 rounded-lg hover:bg-dark-700 transition-colors group"
+                            className="flex items-center justify-between px-3 py-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors group"
                             onClick={() => isMobile && setMobileOpen(false)}
                           >
-                            <span className="text-xs text-dark-400 group-hover:text-dark-200 transition-colors">
+                            <span className="text-xs text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-700 dark:group-hover:text-neutral-200 transition-colors">
                               {child.name}
                             </span>
                             {child.productCount !== undefined && child.productCount > 0 && (
-                              <span className="text-[10px] text-dark-500">
+                              <span className="text-[10px] text-neutral-500 dark:text-neutral-500">
                                 {child.productCount}
                               </span>
                             )}
@@ -409,23 +409,23 @@ const AdvancedFilters = ({
       </div>
 
       {/* Divider */}
-      {brands.length > 0 && <div className="h-px bg-dark-700"></div>}
+      <div className="h-px bg-neutral-200 dark:bg-neutral-800"></div>
 
-      {/* Brands with Logos */}
+      {/* Brands */}
       {brands.length > 0 && (
         <div>
           <button 
             onClick={() => toggleSection('brands')}
             className="flex items-center justify-between w-full mb-3"
           >
-            <h3 className="text-xs font-semibold text-dark-400 uppercase tracking-wider flex items-center gap-2">
+            <h3 className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider flex items-center gap-2">
               Brands
-              <span className="text-[10px] text-dark-500 font-normal">
-                ({brands.length} brands)
+              <span className="text-[10px] text-neutral-500 dark:text-neutral-500 font-normal">
+                ({brands.length})
               </span>
             </h3>
             <svg 
-              className={clx("w-4 h-4 text-dark-500 transition-transform", sectionsOpen.brands && "rotate-180")}
+              className={clx("w-4 h-4 text-neutral-500 dark:text-neutral-500 transition-transform", sectionsOpen.brands && "rotate-180")}
               fill="none" 
               stroke="currentColor" 
               viewBox="0 0 24 24"
@@ -448,17 +448,17 @@ const AdvancedFilters = ({
                         type="checkbox"
                         checked={selectedBrands.includes(brand.name)}
                         onChange={() => handleBrandToggle(brand.name)}
-                        className="w-4 h-4 bg-dark-700 border-dark-600 rounded text-primary-500 focus:ring-primary-500 focus:ring-offset-dark-800"
+                        className="w-4 h-4 bg-neutral-200 dark:bg-neutral-800 border-neutral-300 dark:border-neutral-700 rounded text-primary-500 focus:ring-primary-500 focus:ring-offset-white dark:focus:ring-offset-neutral-900"
                       />
                       <BrandLogo brandName={brand.name} />
                       <span className={clx(
                         "text-sm transition-colors",
-                        selectedBrands.includes(brand.name) ? "text-primary-400 font-medium" : "text-dark-300 group-hover:text-white"
+                        selectedBrands.includes(brand.name) ? "text-primary-500 dark:text-primary-400 font-medium" : "text-neutral-600 dark:text-neutral-300 group-hover:text-neutral-900 dark:group-hover:text-white"
                       )}>
                         {brand.name}
                       </span>
                     </div>
-                    <span className="text-xs text-dark-500 bg-dark-700 px-2 py-0.5 rounded-full">
+                    <span className="text-xs text-neutral-500 dark:text-neutral-500 bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 rounded-full">
                       {brand.count}
                     </span>
                   </label>
@@ -470,7 +470,7 @@ const AdvancedFilters = ({
       )}
 
       {/* Divider */}
-      <div className="h-px bg-dark-700"></div>
+      <div className="h-px bg-neutral-200 dark:bg-neutral-800"></div>
 
       {/* Price Range */}
       <div>
@@ -478,9 +478,9 @@ const AdvancedFilters = ({
           onClick={() => toggleSection('price')}
           className="flex items-center justify-between w-full mb-3"
         >
-          <h3 className="text-xs font-semibold text-dark-400 uppercase tracking-wider">Price (EUR)</h3>
+          <h3 className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Price (EUR)</h3>
           <svg 
-            className={clx("w-4 h-4 text-dark-500 transition-transform", sectionsOpen.price && "rotate-180")}
+            className={clx("w-4 h-4 text-neutral-500 dark:text-neutral-500 transition-transform", sectionsOpen.price && "rotate-180")}
             fill="none" 
             stroke="currentColor" 
             viewBox="0 0 24 24"
@@ -496,15 +496,15 @@ const AdvancedFilters = ({
                 placeholder="Min"
                 value={priceRange.min}
                 onChange={(e) => setPriceRange(prev => ({ ...prev, min: e.target.value }))}
-                className="w-full px-3 py-2 bg-dark-700 border border-dark-600 rounded-lg text-white text-sm placeholder-dark-400 focus:outline-none focus:border-primary-500"
+                className="w-full px-3 py-2 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg text-neutral-900 dark:text-white text-sm placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-primary-500"
               />
-              <span className="text-dark-500">-</span>
+              <span className="text-neutral-500 dark:text-neutral-500">-</span>
               <input
                 type="number"
                 placeholder="Max"
                 value={priceRange.max}
                 onChange={(e) => setPriceRange(prev => ({ ...prev, max: e.target.value }))}
-                className="w-full px-3 py-2 bg-dark-700 border border-dark-600 rounded-lg text-white text-sm placeholder-dark-400 focus:outline-none focus:border-primary-500"
+                className="w-full px-3 py-2 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg text-neutral-900 dark:text-white text-sm placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-primary-500"
               />
             </div>
             <div className="flex gap-2 text-xs">
@@ -524,7 +524,7 @@ const AdvancedFilters = ({
                     "flex-1 py-1.5 rounded transition-colors",
                     priceRange.max === price.toString() && !priceRange.min
                       ? "bg-primary-500 text-white"
-                      : "bg-dark-700 hover:bg-dark-600 text-dark-300"
+                      : "bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-600 dark:text-neutral-300"
                   )}
                 >
                   &lt;{price}
@@ -624,12 +624,12 @@ const AdvancedFilters = ({
 
       {/* Mobile Drawer */}
       <div className={clx(
-        "fixed inset-y-0 left-0 w-[85%] max-w-[320px] bg-dark-800 z-50 transform transition-transform duration-300 ease-out small:hidden",
+        "fixed inset-y-0 left-0 w-[85%] max-w-[320px] bg-white dark:bg-neutral-900 z-50 transform transition-transform duration-300 ease-out small:hidden",
         mobileOpen ? "translate-x-0" : "-translate-x-full"
       )}>
         {/* Mobile Header */}
-        <div className="p-4 border-b border-dark-700 bg-dark-750 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-white flex items-center gap-2">
+        <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-850 flex items-center justify-between">
+          <h2 className="text-lg font-bold text-neutral-900 dark:text-white flex items-center gap-2">
             <svg className="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
             </svg>
@@ -637,7 +637,7 @@ const AdvancedFilters = ({
           </h2>
           <button 
             onClick={() => setMobileOpen(false)}
-            className="p-2 text-dark-400 hover:text-white rounded-lg hover:bg-dark-700 transition-colors"
+            className="p-2 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white rounded-lg hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -646,12 +646,12 @@ const AdvancedFilters = ({
         </div>
         
         {/* Mobile Filter Content */}
-        <div className="h-[calc(100%-64px)] overflow-y-auto">
+        <div className="h-[calc(100%-64px)] overflow-y-auto relative z-10">
           <FilterContent isMobile={true} />
         </div>
 
         {/* Mobile Apply Button - Fixed at bottom of drawer */}
-        <div className="absolute bottom-0 left-0 right-0 p-4 bg-dark-800 border-t border-dark-700">
+        <div className="absolute bottom-0 left-0 right-0 p-4 bg-white dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800">
           <button
             onClick={() => setMobileOpen(false)}
             className="w-full py-3 bg-primary-500 hover:bg-primary-600 text-white font-semibold rounded-xl transition-colors"
@@ -662,12 +662,12 @@ const AdvancedFilters = ({
       </div>
 
       {/* Desktop Sidebar */}
-      <div className="hidden small:block w-[280px] min-w-[280px] flex-shrink-0">
-        <div className="sticky top-24 bg-dark-800 border border-dark-700 rounded-2xl overflow-hidden">
+      <div className="hidden small:block w-[280px] min-w-[280px] flex-shrink-0 relative z-30">
+        <div className="sticky top-24 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-visible shadow-lg">
           {/* Header */}
-          <div className="p-4 border-b border-dark-700 bg-dark-750">
+          <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-850">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
+              <h2 className="text-lg font-bold text-neutral-900 dark:text-white flex items-center gap-2">
                 <svg className="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
                 </svg>

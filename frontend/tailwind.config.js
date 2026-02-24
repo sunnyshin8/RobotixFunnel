@@ -1,5 +1,3 @@
-const path = require("path")
-
 module.exports = {
   darkMode: "class",
   content: [
@@ -19,57 +17,32 @@ module.exports = {
         padding: "padding-top padding-right padding-bottom padding-left",
       },
       colors: {
-        // Tema Stații InfoTrafic - Paletă modernă pentru electronice
+        // Primary CTA Color
         primary: {
           50: "#fff7ed",
           100: "#ffedd5",
           200: "#fed7aa",
           300: "#fdba74",
           400: "#fb923c",
-          500: "#f97316", // Portocaliu principal - CTA
+          500: "#f97316",
           600: "#ea580c",
           700: "#c2410c",
           800: "#9a3412",
           900: "#7c2d12",
         },
-        accent: {
-          50: "#ecfdf5",
-          100: "#d1fae5",
-          200: "#a7f3d0",
-          300: "#6ee7b7",
-          400: "#34d399",
-          500: "#10b981", // Verde electric - succes, disponibil
-          600: "#059669",
-          700: "#047857",
-          800: "#065f46",
-          900: "#064e3b",
-        },
-        // Clay & Premium Glass Theme
-        clay: {
-          bg: "#f2f5f7", // Very soft cool grey for background
-          card: "#ffffff",
-          border: "#e6eaf0",
-          text: {
-            primary: "#2d3748", // Dark slate for readable text
-            secondary: "#718096", // Soft grey for metadata
-          },
-          accent: {
-            blue: "#ebf4ff", // Soft blue highlight
-            purple: "#f3e8ff", // Soft purple highlight
-          }
-        },
-        // Premium Glass
-        glass: {
-          border: "rgba(255, 255, 255, 0.4)",
-          surface: "rgba(255, 255, 255, 0.6)",
-        },
-        // Dark theme colors
-        dark: {
-          500: "#6B7280",
-          600: "#4B5563",
-          700: "#374151",
-          800: "#1F2937",
-          900: "#111827",
+        // Neutral Grays for clean UI
+        neutral: {
+          0: "#ffffff",
+          50: "#fafafa",
+          100: "#f5f5f5",
+          200: "#e5e5e5",
+          300: "#d4d4d4",
+          400: "#a3a3a3",
+          500: "#737373",
+          600: "#525252",
+          700: "#404040",
+          800: "#262626",
+          900: "#171717",
         },
       },
       backgroundImage: {

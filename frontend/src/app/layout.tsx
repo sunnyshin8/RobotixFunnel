@@ -14,7 +14,7 @@ const inter = Inter({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0f172a",
+  themeColor: "#f97316",
 }
 
 export const metadata: Metadata = {
@@ -34,6 +34,25 @@ export default function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                const preference = localStorage.getItem('theme-preference') || 'light';
+                const isDark = preference === 'dark' || 
+                  (!preference && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                
+                if (isDark) {
+                  document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
+                }
+                
+                document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+              } catch (e) {}
+            `,
+          }}
+        />
         <link rel="preconnect" href="https://cdn.mypni.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://cdn.mypni.com" />
         <link rel="dns-prefetch" href="https://www.mypni.eu" />
