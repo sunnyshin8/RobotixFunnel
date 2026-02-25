@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Image from "next/image"
@@ -51,7 +51,7 @@ const BrandCard = ({ brand }: { brand: typeof BRANDS[0] }) => {
       href={`/store?brand=${brand.name}`}
       className="flex-shrink-0 group"
     >
-      <div className={`w-28 h-16 small:w-full small:h-20 rounded-xl overflow-hidden bg-white/5 backdrop-blur-sm border ${brand.hasProducts ? 'border-dark-600' : 'border-dark-700/50'} group-hover:border-primary-500 group-hover:shadow-lg group-hover:shadow-primary-500/10 transition-all duration-300 flex items-center justify-center p-3`}>
+      <div className={`w-28 h-16 small:w-full small:h-20 rounded-xl overflow-hidden bg-white/5 backdrop-blur-sm border ${brand.hasProducts ? 'border-gray-200' : 'border-gray-200/50'} group-hover:border-blue-500 group-hover:shadow-lg group-hover:shadow-primary-500/10 transition-all duration-300 flex items-center justify-center p-3`}>
         {!imageError ? (
           <Image
             src={logoSrc}
@@ -73,22 +73,22 @@ const BrandCard = ({ brand }: { brand: typeof BRANDS[0] }) => {
 
 const BrandsBar = () => {
   return (
-    <div className="bg-gradient-to-b from-dark-800/80 to-dark-900/50 border-y border-dark-700/50 py-8">
+    <div className="bg-gradient-to-b from-white to-gray-50 border-y border-gray-200 py-8">
       <div className="content-container">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1.5">
-              <span className="w-1 h-5 bg-primary-500 rounded-full"></span>
-              <span className="w-1 h-3 bg-primary-500/50 rounded-full"></span>
+              <span className="w-1 h-5 bg-blue-600 rounded-full"></span>
+              <span className="w-1 h-3 bg-blue-600/50 rounded-full"></span>
             </div>
             <div>
-              <h3 className="text-lg font-bold text-white">Partner Brands</h3>
-              <p className="text-xs text-dark-400">Professional equipment from top manufacturers</p>
+              <h3 className="text-lg font-bold text-gray-900">Partner Brands</h3>
+              <p className="text-xs text-gray-500">Professional equipment from top manufacturers</p>
             </div>
           </div>
           <LocalizedClientLink
             href="/brands"
-            className="text-sm text-primary-400 hover:text-primary-300 font-medium flex items-center gap-1 group"
+            className="text-sm text-blue-600 hover:text-primary-300 font-medium flex items-center gap-1 group"
           >
             View all ({TOTAL_BRANDS})
             <svg
@@ -114,7 +114,7 @@ const BrandsBar = () => {
             {[0, 1, 2].map((i) => (
               <span
                 key={i}
-                className={`w-8 h-1 rounded-full ${i === 0 ? 'bg-primary-500' : 'bg-dark-600'}`}
+                className={`w-8 h-1 rounded-full ${i === 0 ? 'bg-blue-600' : 'bg-gray-200'}`}
               />
             ))}
           </div>

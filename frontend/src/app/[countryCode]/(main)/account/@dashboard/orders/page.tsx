@@ -1,4 +1,4 @@
-import { Metadata } from "next"
+﻿import { Metadata } from "next"
 
 import OrderOverview from "@modules/account/components/order-overview"
 import { notFound } from "next/navigation"
@@ -22,7 +22,7 @@ export default async function Orders() {
     <div className="w-full" data-testid="orders-page-wrapper">
       <div className="mb-8 flex flex-col gap-y-4">
         <h1 className="text-2xl font-bold text-white">My Orders</h1>
-        <p className="text-dark-300">
+        <p className="text-gray-600">
           View your previous orders and their status. You can request returns or exchanges if needed.
         </p>
       </div>

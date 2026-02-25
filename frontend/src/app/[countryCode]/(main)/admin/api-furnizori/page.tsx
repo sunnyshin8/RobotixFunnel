@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect, useCallback } from "react"
 
@@ -198,7 +198,7 @@ export default function ApiFurnizoriPage() {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-accent-500 rounded-xl flex items-center justify-center">
+            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-accent-500 rounded-xl flex items-center justify-center">
               <svg
                 className="w-6 h-6 text-white"
                 fill="none"
@@ -215,13 +215,13 @@ export default function ApiFurnizoriPage() {
             </div>
             API Furnizori - PNI B2B
           </h1>
-          <p className="text-dark-400 mt-1">
+          <p className="text-gray-500 mt-1">
             Product, price, stock and image sync from PNI B2B
           </p>
         </div>
         <button
           onClick={fetchStatus}
-          className="px-4 py-2 bg-dark-700 hover:bg-dark-600 text-white rounded-lg transition-colors text-sm"
+          className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-white rounded-lg transition-colors text-sm"
         >
           🔄 Refresh
         </button>
@@ -230,8 +230,8 @@ export default function ApiFurnizoriPage() {
       {/* Status Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         {/* Connection Status */}
-        <div className="bg-dark-800 border border-dark-700 rounded-xl p-4">
-          <p className="text-xs text-dark-500 mb-1">B2B Connection</p>
+        <div className="bg-white border border-gray-200 rounded-xl p-4">
+          <p className="text-xs text-gray-400 mb-1">B2B Connection</p>
           <p className="text-lg font-bold text-white">
             {status?.config?.enabled ? (
               <span className="text-green-400">● Active</span>
@@ -239,40 +239,40 @@ export default function ApiFurnizoriPage() {
               <span className="text-red-400">● Disabled</span>
             )}
           </p>
-          <p className="text-xs text-dark-500 mt-1">
+          <p className="text-xs text-gray-400 mt-1">
             {status?.config?.b2b_username || "-"}
           </p>
         </div>
 
         {/* Token Status */}
-        <div className="bg-dark-800 border border-dark-700 rounded-xl p-4">
-          <p className="text-xs text-dark-500 mb-1">API Token</p>
+        <div className="bg-white border border-gray-200 rounded-xl p-4">
+          <p className="text-xs text-gray-400 mb-1">API Token</p>
           <p
             className={`text-lg font-bold ${tokenInfo.urgent ? "text-red-400" : "text-green-400"
               }`}
           >
             {tokenInfo.text}
           </p>
-          <p className="text-xs text-dark-500 mt-1">
+          <p className="text-xs text-gray-400 mt-1">
             Expires: {formatDate(status?.config?.token_expires_at || null)}
           </p>
         </div>
 
         {/* Products */}
-        <div className="bg-dark-800 border border-dark-700 rounded-xl p-4">
-          <p className="text-xs text-dark-500 mb-1">Store Products</p>
-          <p className="text-lg font-bold text-primary-400">
+        <div className="bg-white border border-gray-200 rounded-xl p-4">
+          <p className="text-xs text-gray-400 mb-1">Store Products</p>
+          <p className="text-lg font-bold text-blue-600">
             {status?.db?.published_products?.toLocaleString() || "-"}
           </p>
-          <p className="text-xs text-dark-500 mt-1">
+          <p className="text-xs text-gray-400 mt-1">
             Total: {status?.db?.total_products?.toLocaleString() || "-"} |
             Images: {status?.db?.total_images?.toLocaleString() || "-"}
           </p>
         </div>
 
         {/* Infrastructure */}
-        <div className="bg-dark-800 border border-dark-700 rounded-xl p-4">
-          <p className="text-xs text-dark-500 mb-1">Infrastructure</p>
+        <div className="bg-white border border-gray-200 rounded-xl p-4">
+          <p className="text-xs text-gray-400 mb-1">Infrastructure</p>
           <div className="flex gap-2 mt-1">
             <span
               className={`px-2 py-1 rounded text-xs font-medium ${status?.redis
@@ -309,42 +309,42 @@ export default function ApiFurnizoriPage() {
       </div>
 
       {/* Last Sync Times */}
-      <div className="bg-dark-800 border border-dark-700 rounded-xl p-6 mb-8">
+      <div className="bg-white border border-gray-200 rounded-xl p-6 mb-8">
         <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-          <span className="w-1 h-5 bg-primary-500 rounded-full"></span>
+          <span className="w-1 h-5 bg-blue-600 rounded-full"></span>
           Last Sync
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div>
-            <p className="text-xs text-dark-500">Stock (quick)</p>
+            <p className="text-xs text-gray-400">Stock (quick)</p>
             <p className="text-sm text-white font-medium">
               {formatDate(status?.config?.last_sync_stock || null)}
             </p>
-            <p className="text-xs text-dark-600">
+            <p className="text-xs text-gray-300">
               Cron: {status?.config?.cron_quick_stock || "-"}
             </p>
           </div>
           <div>
-            <p className="text-xs text-dark-500">Prices + Stock</p>
+            <p className="text-xs text-gray-400">Prices + Stock</p>
             <p className="text-sm text-white font-medium">
               {formatDate(status?.config?.last_sync_prices || null)}
             </p>
-            <p className="text-xs text-dark-600">
+            <p className="text-xs text-gray-300">
               Cron: {status?.config?.cron_price_stock || "-"}
             </p>
           </div>
           <div>
-            <p className="text-xs text-dark-500">Images</p>
+            <p className="text-xs text-gray-400">Images</p>
             <p className="text-sm text-white font-medium">
               {formatDate(status?.config?.last_sync_images || null)}
             </p>
           </div>
           <div>
-            <p className="text-xs text-dark-500">Full Import</p>
+            <p className="text-xs text-gray-400">Full Import</p>
             <p className="text-sm text-white font-medium">
               {formatDate(status?.config?.last_sync_full || null)}
             </p>
-            <p className="text-xs text-dark-600">
+            <p className="text-xs text-gray-300">
               Cron: {status?.config?.cron_full_import || "-"}
             </p>
           </div>
@@ -359,7 +359,7 @@ export default function ApiFurnizoriPage() {
       </div>
 
       {/* Action Buttons */}
-      <div className="bg-dark-800 border border-dark-700 rounded-xl p-6 mb-8">
+      <div className="bg-white border border-gray-200 rounded-xl p-6 mb-8">
         <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
           <span className="w-1 h-5 bg-accent-500 rounded-full"></span>
           Sync Actions
@@ -369,7 +369,7 @@ export default function ApiFurnizoriPage() {
           <button
             onClick={testConnection}
             disabled={!!runningAction}
-            className="p-4 bg-dark-700 hover:bg-dark-600 disabled:opacity-50 rounded-xl text-left transition-all group border border-dark-600 hover:border-blue-500/50"
+            className="p-4 bg-gray-100 hover:bg-gray-200 disabled:opacity-50 rounded-xl text-left transition-all group border border-gray-200 hover:border-blue-500/50"
           >
             <div className="flex items-center gap-2 mb-2">
               <span className="text-xl">🔌</span>
@@ -377,7 +377,7 @@ export default function ApiFurnizoriPage() {
                 Test Connection
               </span>
             </div>
-            <p className="text-xs text-dark-400">
+            <p className="text-xs text-gray-500">
               Verify connection with PNI B2B API
             </p>
           </button>
@@ -386,7 +386,7 @@ export default function ApiFurnizoriPage() {
           <button
             onClick={() => runAction("refresh-token", "Refresh Token")}
             disabled={!!runningAction}
-            className="p-4 bg-dark-700 hover:bg-dark-600 disabled:opacity-50 rounded-xl text-left transition-all group border border-dark-600 hover:border-amber-500/50"
+            className="p-4 bg-gray-100 hover:bg-gray-200 disabled:opacity-50 rounded-xl text-left transition-all group border border-gray-200 hover:border-amber-500/50"
           >
             <div className="flex items-center gap-2 mb-2">
               <span className="text-xl">🔑</span>
@@ -394,7 +394,7 @@ export default function ApiFurnizoriPage() {
                 Refresh Token
               </span>
             </div>
-            <p className="text-xs text-dark-400">
+            <p className="text-xs text-gray-500">
               Token valid 24h - manual refresh
             </p>
           </button>
@@ -403,7 +403,7 @@ export default function ApiFurnizoriPage() {
           <button
             onClick={() => runAction("sync-stock", "Sync Stock")}
             disabled={!!runningAction}
-            className="p-4 bg-dark-700 hover:bg-dark-600 disabled:opacity-50 rounded-xl text-left transition-all group border border-dark-600 hover:border-green-500/50"
+            className="p-4 bg-gray-100 hover:bg-gray-200 disabled:opacity-50 rounded-xl text-left transition-all group border border-gray-200 hover:border-green-500/50"
           >
             <div className="flex items-center gap-2 mb-2">
               <span className="text-xl">📦</span>
@@ -411,7 +411,7 @@ export default function ApiFurnizoriPage() {
                 Sync Stock
               </span>
             </div>
-            <p className="text-xs text-dark-400">
+            <p className="text-xs text-gray-500">
               Quick stock only (~4 min)
             </p>
           </button>
@@ -420,7 +420,7 @@ export default function ApiFurnizoriPage() {
           <button
             onClick={() => runAction("sync-prices", "Sync Prices")}
             disabled={!!runningAction}
-            className="p-4 bg-dark-700 hover:bg-dark-600 disabled:opacity-50 rounded-xl text-left transition-all group border border-dark-600 hover:border-yellow-500/50"
+            className="p-4 bg-gray-100 hover:bg-gray-200 disabled:opacity-50 rounded-xl text-left transition-all group border border-gray-200 hover:border-yellow-500/50"
           >
             <div className="flex items-center gap-2 mb-2">
               <span className="text-xl">💰</span>
@@ -428,7 +428,7 @@ export default function ApiFurnizoriPage() {
                 Sync Prices
               </span>
             </div>
-            <p className="text-xs text-dark-400">
+            <p className="text-xs text-gray-500">
               Prices + complete stock (~3 min)
             </p>
           </button>
@@ -437,15 +437,15 @@ export default function ApiFurnizoriPage() {
           <button
             onClick={() => runAction("sync-full", "Full Sync")}
             disabled={!!runningAction}
-            className="p-4 bg-dark-700 hover:bg-dark-600 disabled:opacity-50 rounded-xl text-left transition-all group border border-dark-600 hover:border-primary-500/50"
+            className="p-4 bg-gray-100 hover:bg-gray-200 disabled:opacity-50 rounded-xl text-left transition-all group border border-gray-200 hover:border-blue-300"
           >
             <div className="flex items-center gap-2 mb-2">
               <span className="text-xl">🔄</span>
-              <span className="text-sm font-semibold text-white group-hover:text-primary-400">
+              <span className="text-sm font-semibold text-white group-hover:text-blue-600">
                 Full Sync
               </span>
             </div>
-            <p className="text-xs text-dark-400">
+            <p className="text-xs text-gray-500">
               Prices, stock, descriptions (~5 min)
             </p>
           </button>
@@ -454,7 +454,7 @@ export default function ApiFurnizoriPage() {
           <button
             onClick={() => runAction("sync-images", "Sync Images")}
             disabled={!!runningAction}
-            className="p-4 bg-dark-700 hover:bg-dark-600 disabled:opacity-50 rounded-xl text-left transition-all group border border-dark-600 hover:border-purple-500/50"
+            className="p-4 bg-gray-100 hover:bg-gray-200 disabled:opacity-50 rounded-xl text-left transition-all group border border-gray-200 hover:border-purple-500/50"
           >
             <div className="flex items-center gap-2 mb-2">
               <span className="text-xl">🖼️</span>
@@ -462,7 +462,7 @@ export default function ApiFurnizoriPage() {
                 Sync Images
               </span>
             </div>
-            <p className="text-xs text-dark-400">
+            <p className="text-xs text-gray-500">
               No duplicates, overwrite existing
             </p>
           </button>
@@ -473,7 +473,7 @@ export default function ApiFurnizoriPage() {
               runAction("sync-new-products", "Import New Products")
             }
             disabled={!!runningAction}
-            className="p-4 bg-dark-700 hover:bg-dark-600 disabled:opacity-50 rounded-xl text-left transition-all group border border-dark-600 hover:border-cyan-500/50"
+            className="p-4 bg-gray-100 hover:bg-gray-200 disabled:opacity-50 rounded-xl text-left transition-all group border border-gray-200 hover:border-cyan-500/50"
           >
             <div className="flex items-center gap-2 mb-2">
               <span className="text-xl">📥</span>
@@ -481,7 +481,7 @@ export default function ApiFurnizoriPage() {
                 Import New Products
               </span>
             </div>
-            <p className="text-xs text-dark-400">
+            <p className="text-xs text-gray-500">
               New products with images (~10 min)
             </p>
           </button>
@@ -492,7 +492,7 @@ export default function ApiFurnizoriPage() {
               runAction("restart-services", "Restart Services")
             }
             disabled={!!runningAction}
-            className="p-4 bg-dark-700 hover:bg-dark-600 disabled:opacity-50 rounded-xl text-left transition-all group border border-dark-600 hover:border-red-500/50"
+            className="p-4 bg-gray-100 hover:bg-gray-200 disabled:opacity-50 rounded-xl text-left transition-all group border border-gray-200 hover:border-red-500/50"
           >
             <div className="flex items-center gap-2 mb-2">
               <span className="text-xl">🔧</span>
@@ -500,7 +500,7 @@ export default function ApiFurnizoriPage() {
                 Restart Services
               </span>
             </div>
-            <p className="text-xs text-dark-400">
+            <p className="text-xs text-gray-500">
               Restart PM2 (frontend, backend, admin)
             </p>
           </button>
@@ -508,9 +508,9 @@ export default function ApiFurnizoriPage() {
 
         {/* Running indicator */}
         {runningAction && runningAction !== "test" && (
-          <div className="mt-4 p-3 bg-primary-500/10 border border-primary-500/30 rounded-lg flex items-center gap-2">
-            <div className="w-4 h-4 border-2 border-primary-500 border-t-transparent rounded-full animate-spin"></div>
-            <p className="text-sm text-primary-400">
+          <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg flex items-center gap-2">
+            <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+            <p className="text-sm text-blue-600">
               Running sync... This may take a few minutes.
             </p>
           </div>
@@ -531,7 +531,7 @@ export default function ApiFurnizoriPage() {
               {connTest.success ? "✅" : "❌"} {connTest.message}
             </p>
             {connTest.tokenValid && (
-              <p className="text-xs text-dark-400 mt-1">
+              <p className="text-xs text-gray-500 mt-1">
                 Token valid | Expires: {formatDate(connTest.tokenExpires)} |
                 B2B Products: {connTest.productsCount?.toLocaleString() || "?"}
               </p>
@@ -541,8 +541,8 @@ export default function ApiFurnizoriPage() {
 
         {/* Action Log */}
         {actionLog && (
-          <div className="mt-4 p-4 bg-dark-900 border border-dark-600 rounded-lg">
-            <pre className="text-xs text-dark-300 whitespace-pre-wrap font-mono max-h-60 overflow-y-auto">
+          <div className="mt-4 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+            <pre className="text-xs text-gray-600 whitespace-pre-wrap font-mono max-h-60 overflow-y-auto">
               {actionLog}
             </pre>
           </div>
@@ -551,7 +551,7 @@ export default function ApiFurnizoriPage() {
 
       {/* Services Status */}
       {status?.services && (
-        <div className="bg-dark-800 border border-dark-700 rounded-xl p-6 mb-8">
+        <div className="bg-white border border-gray-200 rounded-xl p-6 mb-8">
           <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
             <span className="w-1 h-5 bg-green-500 rounded-full"></span>
             Active Services
@@ -578,7 +578,7 @@ export default function ApiFurnizoriPage() {
                     {s.status}
                   </span>
                 </div>
-                <div className="space-y-1 text-xs text-dark-400">
+                <div className="space-y-1 text-xs text-gray-500">
                   <p>Uptime: {formatUptime(s.uptime)}</p>
                   <p>
                     Memory: {formatBytes(s.memory)} | CPU: {s.cpu}%
@@ -592,7 +592,7 @@ export default function ApiFurnizoriPage() {
       )}
 
       {/* Logs Viewer */}
-      <div className="bg-dark-800 border border-dark-700 rounded-xl p-6">
+      <div className="bg-white border border-gray-200 rounded-xl p-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
             <span className="w-1 h-5 bg-blue-500 rounded-full"></span>
@@ -613,8 +613,8 @@ export default function ApiFurnizoriPage() {
                   fetchLogs(lt.id)
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${logType === lt.id
-                    ? "bg-primary-500 text-white"
-                    : "bg-dark-700 text-dark-400 hover:bg-dark-600"
+                    ? "bg-blue-600 text-white"
+                    : "bg-gray-100 text-gray-500 hover:bg-gray-200"
                   }`}
               >
                 {lt.label}
@@ -622,39 +622,39 @@ export default function ApiFurnizoriPage() {
             ))}
           </div>
         </div>
-        <div className="bg-dark-900 border border-dark-700 rounded-lg p-4 max-h-96 overflow-y-auto">
-          <pre className="text-xs text-dark-300 whitespace-pre-wrap font-mono">
+        <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 max-h-96 overflow-y-auto">
+          <pre className="text-xs text-gray-600 whitespace-pre-wrap font-mono">
             {logs || "Loading..."}
           </pre>
         </div>
       </div>
 
       {/* Cron Schedule Info */}
-      <div className="mt-8 bg-dark-800 border border-dark-700 rounded-xl p-6">
+      <div className="mt-8 bg-white border border-gray-200 rounded-xl p-6">
         <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
           <span className="w-1 h-5 bg-amber-500 rounded-full"></span>
           Automation Schedule
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-3 bg-dark-700/50 rounded-lg">
-            <p className="text-xs text-dark-500 mb-1">📦 Quick Stock</p>
+          <div className="p-3 bg-gray-100 rounded-lg">
+            <p className="text-xs text-gray-400 mb-1">📦 Quick Stock</p>
             <p className="text-sm text-white font-medium">Every 15 min</p>
-            <p className="text-xs text-dark-500 font-mono mt-1">*/15 * * * *</p>
+            <p className="text-xs text-gray-400 font-mono mt-1">*/15 * * * *</p>
           </div>
-          <div className="p-3 bg-dark-700/50 rounded-lg">
-            <p className="text-xs text-dark-500 mb-1">💰 Prices + Stock</p>
+          <div className="p-3 bg-gray-100 rounded-lg">
+            <p className="text-xs text-gray-400 mb-1">💰 Prices + Stock</p>
             <p className="text-sm text-white font-medium">Every 2 hours</p>
-            <p className="text-xs text-dark-500 font-mono mt-1">0 */2 * * *</p>
+            <p className="text-xs text-gray-400 font-mono mt-1">0 */2 * * *</p>
           </div>
-          <div className="p-3 bg-dark-700/50 rounded-lg">
-            <p className="text-xs text-dark-500 mb-1">📥 Full Import</p>
+          <div className="p-3 bg-gray-100 rounded-lg">
+            <p className="text-xs text-gray-400 mb-1">📥 Full Import</p>
             <p className="text-sm text-white font-medium">Daily at 03:00</p>
-            <p className="text-xs text-dark-500 font-mono mt-1">0 3 * * *</p>
+            <p className="text-xs text-gray-400 font-mono mt-1">0 3 * * *</p>
           </div>
-          <div className="p-3 bg-dark-700/50 rounded-lg">
-            <p className="text-xs text-dark-500 mb-1">📝 AutoBlog</p>
+          <div className="p-3 bg-gray-100 rounded-lg">
+            <p className="text-xs text-gray-400 mb-1">📝 AutoBlog</p>
             <p className="text-sm text-white font-medium">Every 5 hours</p>
-            <p className="text-xs text-dark-500 font-mono mt-1">0 */5 * * *</p>
+            <p className="text-xs text-gray-400 font-mono mt-1">0 */5 * * *</p>
           </div>
         </div>
       </div>

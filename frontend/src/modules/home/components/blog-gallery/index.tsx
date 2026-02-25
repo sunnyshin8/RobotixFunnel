@@ -1,4 +1,4 @@
-import LocalizedClientLink from "@modules/common/components/localized-client-link"
+﻿import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { getRecentBlogPosts, BlogPost } from "@lib/data/blog"
 
 // Format date in Romanian
@@ -19,7 +19,7 @@ const BlogGallery = async () => {
   }
 
   return (
-    <section className="bg-dark-900 py-8">
+    <section className="bg-gray-50 py-8">
       <div className="content-container">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
@@ -46,9 +46,9 @@ const BlogGallery = async () => {
               href={`/blog/${post.slug}`}
               className="group"
             >
-              <article className="bg-dark-800 border border-dark-700 rounded-lg overflow-hidden hover:border-blue-500/50 transition-all duration-300 h-full">
+              <article className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:border-blue-500/50 transition-all duration-300 h-full">
                 {/* Image */}
-                <div className="aspect-[16/10] bg-dark-700 relative overflow-hidden">
+                <div className="aspect-[16/10] bg-gray-100 relative overflow-hidden">
                   {post.featured_image ? (
                     <img 
                       src={post.featured_image} 
@@ -75,7 +75,7 @@ const BlogGallery = async () => {
                 
                 {/* Content */}
                 <div className="p-3">
-                  <div className="text-dark-400 text-[10px] mb-1">
+                  <div className="text-gray-500 text-[10px] mb-1">
                     {formatDate(post.published_at)}
                   </div>
                   <h3 className="text-sm font-medium text-white line-clamp-2 group-hover:text-blue-400 transition-colors leading-tight">

@@ -37,6 +37,6 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(authUrl)
   } catch (error) {
     console.error('Google customer auth error:', error)
-    return NextResponse.redirect(new URL('/ro/account?error=google_auth_failed', request.url))
+    return NextResponse.redirect(new URL('/account?error=google_auth_failed', request.url))
   }
 }

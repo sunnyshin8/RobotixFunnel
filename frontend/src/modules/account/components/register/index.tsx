@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useActionState } from "react"
 import Input from "@modules/common/components/input"
@@ -30,7 +30,7 @@ const Register = ({ setCurrentView }: Props) => {
 
   return (
     <div
-      className="max-w-sm w-full flex flex-col items-center bg-dark-800 border border-dark-700 rounded-2xl p-5 small:p-7"
+      className="max-w-sm w-full flex flex-col items-center bg-white border border-gray-200 rounded-2xl p-5 small:p-7"
       data-testid="register-page"
     >
       <div className="w-12 h-12 bg-accent-500/20 rounded-full flex items-center justify-center mb-4">
@@ -39,14 +39,14 @@ const Register = ({ setCurrentView }: Props) => {
         </svg>
       </div>
       <h1 className="text-xl font-bold text-white mb-1">Create New Account</h1>
-      <p className="text-center text-dark-400 text-sm mb-4">
+      <p className="text-center text-gray-500 text-sm mb-4">
         Get exclusive offers and track your orders.
       </p>
 
       {/* Google Signup Button */}
       <button
         onClick={handleGoogleSignup}
-        className="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 border border-dark-600 rounded-xl bg-white hover:bg-gray-50 active:scale-[0.98] transition-all font-medium text-gray-700 text-sm shadow-sm"
+        className="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 border border-gray-200 rounded-xl bg-white hover:bg-gray-50 active:scale-[0.98] transition-all font-medium text-gray-700 text-sm shadow-sm"
         data-testid="google-signup-button"
       >
         <GoogleIcon />
@@ -55,10 +55,10 @@ const Register = ({ setCurrentView }: Props) => {
 
       <div className="relative w-full my-4">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-dark-600"></div>
+          <div className="w-full border-t border-gray-200"></div>
         </div>
         <div className="relative flex justify-center text-xs">
-          <span className="bg-dark-800 px-3 text-dark-400">or with email</span>
+          <span className="bg-white px-3 text-gray-500">or with email</span>
         </div>
       </div>
 
@@ -105,18 +105,18 @@ const Register = ({ setCurrentView }: Props) => {
           />
         </div>
         <ErrorMessage error={message} data-testid="register-error" />
-        <span className="text-center text-dark-500 text-xs mt-4 leading-relaxed">
+        <span className="text-center text-gray-400 text-xs mt-4 leading-relaxed">
           By creating an account, you agree to the{" "}
           <LocalizedClientLink
             href="/confidentialitate"
-            className="text-primary-400 hover:text-primary-300 underline-offset-2 hover:underline"
+            className="text-blue-600 hover:text-primary-300 underline-offset-2 hover:underline"
           >
             Privacy Policy
           </LocalizedClientLink>{" "}
           and{" "}
           <LocalizedClientLink
             href="/termeni"
-            className="text-primary-400 hover:text-primary-300 underline-offset-2 hover:underline"
+            className="text-blue-600 hover:text-primary-300 underline-offset-2 hover:underline"
           >
             Terms and Conditions
           </LocalizedClientLink>
@@ -126,11 +126,11 @@ const Register = ({ setCurrentView }: Props) => {
           Sign Up
         </SubmitButton>
       </form>
-      <span className="text-center text-dark-400 text-sm mt-5">
+      <span className="text-center text-gray-500 text-sm mt-5">
         Already have an account?{" "}
         <button
           onClick={() => setCurrentView(LOGIN_VIEW.SIGN_IN)}
-          className="text-primary-400 hover:text-primary-300 font-medium underline-offset-2 hover:underline"
+          className="text-blue-600 hover:text-primary-300 font-medium underline-offset-2 hover:underline"
         >
           Sign In
         </button>

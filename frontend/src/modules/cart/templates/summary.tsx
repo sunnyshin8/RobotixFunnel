@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { Button, Heading } from "@/components/ui"
 
@@ -30,7 +30,7 @@ const Summary = ({ cart }: SummaryProps) => {
   return (
     <div className="flex flex-col gap-y-4">
       <Heading level="h2" className="text-2xl font-bold text-white flex items-center gap-2">
-        <span className="w-1 h-6 bg-primary-500 rounded-full"></span>
+        <span className="w-1 h-6 bg-blue-600 rounded-full"></span>
         Order Summary
       </Heading>
       <DiscountCode cart={cart} />
@@ -40,7 +40,7 @@ const Summary = ({ cart }: SummaryProps) => {
         href={"/checkout?step=" + step}
         data-testid="checkout-button"
       >
-        <button className="w-full h-12 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-bold text-lg rounded-xl shadow-lg hover:shadow-primary-500/30 transition-all duration-300 flex items-center justify-center gap-2">
+        <button className="w-full h-12 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold text-lg rounded-xl shadow-lg hover:shadow-blue-200 transition-all duration-300 flex items-center justify-center gap-2">
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>

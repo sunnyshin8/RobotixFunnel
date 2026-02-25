@@ -1,4 +1,4 @@
-import { HttpTypes } from "@/types/types-compat"
+﻿import { HttpTypes } from "@/types/types-compat"
 import Checkbox from "@modules/common/components/checkbox"
 import Input from "@modules/common/components/input"
 import { mapKeys } from "lodash"
@@ -93,8 +93,8 @@ const ShippingAddress = ({
   return (
     <>
       {customer && (addressesInRegion?.length || 0) > 0 && (
-        <div className="mb-6 flex flex-col gap-y-4 p-5 bg-dark-700 rounded-lg border border-dark-600">
-          <p className="text-sm text-dark-300">
+        <div className="mb-6 flex flex-col gap-y-4 p-5 bg-gray-100 rounded-lg border border-gray-200">
+          <p className="text-sm text-gray-600">
             {`Hi ${customer.first_name}, would you like to use one of your saved addresses?`}
           </p>
           <AddressSelect
@@ -150,7 +150,7 @@ const ShippingAddress = ({
           <label className="flex items-center gap-3 cursor-pointer group">
             <div 
               className={`relative w-12 h-6 rounded-full transition-colors duration-200 ${
-                isBusiness ? 'bg-primary-500' : 'bg-dark-600'
+                isBusiness ? 'bg-blue-600' : 'bg-gray-200'
               }`}
               onClick={() => setIsBusiness(!isBusiness)}
             >
@@ -160,7 +160,7 @@ const ShippingAddress = ({
                 }`}
               />
             </div>
-            <span className="text-sm text-dark-300 group-hover:text-white transition-colors">
+            <span className="text-sm text-gray-600 group-hover:text-white transition-colors">
               I'm buying as a business
             </span>
           </label>

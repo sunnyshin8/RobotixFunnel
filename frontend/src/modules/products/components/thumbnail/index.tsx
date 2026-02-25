@@ -30,7 +30,7 @@ const Thumbnail: React.FC<ThumbnailProps> = ({
   return (
     <Container
       className={clx(
-        "relative w-full overflow-hidden bg-dark-800 border border-dark-700 shadow-md rounded-xl group-hover:border-primary-500/50 group-hover:shadow-primary-500/20 transition-all ease-in-out duration-300",
+        "relative w-full overflow-hidden bg-gray-50 border border-gray-200 shadow-sm rounded-xl group-hover:border-blue-300 group-hover:shadow-md transition-all ease-in-out duration-300",
         className,
         {
           "aspect-square": true,
@@ -53,7 +53,7 @@ const ImageOrPlaceholder = ({
 
   if (!image || hasError) {
     return (
-      <div className="w-full h-full absolute inset-0 flex items-center justify-center bg-dark-800">
+      <div className="w-full h-full absolute inset-0 flex items-center justify-center bg-gray-50">
         <PlaceholderImage size={size === "small" ? 16 : 24} />
       </div>
     )
@@ -62,8 +62,8 @@ const ImageOrPlaceholder = ({
   return (
     <>
       {isLoading && (
-        <div className="absolute inset-0 bg-dark-800 animate-pulse flex items-center justify-center">
-          <div className="w-12 h-12 rounded-full border-2 border-dark-600 border-t-primary-500 animate-spin" />
+        <div className="absolute inset-0 bg-gray-100 animate-pulse flex items-center justify-center">
+          <div className="w-12 h-12 rounded-full border-2 border-gray-200 border-t-blue-500 animate-spin" />
         </div>
       )}
       <Image

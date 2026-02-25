@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState, useCallback } from "react"
 import { clx } from "@/components/ui"
@@ -46,7 +46,7 @@ const STATUS_CONFIG: Record<string, { icon: string; label: string; color: string
   picked_up: { icon: "📬", label: "Picked up by courier", color: "text-orange-400", bgColor: "bg-orange-500/10 border-orange-500/30" },
   processing: { icon: "⚙️", label: "Processing", color: "text-yellow-400", bgColor: "bg-yellow-500/10 border-yellow-500/30" },
   returned: { icon: "↩️", label: "Returned", color: "text-red-400", bgColor: "bg-red-500/10 border-red-500/30" },
-  unknown: { icon: "📋", label: "Unknown status", color: "text-dark-300", bgColor: "bg-dark-700 border-dark-600" },
+  unknown: { icon: "📋", label: "Unknown status", color: "text-gray-600", bgColor: "bg-gray-100 border-gray-200" },
 }
 
 const AWBTracker = () => {
@@ -67,11 +67,11 @@ const AWBTracker = () => {
       const courierParam = overrideCourier || forceCourier
       const url = `/api/tracking?awb=${encodeURIComponent(awb)}${courierParam ? `&courier=${courierParam}` : ''}`
       const res = await fetch(url)
-      
+
       if (!res.ok) {
         throw new Error('Error checking tracking')
       }
-      
+
       const data: TrackingResult = await res.json()
       setResult(data)
       setForceCourier(null)
@@ -83,7 +83,7 @@ const AWBTracker = () => {
         if (exists >= 0) history.splice(exists, 1)
         history.unshift({ awb, courier: data.courier?.name || 'Unknown', date: new Date().toISOString() })
         localStorage.setItem('awb_history', JSON.stringify(history.slice(0, 10)))
-      } catch {}
+      } catch { }
     } catch (err) {
       setError('Could not retrieve tracking information. Check your AWB number.')
     } finally {
@@ -105,15 +105,15 @@ const AWBTracker = () => {
   return (
     <div className="space-y-6">
       {/* Search Section */}
-      <div className="bg-dark-800 border border-dark-700 rounded-2xl p-5 small:p-6">
+      <div className="bg-white border border-gray-200 rounded-2xl p-5 small:p-6">
         <div className="mb-5">
-          <h2 className="text-xl font-bold text-white flex items-center gap-3 mb-1">
-            <span className="w-9 h-9 bg-gradient-to-br from-primary-500 to-accent-500 rounded-full flex items-center justify-center text-sm">
+          <h2 className="text-xl font-bold text-gray-900 flex items-center gap-3 mb-1">
+            <span className="w-9 h-9 bg-gradient-to-br from-blue-50 to-blue-100 rounded-full flex items-center justify-center text-sm">
               📍
             </span>
             Check Package Status
           </h2>
-          <p className="text-dark-400 text-sm">
+          <p className="text-gray-500 text-sm">
             Enter the AWB and we'll auto-detect the courier.
           </p>
         </div>
@@ -130,7 +130,7 @@ const AWBTracker = () => {
                 setError(null)
               }}
               placeholder="Enter AWB number..."
-              className="w-full px-4 py-3.5 bg-dark-700 border border-dark-600 rounded-xl text-white placeholder-dark-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all text-base"
+              className="w-full px-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all text-base"
               onKeyDown={(e) => {
                 if (e.key === 'Enter') handleTrack()
               }}
@@ -138,7 +138,7 @@ const AWBTracker = () => {
             {awbNumber && (
               <button
                 onClick={() => { setAwbNumber(""); setResult(null); setError(null) }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-dark-400 hover:text-white transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white transition-colors"
               >
                 ✕
               </button>
@@ -147,7 +147,7 @@ const AWBTracker = () => {
           <button
             onClick={() => handleTrack()}
             disabled={!awbNumber.trim() || isLoading}
-            className="px-6 py-3.5 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 disabled:from-dark-600 disabled:to-dark-600 disabled:cursor-not-allowed text-white font-bold rounded-xl transition-all shadow-md active:scale-[0.98] text-sm whitespace-nowrap"
+            className="px-6 py-3.5 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 disabled:from-gray-300 disabled:to-gray-300 disabled:cursor-not-allowed text-white font-bold rounded-xl transition-all shadow-md active:scale-[0.98] text-sm whitespace-nowrap"
           >
             {isLoading ? (
               <span className="flex items-center gap-2">
@@ -161,7 +161,7 @@ const AWBTracker = () => {
         {/* Manual courier selection (if needed) */}
         {!result && (
           <div className="mt-4">
-            <p className="text-xs text-dark-400 mb-3">Or select courier manually:</p>
+            <p className="text-xs text-gray-500 mb-3">Or select courier manually:</p>
             <div className="grid grid-cols-4 2xsmall:grid-cols-4 xsmall:grid-cols-4 small:grid-cols-8 gap-2">
               {COURIERS.map((c) => (
                 <button
@@ -174,11 +174,11 @@ const AWBTracker = () => {
                     "flex flex-col items-center p-2.5 rounded-xl border transition-all group",
                     forceCourier === c.id
                       ? `${c.bgColor} ${c.borderColor} border-2`
-                      : "bg-dark-700/50 border-dark-600 hover:border-primary-500/50"
+                      : "bg-gray-100 border-gray-200 hover:border-blue-300"
                   )}
                 >
                   <span className="text-xl group-hover:scale-110 transition-transform">{c.icon}</span>
-                  <span className="text-[10px] font-medium text-dark-300 text-center leading-tight mt-1">{c.name}</span>
+                  <span className="text-[10px] font-medium text-gray-600 text-center leading-tight mt-1">{c.name}</span>
                 </button>
               ))}
             </div>
@@ -196,25 +196,25 @@ const AWBTracker = () => {
 
       {/* Tracking Result */}
       {result && (
-        <div className="bg-dark-800 border border-dark-700 rounded-2xl overflow-hidden">
+        <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
           {/* Status Banner */}
-          <div className={clx("p-5 border-b", statusConfig?.bgColor || "bg-dark-700 border-dark-600")}>
+          <div className={clx("p-5 border-b", statusConfig?.bgColor || "bg-gray-100 border-gray-200")}>
             <div className="flex items-center justify-between flex-wrap gap-3">
               <div className="flex items-center gap-3">
                 <span className="text-3xl">{statusConfig?.icon}</span>
                 <div>
-                  <p className={clx("font-bold text-lg", statusConfig?.color || "text-white")}>
+                  <p className={clx("font-bold text-lg", statusConfig?.color || "text-gray-900")}>
                     {statusConfig?.label}
                   </p>
-                  <p className="text-dark-300 text-sm">{result.currentStatus}</p>
+                  <p className="text-gray-600 text-sm">{result.currentStatus}</p>
                 </div>
               </div>
               {result.courier && (
-                <div className="flex items-center gap-2 bg-dark-700/80 rounded-lg px-3 py-2">
+                <div className="flex items-center gap-2 bg-gray-100/80 rounded-lg px-3 py-2">
                   <span className="text-lg">{result.courier.icon}</span>
                   <div>
-                    <p className="text-white text-sm font-semibold">{result.courier.name}</p>
-                    <p className="text-dark-400 text-xs">{result.detected ? 'Auto-detected' : 'Manually selected'}</p>
+                    <p className="text-gray-900 text-sm font-semibold">{result.courier.name}</p>
+                    <p className="text-gray-500 text-xs">{result.detected ? 'Auto-detected' : 'Manually selected'}</p>
                   </div>
                 </div>
               )}
@@ -222,14 +222,14 @@ const AWBTracker = () => {
 
             {/* AWB & Estimated Delivery */}
             <div className="mt-4 flex flex-wrap gap-4 text-sm">
-              <div className="bg-dark-700/60 rounded-lg px-3 py-1.5">
-                <span className="text-dark-400">AWB: </span>
-                <span className="text-white font-mono font-bold">{result.awb}</span>
+              <div className="bg-gray-100/60 rounded-lg px-3 py-1.5">
+                <span className="text-gray-500">AWB: </span>
+                <span className="text-gray-900 font-mono font-bold">{result.awb}</span>
               </div>
               {result.estimatedDelivery && (
-                <div className="bg-dark-700/60 rounded-lg px-3 py-1.5">
-                  <span className="text-dark-400">Estimated delivery: </span>
-                  <span className="text-primary-400 font-semibold">{result.estimatedDelivery}</span>
+                <div className="bg-gray-100/60 rounded-lg px-3 py-1.5">
+                  <span className="text-gray-500">Estimated delivery: </span>
+                  <span className="text-blue-600 font-semibold">{result.estimatedDelivery}</span>
                 </div>
               )}
             </div>
@@ -238,13 +238,13 @@ const AWBTracker = () => {
           {/* Timeline Events */}
           {result.events.length > 0 ? (
             <div className="p-5">
-              <h3 className="text-white font-semibold mb-4 flex items-center gap-2">
+              <h3 className="text-gray-900 font-semibold mb-4 flex items-center gap-2">
                 <span>📋</span> Tracking History
               </h3>
               <div className="relative pl-6">
                 {/* Timeline line */}
-                <div className="absolute left-[9px] top-2 bottom-2 w-0.5 bg-dark-600" />
-                
+                <div className="absolute left-[9px] top-2 bottom-2 w-0.5 bg-gray-200" />
+
                 <div className="space-y-4">
                   {result.events.map((event, i) => {
                     const isLatest = i === 0
@@ -254,20 +254,20 @@ const AWBTracker = () => {
                         <div className={clx(
                           "absolute -left-6 top-1 w-[18px] h-[18px] rounded-full border-2 flex items-center justify-center",
                           isLatest
-                            ? "bg-primary-500 border-primary-400 shadow-lg shadow-primary-500/30"
-                            : "bg-dark-700 border-dark-500"
+                            ? "bg-blue-600 border-blue-500 shadow-lg shadow-primary-500/30"
+                            : "bg-gray-100 border-gray-300"
                         )}>
                           {isLatest && <div className="w-2 h-2 bg-white rounded-full" />}
                         </div>
-                        
+
                         <div className="flex-1 min-w-0">
                           <p className={clx(
                             "font-medium text-sm",
-                            isLatest ? "text-white" : "text-dark-300"
+                            isLatest ? "text-gray-900" : "text-gray-600"
                           )}>
                             {event.status}
                           </p>
-                          <div className="flex items-center gap-3 mt-0.5 text-xs text-dark-400">
+                          <div className="flex items-center gap-3 mt-0.5 text-xs text-gray-500">
                             {event.date && <span>📅 {event.date}</span>}
                             {event.time && <span>🕐 {event.time}</span>}
                             {event.location && <span>📍 {event.location}</span>}
@@ -281,7 +281,7 @@ const AWBTracker = () => {
             </div>
           ) : (
             <div className="p-5 text-center">
-              <p className="text-dark-400 text-sm mb-3">
+              <p className="text-gray-500 text-sm mb-3">
                 No detailed tracking events found.
               </p>
             </div>
@@ -294,11 +294,11 @@ const AWBTracker = () => {
                 href={result.trackingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-3 bg-dark-700 hover:bg-dark-600 border border-dark-600 rounded-xl text-primary-400 hover:text-primary-300 font-medium text-sm transition-all"
+                className="flex items-center justify-center gap-2 w-full py-3 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-xl text-blue-600 hover:text-primary-300 font-medium text-sm transition-all"
               >
                 <span>🔗</span>
                 Open tracking on {result.courier?.name || 'courier website'}
-                <span className="text-dark-500">→</span>
+                <span className="text-gray-400">→</span>
               </a>
             </div>
           )}
@@ -306,16 +306,16 @@ const AWBTracker = () => {
           {/* If not detected, show possible couriers */}
           {!result.detected && result.possibleCouriers && result.possibleCouriers.length > 0 && (
             <div className="px-5 pb-5">
-              <p className="text-dark-400 text-sm mb-3">Could not auto-detect the courier. Try one of these:</p>
+              <p className="text-gray-500 text-sm mb-3">Could not auto-detect the courier. Try one of these:</p>
               <div className="grid grid-cols-2 small:grid-cols-4 gap-2">
                 {result.possibleCouriers.map((c: any) => (
                   <button
                     key={c.id}
                     onClick={() => handleTrack(c.id)}
-                    className="flex items-center gap-2 p-3 bg-dark-700/50 border border-dark-600 rounded-xl hover:border-primary-500/50 transition-all text-sm"
+                    className="flex items-center gap-2 p-3 bg-gray-100 border border-gray-200 rounded-xl hover:border-blue-300 transition-all text-sm"
                   >
                     <span>{c.icon}</span>
-                    <span className="text-white font-medium">{c.name}</span>
+                    <span className="text-gray-900 font-medium">{c.name}</span>
                   </button>
                 ))}
               </div>
@@ -325,25 +325,25 @@ const AWBTracker = () => {
       )}
 
       {/* Tips Section */}
-      <div className="bg-dark-800 border border-dark-700 rounded-2xl p-5">
-        <h4 className="text-white font-semibold mb-3 flex items-center gap-2 text-sm">
+      <div className="bg-white border border-gray-200 rounded-2xl p-5">
+        <h4 className="text-gray-900 font-semibold mb-3 flex items-center gap-2 text-sm">
           <span>💡</span> Useful Tips
         </h4>
-        <ul className="text-xs text-dark-400 space-y-1.5">
+        <ul className="text-xs text-gray-500 space-y-1.5">
           <li className="flex items-start gap-2">
-            <span className="text-primary-400">•</span>
+            <span className="text-blue-600">•</span>
             The courier is auto-detected from the AWB structure
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-primary-400">•</span>
+            <span className="text-blue-600">•</span>
             The AWB can be found on your order confirmation or shipping email
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-primary-400">•</span>
+            <span className="text-blue-600">•</span>
             Tracking updates may take a few hours to appear
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-primary-400">•</span>
+            <span className="text-blue-600">•</span>
             If auto-detection doesn't work, manually select the courier
           </li>
         </ul>

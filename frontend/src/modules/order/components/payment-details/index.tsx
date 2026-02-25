@@ -1,4 +1,4 @@
-import { Heading, Text } from "@/components/ui"
+﻿import { Heading, Text } from "@/components/ui"
 
 import { isStripeLike, paymentInfoMap } from "@lib/constants"
 import Divider from "@modules/common/components/divider"
@@ -25,7 +25,7 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
                 Payment Method
               </Text>
               <Text
-                className="txt-medium text-dark-300"
+                className="txt-medium text-gray-600"
                 data-testid="payment-method"
               >
                 {paymentInfoMap[payment.provider_id].title}
@@ -35,11 +35,11 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
               <Text className="txt-medium-plus text-white font-semibold mb-1">
                 Payment Details
               </Text>
-              <div className="flex gap-2 txt-medium text-dark-300 items-center">
-                <div className="flex items-center h-7 w-fit p-2 bg-dark-700 rounded-lg">
+              <div className="flex gap-2 txt-medium text-gray-600 items-center">
+                <div className="flex items-center h-7 w-fit p-2 bg-gray-100 rounded-lg">
                   {paymentInfoMap[payment.provider_id].icon}
                 </div>
-                <Text data-testid="payment-amount" className="text-dark-300">
+                <Text data-testid="payment-amount" className="text-gray-600">
                   {isStripeLike(payment.provider_id) && payment.data?.card_last4
                     ? `**** **** **** ${payment.data.card_last4}`
                     : `${convertToLocale({

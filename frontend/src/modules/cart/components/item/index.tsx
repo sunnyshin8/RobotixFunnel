@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { updateLineItem } from "@lib/data/cart"
 import { HttpTypes } from "@/types/types-compat"
@@ -58,12 +58,12 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
 
   if (type === "preview") {
     return (
-      <div className="flex items-center gap-3 py-3 border-b border-dark-600 last:border-b-0">
+      <div className="flex items-center gap-3 py-3 border-b border-gray-200 last:border-b-0">
         <LocalizedClientLink
           href={`/products/${item.product_handle}`}
           className="flex-shrink-0"
         >
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden bg-dark-700 relative">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden bg-gray-100 relative">
             {thumbnailUrl ? (
               <Image
                 src={thumbnailUrl}
@@ -73,7 +73,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
                 sizes="64px"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-dark-500">
+              <div className="w-full h-full flex items-center justify-center text-gray-400">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
@@ -83,15 +83,15 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
         </LocalizedClientLink>
         <div className="flex-1 min-w-0">
           <p className="text-white font-medium text-sm truncate">{item.product_title}</p>
-          <div className="text-dark-400 text-xs">
+          <div className="text-gray-500 text-xs">
             <LineItemOptions variant={item.variant} />
           </div>
           <div className="flex items-center gap-2 mt-1">
-            <span className="text-dark-400 text-sm">{item.quantity}x</span>
+            <span className="text-gray-500 text-sm">{item.quantity}x</span>
             <LineItemUnitPrice item={item} style="tight" currencyCode={currencyCode} />
           </div>
         </div>
-        <div className="text-primary-400 font-semibold text-sm">
+        <div className="text-blue-600 font-semibold text-sm">
           <LineItemPrice item={item} style="tight" currencyCode={currencyCode} />
         </div>
       </div>
@@ -107,7 +107,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
       <div className="w-14 h-14 sm:w-20 sm:h-20">
         <LocalizedClientLink
           href={`/products/${item.product_handle}`}
-          className="flex rounded-lg overflow-hidden bg-dark-700 relative w-full h-full"
+          className="flex rounded-lg overflow-hidden bg-gray-100 relative w-full h-full"
         >
           {thumbnailUrl ? (
             <Image
@@ -118,7 +118,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
               sizes="(max-width: 640px) 56px, 80px"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-dark-500">
+            <div className="w-full h-full flex items-center justify-center text-gray-400">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
@@ -135,12 +135,12 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
         >
           {item.product_title}
         </p>
-        <div className="text-dark-400 text-xs sm:text-sm">
+        <div className="text-gray-500 text-xs sm:text-sm">
           <LineItemOptions variant={item.variant} data-testid="product-variant" />
         </div>
         {/* Mobile: Show price inline */}
         <div className="sm:hidden flex items-center gap-2 mt-2">
-          <span className="text-primary-400 font-semibold">
+          <span className="text-blue-600 font-semibold">
             <LineItemPrice item={item} style="tight" currencyCode={currencyCode} />
           </span>
         </div>
@@ -151,7 +151,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
             <button
               onClick={() => item.quantity > 1 && changeQuantity(item.quantity - 1)}
               disabled={item.quantity <= 1 || updating}
-              className="w-8 h-8 rounded bg-dark-700 border border-dark-600 text-white disabled:opacity-50 flex items-center justify-center"
+              className="w-8 h-8 rounded bg-gray-100 border border-gray-200 text-white disabled:opacity-50 flex items-center justify-center"
             >
               −
             </button>
@@ -159,7 +159,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
             <button
               onClick={() => item.quantity < maxQuantity && changeQuantity(item.quantity + 1)}
               disabled={item.quantity >= maxQuantity || updating}
-              className="w-8 h-8 rounded bg-dark-700 border border-dark-600 text-white disabled:opacity-50 flex items-center justify-center"
+              className="w-8 h-8 rounded bg-gray-100 border border-gray-200 text-white disabled:opacity-50 flex items-center justify-center"
             >
               +
             </button>
@@ -176,7 +176,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
             <button
               onClick={() => item.quantity > 1 && changeQuantity(item.quantity - 1)}
               disabled={item.quantity <= 1 || updating}
-              className="w-8 h-8 rounded bg-dark-700 border border-dark-600 text-white hover:bg-dark-600 disabled:opacity-50 flex items-center justify-center transition-colors"
+              className="w-8 h-8 rounded bg-gray-100 border border-gray-200 text-white hover:bg-gray-200 disabled:opacity-50 flex items-center justify-center transition-colors"
             >
               −
             </button>
@@ -184,7 +184,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
             <button
               onClick={() => item.quantity < maxQuantity && changeQuantity(item.quantity + 1)}
               disabled={item.quantity >= maxQuantity || updating}
-              className="w-8 h-8 rounded bg-dark-700 border border-dark-600 text-white hover:bg-dark-600 disabled:opacity-50 flex items-center justify-center transition-colors"
+              className="w-8 h-8 rounded bg-gray-100 border border-gray-200 text-white hover:bg-gray-200 disabled:opacity-50 flex items-center justify-center transition-colors"
             >
               +
             </button>
@@ -195,7 +195,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
       </div>
 
       {/* Desktop: Unit Price */}
-      <div className="hidden sm:block w-24 text-right text-dark-300">
+      <div className="hidden sm:block w-24 text-right text-gray-600">
         <LineItemUnitPrice
           item={item}
           style="tight"
@@ -204,7 +204,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
       </div>
 
       {/* Desktop: Total */}
-      <div className="hidden sm:block w-24 text-right text-primary-400 font-semibold">
+      <div className="hidden sm:block w-24 text-right text-blue-600 font-semibold">
         <LineItemPrice
           item={item}
           style="tight"

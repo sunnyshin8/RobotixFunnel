@@ -1,4 +1,4 @@
-import { HttpTypes } from "@/types/types-compat"
+﻿import { HttpTypes } from "@/types/types-compat"
 import ProductPreview from "@modules/products/components/product-preview"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
@@ -13,7 +13,7 @@ const PromotionProducts = ({ products, region }: PromotionProductsProps) => {
   }
 
   return (
-    <div className="bg-dark-800 py-8">
+    <div className="bg-white py-8">
       <div className="content-container">
         {/* Header */}
         <div className="flex items-center justify-between mb-4">

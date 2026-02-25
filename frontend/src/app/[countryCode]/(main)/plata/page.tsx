@@ -1,4 +1,4 @@
-import { Metadata } from "next"
+﻿import { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Payment Methods | RobotixFunnel",
@@ -22,44 +22,44 @@ async function getBankDetails() {
 export default async function PlataPage() {
   const bankDetails = await getBankDetails()
   return (
-    <div className="bg-dark-900 min-h-screen py-16">
+    <div className="bg-gray-50 min-h-screen py-16">
       <div className="content-container max-w-4xl mx-auto">
-        <h1 className="text-4xl font-bold text-white mb-8">Payment Methods</h1>
+        <h1 className="text-4xl font-bold text-gray-900 mb-8">Payment Methods</h1>
 
         <div className="space-y-8">
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-2xl font-bold text-primary-400 mb-6">Online Card Payment — PayU</h2>
-            <div className="flex items-start gap-4 p-4 bg-dark-900 rounded-lg mb-5">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-2xl font-bold text-blue-600 mb-6">Online Card Payment — PayU</h2>
+            <div className="flex items-start gap-4 p-4 bg-gray-50 rounded-lg mb-5">
               <div className="w-14 h-14 bg-[#a6c307] rounded-xl flex items-center justify-center flex-shrink-0">
                 <span className="text-white font-extrabold text-lg">PayU</span>
               </div>
               <div>
-                <h3 className="text-white font-semibold text-lg">PayU Payment Processor</h3>
-                <p className="text-dark-400 text-sm mt-1">
-                  Online payments are processed securely through <strong className="text-white">PayU</strong>,
+                <h3 className="text-gray-900 font-semibold text-lg">PayU Payment Processor</h3>
+                <p className="text-gray-500 text-sm mt-1">
+                  Online payments are processed securely through <strong className="text-gray-900">PayU</strong>,
                   a leading European online payment processor. Transactions are protected with
-                  <strong className="text-white"> 3D Secure 2.0</strong> technology — your card details are not
+                  <strong className="text-gray-900"> 3D Secure 2.0</strong> technology — your card details are not
                   stored on our servers.
                 </p>
               </div>
             </div>
-            <p className="text-sm text-dark-400 mb-4">Accepted cards:</p>
+            <p className="text-sm text-gray-500 mb-4">Accepted cards:</p>
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="flex items-center gap-4 p-4 bg-dark-900 rounded-lg">
+              <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
                 <div className="w-16 h-10 bg-blue-600 rounded flex items-center justify-center text-white font-bold text-sm">VISA</div>
-                <span className="text-dark-300">Visa Card</span>
+                <span className="text-gray-600">Visa Card</span>
               </div>
-              <div className="flex items-center gap-4 p-4 bg-dark-900 rounded-lg">
+              <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
                 <div className="w-16 h-10 bg-red-600 rounded flex items-center justify-center text-white font-bold text-sm">MC</div>
-                <span className="text-dark-300">Mastercard</span>
+                <span className="text-gray-600">Mastercard</span>
               </div>
-              <div className="flex items-center gap-4 p-4 bg-dark-900 rounded-lg">
-                <div className="w-16 h-10 bg-yellow-500 rounded flex items-center justify-center text-dark-900 font-bold text-sm">Visa E</div>
-                <span className="text-dark-300">Visa Electron</span>
+              <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+                <div className="w-16 h-10 bg-yellow-500 rounded flex items-center justify-center text-gray-900 font-bold text-sm">Visa E</div>
+                <span className="text-gray-600">Visa Electron</span>
               </div>
-              <div className="flex items-center gap-4 p-4 bg-dark-900 rounded-lg">
+              <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
                 <div className="w-16 h-10 bg-orange-500 rounded flex items-center justify-center text-white font-bold text-sm">Maest</div>
-                <span className="text-dark-300">Maestro</span>
+                <span className="text-gray-600">Maestro</span>
               </div>
             </div>
             <div className="mt-5 p-4 bg-green-500/10 border border-green-500/30 rounded-lg">
@@ -69,44 +69,44 @@ export default async function PlataPage() {
                 </svg>
                 <span className="text-green-400 font-semibold text-sm">100% Secure Payment</span>
               </div>
-              <p className="text-dark-400 text-xs">
+              <p className="text-gray-500 text-xs">
                 Active SSL certificate. All data is encrypted and transmitted directly to PayU.
                 We do not store or have access to your card details.
               </p>
             </div>
           </div>
 
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-2xl font-bold text-primary-400 mb-6">Cash on Delivery</h2>
-            <div className="flex items-start gap-4 p-4 bg-dark-900 rounded-lg">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-2xl font-bold text-blue-600 mb-6">Cash on Delivery</h2>
+            <div className="flex items-start gap-4 p-4 bg-gray-50 rounded-lg">
               <div className="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
                 <svg className="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
               </div>
               <div>
-                <h3 className="text-white font-semibold text-lg">Pay on Delivery</h3>
-                <p className="text-dark-400">Pay cash or by card directly to the courier when you receive the parcel</p>
-                <p className="text-green-400 font-semibold mt-2">No additional fees</p>
+                <h3 className="text-gray-900 font-semibold text-lg">Pay on Delivery</h3>
+                <p className="text-gray-500">Pay cash or by card directly to the courier when you receive the parcel</p>
+                <p className="text-green-600 font-semibold mt-2">No additional fees</p>
               </div>
             </div>
           </div>
 
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-2xl font-bold text-primary-400 mb-6">Bank Transfer</h2>
-            <div className="flex items-start gap-4 p-4 bg-dark-900 rounded-lg">
-              <div className="w-12 h-12 bg-primary-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
-                <svg className="w-6 h-6 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-2xl font-bold text-blue-600 mb-6">Bank Transfer</h2>
+            <div className="flex items-start gap-4 p-4 bg-gray-50 rounded-lg">
+              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                 </svg>
               </div>
               <div>
-                <h3 className="text-white font-semibold text-lg">Wire Transfer</h3>
-                <p className="text-dark-400 mb-4">For business orders or international payments</p>
-                <div className="bg-dark-800 p-4 rounded-lg text-sm">
-                  <p className="text-dark-300"><strong className="text-white">Beneficiary:</strong> {bankDetails?.beneficiary || 'Query Curious Limited'}</p>
-                  <p className="text-dark-300"><strong className="text-white">IBAN:</strong> {bankDetails?.iban?.replace(/\s/g, '') || 'Contact us for bank details'}</p>
-                  <p className="text-dark-300"><strong className="text-white">Bank:</strong> {bankDetails?.bankName || 'Contact us for bank details'}</p>
+                <h3 className="text-gray-900 font-semibold text-lg">Wire Transfer</h3>
+                <p className="text-gray-500 mb-4">For business orders or international payments</p>
+                <div className="bg-white p-4 rounded-lg text-sm">
+                  <p className="text-gray-600"><strong className="text-gray-900">Beneficiary:</strong> {bankDetails?.beneficiary || 'Query Curious Limited'}</p>
+                  <p className="text-gray-600"><strong className="text-gray-900">IBAN:</strong> {bankDetails?.iban?.replace(/\s/g, '') || 'Contact us for bank details'}</p>
+                  <p className="text-gray-600"><strong className="text-gray-900">Bank:</strong> {bankDetails?.bankName || 'Contact us for bank details'}</p>
                 </div>
               </div>
             </div>

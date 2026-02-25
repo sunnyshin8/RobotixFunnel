@@ -70,17 +70,17 @@ const MobileActions: React.FC<MobileActionsProps> = ({
           leaveTo="opacity-0"
         >
           <div
-            className="bg-dark-800 flex flex-col gap-y-3 justify-center items-center text-large-regular p-4 h-full w-full border-t border-dark-700"
+            className="bg-white flex flex-col gap-y-3 justify-center items-center text-large-regular p-4 h-full w-full border-t border-gray-200 shadow-lg"
             data-testid="mobile-actions"
           >
-            <div className="flex items-center gap-x-2 text-white">
+            <div className="flex items-center gap-x-2 text-gray-800">
               <span data-testid="mobile-title">{product.title}</span>
               <span>—</span>
               {selectedPrice ? (
-                <div className="flex items-end gap-x-2 text-primary-400">
+                <div className="flex items-end gap-x-2 text-blue-600">
                   {selectedPrice.price_type === "sale" && (
                     <p>
-                      <span className="line-through text-small-regular text-dark-400">
+                      <span className="line-through text-small-regular text-gray-400">
                         {selectedPrice.original_price}
                       </span>
                     </p>
@@ -110,7 +110,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                 <div className="flex items-center justify-between w-full">
                   <span>
                     {variant
-                      ? Object.values(options).join(" / ")
+                      ? Object.values(options).join(" / ")
                       : "Select Options"}
                   </span>
                   <ChevronDown />
@@ -126,8 +126,8 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                 {!variant
                   ? "Select Variant"
                   : !inStock
-                  ? "Out of Stock"
-                  : "Add to Cart"}
+                    ? "Out of Stock"
+                    : "Add to Cart"}
               </Button>
             </div>
           </div>
@@ -144,7 +144,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-dark-900 bg-opacity-80 backdrop-blur-sm" />
+            <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" />
           </Transition.Child>
 
           <div className="fixed bottom-0 inset-x-0">
@@ -165,13 +165,13 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                   <div className="w-full flex justify-end pr-6">
                     <button
                       onClick={close}
-                      className="bg-dark-700 w-12 h-12 rounded-full text-white flex justify-center items-center hover:bg-dark-600 transition-colors"
+                      className="bg-white w-12 h-12 rounded-full text-gray-600 flex justify-center items-center hover:bg-gray-100 transition-colors shadow-lg"
                       data-testid="close-modal-button"
                     >
                       <X />
                     </button>
                   </div>
-                  <div className="bg-dark-800 px-6 py-12 rounded-t-2xl">
+                  <div className="bg-white px-6 py-12 rounded-t-2xl shadow-lg">
                     {(product.variants?.length ?? 0) > 1 && (
                       <div className="flex flex-col gap-y-6">
                         {(product.options || []).map((option) => {

@@ -238,7 +238,7 @@ export default function ProductActions({
         {/* Stock Status */}
         {selectedVariant && (
           <div className="flex items-center justify-between py-2">
-            <span className="text-sm text-dark-300">
+            <span className="text-sm text-gray-600">
               {inStock ? (
                 <>Stock available: <span className="text-green-400 font-medium">{stockAvailable > 100 ? '100+' : stockAvailable} pcs</span></>
               ) : (
@@ -251,13 +251,13 @@ export default function ProductActions({
         {/* Quantity Selector - Responsive, no dropdown overlay */}
         {inStock && selectedVariant && (
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-            <label className="text-sm text-dark-300 shrink-0">Quantity:</label>
+            <label className="text-sm text-gray-600 shrink-0">Quantity:</label>
             <div className="flex items-center gap-2 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={decreaseQuantity}
                 disabled={quantity <= 1 || isAdding}
-                className="w-12 h-12 sm:w-10 sm:h-10 rounded-lg bg-dark-700 border border-dark-600 text-white hover:bg-dark-600 active:bg-dark-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center text-xl font-bold touch-manipulation"
+                className="w-12 h-12 sm:w-10 sm:h-10 rounded-lg bg-gray-100 border border-gray-200 text-gray-800 hover:bg-gray-200 active:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center text-xl font-bold touch-manipulation"
               >
                 −
               </button>
@@ -268,13 +268,13 @@ export default function ProductActions({
                 min={1}
                 max={maxQuantity}
                 disabled={isAdding}
-                className="flex-1 sm:w-20 h-12 sm:h-10 px-4 bg-dark-700 border border-dark-600 text-white rounded-lg text-center font-semibold text-lg [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                className="flex-1 sm:w-20 h-12 sm:h-10 px-4 bg-white border border-gray-200 text-gray-800 rounded-lg text-center font-semibold text-lg [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
               />
               <button
                 type="button"
                 onClick={increaseQuantity}
                 disabled={quantity >= maxQuantity || isAdding}
-                className="w-12 h-12 sm:w-10 sm:h-10 rounded-lg bg-dark-700 border border-dark-600 text-white hover:bg-dark-600 active:bg-dark-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center text-xl font-bold touch-manipulation"
+                className="w-12 h-12 sm:w-10 sm:h-10 rounded-lg bg-gray-100 border border-gray-200 text-gray-800 hover:bg-gray-200 active:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center text-xl font-bold touch-manipulation"
               >
                 +
               </button>
@@ -293,7 +293,7 @@ export default function ProductActions({
           }
           variant="default"
           className={`w-full h-14 sm:h-12 text-white font-bold text-lg rounded-xl shadow-lg transition-all duration-300 touch-manipulation ${inStock
-            ? 'bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 active:from-primary-700 active:to-primary-800 hover:shadow-primary-500/30'
+            ? 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 active:from-blue-700 active:to-blue-800 hover:shadow-blue-500/30'
             : 'bg-gray-600 cursor-not-allowed'
             }`}
           isLoading={isAdding}

@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { Button } from "@/components/ui"
 
@@ -13,7 +13,7 @@ const OrderOverview = ({ orders }: { orders: HttpTypes.StoreOrder[] }) => {
         {orders.map((o) => (
           <div
             key={o.id}
-            className="border-b border-dark-700 pb-6 last:pb-0 last:border-none"
+            className="border-b border-gray-200 pb-6 last:pb-0 last:border-none"
           >
             <OrderCard order={o} />
           </div>
@@ -28,7 +28,7 @@ const OrderOverview = ({ orders }: { orders: HttpTypes.StoreOrder[] }) => {
       data-testid="no-orders-container"
     >
       <h2 className="text-large-semi text-white">Nothing to see here</h2>
-      <p className="text-base-regular text-dark-300">
+      <p className="text-base-regular text-gray-600">
         You don't have any orders yet, let's change that {":)"}
       </p>
       <div className="mt-4">

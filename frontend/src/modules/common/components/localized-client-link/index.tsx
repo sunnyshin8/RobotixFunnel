@@ -1,13 +1,12 @@
 "use client"
 
 import Link from "next/link"
-import { useParams } from "next/navigation"
 import React from "react"
 
 /**
  * Optimized LocalizedClientLink with smart prefetching
- * - Categories/Products pages: prefetch on hover (reduces initial load)
- * - Critical navigation (home, store): prefetch immediately
+ * - Links generate clean URLs (no /ro prefix)
+ * - The middleware handles region routing internally via rewrite
  */
 const LocalizedClientLink = ({
   children,
@@ -23,17 +22,14 @@ const LocalizedClientLink = ({
   prefetch?: boolean
   [x: string]: any
 }) => {
-  const { countryCode } = useParams()
-  
   // Determine prefetch strategy based on link type
-  // Critical pages prefetch immediately, product lists prefetch on hover
-  const shouldPrefetch = prefetch !== undefined 
-    ? prefetch 
-    : href === "/" || href === "/store" // Only prefetch critical navigation by default
+  const shouldPrefetch = prefetch !== undefined
+    ? prefetch
+    : href === "/" || href === "/store"
 
   return (
-    <Link 
-      href={`/${countryCode}${href}`} 
+    <Link
+      href={href}
       prefetch={shouldPrefetch}
       {...props}
     >
@@ -43,3 +39,4 @@ const LocalizedClientLink = ({
 }
 
 export default LocalizedClientLink
+

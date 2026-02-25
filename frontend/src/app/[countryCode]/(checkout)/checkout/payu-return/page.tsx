@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useState, useRef } from "react"
 import { useSearchParams, useParams } from "next/navigation"
@@ -153,15 +153,15 @@ export default function PayUReturnPage() {
   }, [cartId, countryCode])
 
   return (
-    <div className="bg-dark-900 min-h-screen py-16">
+    <div className="bg-gray-50 min-h-screen py-16">
       <div className="content-container max-w-2xl mx-auto">
         {(status === 'loading' || status === 'completing') && (
           <div className="text-center py-20">
-            <div className="w-16 h-16 border-4 border-primary-500 border-t-transparent rounded-full animate-spin mx-auto mb-6"></div>
+            <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-6"></div>
             <h2 className="text-2xl font-bold text-white mb-2">
               {status === 'completing' ? 'Completing the order...' : 'Verifying payment...'}
             </h2>
-            <p className="text-dark-400">
+            <p className="text-gray-500">
               {status === 'completing' 
                 ? 'Payment confirmed. Creating your order...' 
                 : 'Please wait a moment.'}
@@ -170,36 +170,36 @@ export default function PayUReturnPage() {
         )}
 
         {status === 'success' && (
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8 text-center">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8 text-center">
             <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
               <svg className="w-10 h-10 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             </div>
             <h1 className="text-3xl font-bold text-white mb-3">Payment Successful! 🎉</h1>
-            <p className="text-dark-300 mb-6">
+            <p className="text-gray-600 mb-6">
               Your order was placed successfully and payment has been processed.
             </p>
             {orderDetails?.email && (
-              <p className="text-dark-400 text-sm mb-4">
+              <p className="text-gray-500 text-sm mb-4">
                 You will receive confirmation by email at: <strong className="text-white">{orderDetails.email}</strong>
               </p>
             )}
             {orderDetails?.total && (
-              <p className="text-dark-400 text-sm mb-6">
-                Total paid: <strong className="text-primary-400">{orderDetails.total}</strong>
+              <p className="text-gray-500 text-sm mb-6">
+                Total paid: <strong className="text-blue-600">{orderDetails.total}</strong>
               </p>
             )}
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <LocalizedClientLink 
                 href="/"
-                className="px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white font-bold rounded-xl transition-colors"
+                className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors"
               >
                 Back to Store
               </LocalizedClientLink>
               <LocalizedClientLink 
                 href="/account/orders"
-                className="px-6 py-3 bg-dark-700 hover:bg-dark-600 text-white font-medium rounded-xl transition-colors"
+                className="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-white font-medium rounded-xl transition-colors"
               >
                 My Orders
               </LocalizedClientLink>
@@ -208,25 +208,25 @@ export default function PayUReturnPage() {
         )}
 
         {status === 'pending' && (
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8 text-center">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8 text-center">
             <div className="w-20 h-20 bg-yellow-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
               <svg className="w-10 h-10 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
             <h1 className="text-3xl font-bold text-white mb-3">Payment Processing</h1>
-            <p className="text-dark-300 mb-6">
+            <p className="text-gray-600 mb-6">
               Your payment is being processed. You will receive an email confirmation when the transaction is completed.
             </p>
             {orderDetails?.orderId && (
-              <p className="text-dark-400 text-sm mb-4">
-                Payment reference: <code className="text-primary-400 bg-dark-700 px-2 py-1 rounded">{orderDetails.orderId}</code>
+              <p className="text-gray-500 text-sm mb-4">
+                Payment reference: <code className="text-blue-600 bg-gray-100 px-2 py-1 rounded">{orderDetails.orderId}</code>
               </p>
             )}
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <LocalizedClientLink 
                 href="/"
-                className="px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white font-bold rounded-xl transition-colors"
+                className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors"
               >
                 Back to Store
               </LocalizedClientLink>
@@ -235,26 +235,26 @@ export default function PayUReturnPage() {
         )}
 
         {status === 'error' && (
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8 text-center">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8 text-center">
             <div className="w-20 h-20 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
               <svg className="w-10 h-10 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </div>
             <h1 className="text-3xl font-bold text-white mb-3">Payment Error</h1>
-            <p className="text-dark-300 mb-6">
+            <p className="text-gray-600 mb-6">
               {errorMsg || 'An error occurred processing the payment. Please try again.'}
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <LocalizedClientLink 
                 href="/checkout?step=payment"
-                className="px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white font-bold rounded-xl transition-colors"
+                className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors"
               >
                 Try Again
               </LocalizedClientLink>
               <LocalizedClientLink 
                 href="/"
-                className="px-6 py-3 bg-dark-700 hover:bg-dark-600 text-white font-medium rounded-xl transition-colors"
+                className="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-white font-medium rounded-xl transition-colors"
               >
                 Back to Store
               </LocalizedClientLink>

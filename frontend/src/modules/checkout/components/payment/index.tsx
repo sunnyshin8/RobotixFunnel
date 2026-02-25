@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { Radio, RadioGroup } from "@headlessui/react"
 import { isStripeLike, paymentInfoMap } from "@lib/constants"
@@ -37,7 +37,7 @@ interface PaymentSetting {
   feeFixed?: number
 }
 
-const SETTINGS_URL = typeof window !== 'undefined' 
+const SETTINGS_URL = typeof window !== 'undefined'
   ? '/app/api/settings/payments?public=1'
   : 'http://localhost:3000/app/api/settings/payments?public=1'
 
@@ -105,10 +105,10 @@ const Payment = ({
   // For manual payment methods (COD, bank-transfer), we consider payment "ready"
   // when a selection is made, even without a payment session
   const hasManualPayment = selectedPaymentMethod === "cod" || selectedPaymentMethod === "bank-transfer" || selectedPaymentMethod === "payu-card"
-  
+
   // Check if shipping is configured (either via robotix shipping methods OR fixed-rate courier in metadata)
   const hasShipping = (cart?.shipping_methods?.length ?? 0) > 0 || !!cart?.metadata?.courier
-  
+
   const paymentReady =
     (activeSession && hasShipping) ||
     paidByGiftcard ||
@@ -132,7 +132,7 @@ const Payment = ({
   const handleSubmit = async () => {
     setIsLoading(true)
     setError(null)
-    
+
     try {
       // For manual payment methods (COD, bank transfer), ensure payment collection exists
       if (selectedPaymentMethod === "cod" || selectedPaymentMethod === "bank-transfer" || selectedPaymentMethod === "payu-card") {
@@ -147,7 +147,7 @@ const Payment = ({
             const paymentCollection = await createPaymentCollection(cart.id)
             paymentCollectionId = paymentCollection?.id
           }
-          
+
           // Step 2: Create payment session if payment collection exists and no active session
           if (paymentCollectionId && !activeSession) {
             await createPaymentSession(paymentCollectionId, "pp_system_default")
@@ -156,7 +156,7 @@ const Payment = ({
           console.warn('Payment session creation warning:', sessionErr?.message || sessionErr)
           // Don't block - some edge cases may still work
         }
-        
+
         setIsLoading(false)
         return router.push(
           pathname + "?" + createQueryString("step", "review"),
@@ -191,19 +191,19 @@ const Payment = ({
   }, [isOpen])
 
   return (
-    <div className="bg-dark-800 border border-dark-700 rounded-2xl p-6">
+    <div className="bg-white border border-gray-200 rounded-2xl p-6">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"
           className={clx(
-            "flex flex-row text-2xl font-bold text-white gap-x-2 items-baseline",
+            "flex flex-row text-2xl font-bold text-gray-900 gap-x-2 items-baseline",
             {
               "opacity-50 pointer-events-none select-none":
                 !isOpen && !paymentReady,
             }
           )}
         >
-          <span className="w-8 h-8 bg-primary-500 rounded-full flex items-center justify-center text-sm">3</span>
+          <span className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-sm">3</span>
           Payment
           {!isOpen && paymentReady && <CheckCircle2 className="text-accent-500" />}
         </Heading>
@@ -211,7 +211,7 @@ const Payment = ({
           <Text>
             <button
               onClick={handleEdit}
-              className="text-primary-400 hover:text-primary-300 font-medium"
+              className="text-blue-600 hover:text-primary-300 font-medium"
               data-testid="edit-payment-button"
             >
               Edit
@@ -252,7 +252,7 @@ const Payment = ({
           ) : !paidByGiftcard ? (
             <>
               <div className="mb-4">
-                <p className="text-dark-300 text-sm mb-4">
+                <p className="text-gray-600 text-sm mb-4">
                   Select your preferred payment method:
                 </p>
                 <RadioGroup
@@ -260,51 +260,51 @@ const Payment = ({
                   onChange={(value: string) => setSelectedPaymentMethod(value)}
                 >
                   {isCodActive && (
-                    <Radio 
-                      value="cod" 
-                      className="flex items-start gap-x-3 p-4 bg-dark-700 border border-dark-600 rounded-xl mb-3 hover:border-primary-500 transition cursor-pointer"
+                    <Radio
+                      value="cod"
+                      className="flex items-start gap-x-3 p-4 bg-gray-100 border border-gray-200 rounded-xl mb-3 hover:border-blue-500 transition cursor-pointer"
                     >
                       {({ checked }: { checked: boolean }) => (
                         <div className="flex items-start gap-3 w-full">
                           <div className={clx(
                             "w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5",
-                            checked ? "border-primary-500 bg-primary-500" : "border-dark-400"
+                            checked ? "border-blue-500 bg-blue-600" : "border-gray-300"
                           )}>
                             {checked && <div className="w-2 h-2 bg-white rounded-full" />}
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-1">
-                              <span className="text-white font-medium">💵 Cash on Delivery</span>
+                              <span className="text-gray-900 font-medium">💵 Cash on Delivery</span>
                               <span className="px-2 py-0.5 bg-accent-500/20 text-accent-400 text-xs rounded-full">Recommended</span>
                             </div>
-                            <p className="text-dark-300 text-sm">Pay cash when you receive your package</p>
+                            <p className="text-gray-600 text-sm">Pay cash when you receive your package</p>
                           </div>
                         </div>
                       )}
                     </Radio>
                   )}
                   {isBankActive && bankSetting && (
-                    <Radio 
-                      value="bank-transfer" 
-                      className="flex items-start gap-x-3 p-4 bg-dark-700 border border-dark-600 rounded-xl mb-3 hover:border-primary-500 transition cursor-pointer"
+                    <Radio
+                      value="bank-transfer"
+                      className="flex items-start gap-x-3 p-4 bg-gray-100 border border-gray-200 rounded-xl mb-3 hover:border-blue-500 transition cursor-pointer"
                     >
                       {({ checked }: { checked: boolean }) => (
                         <div className="flex items-start gap-3 w-full">
                           <div className={clx(
                             "w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5",
-                            checked ? "border-primary-500 bg-primary-500" : "border-dark-400"
+                            checked ? "border-blue-500 bg-blue-600" : "border-gray-300"
                           )}>
                             {checked && <div className="w-2 h-2 bg-white rounded-full" />}
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-1">
-                              <span className="text-white font-medium">🏦 Bank Transfer</span>
+                              <span className="text-gray-900 font-medium">🏦 Bank Transfer</span>
                             </div>
-                            <p className="text-dark-300 text-sm">You'll receive bank details by email after placing the order</p>
-                            <div className="mt-2 p-3 bg-dark-600/50 rounded-lg text-xs text-dark-300">
-                              {bankSetting.iban && <p><strong className="text-white">IBAN:</strong> {bankSetting.iban}</p>}
-                              {bankSetting.beneficiary && <p><strong className="text-white">Beneficiary:</strong> {bankSetting.beneficiary}</p>}
-                              {bankSetting.bankName && <p><strong className="text-white">Bank:</strong> {bankSetting.bankName}</p>}
+                            <p className="text-gray-600 text-sm">You'll receive bank details by email after placing the order</p>
+                            <div className="mt-2 p-3 bg-gray-200/50 rounded-lg text-xs text-gray-600">
+                              {bankSetting.iban && <p><strong className="text-gray-900">IBAN:</strong> {bankSetting.iban}</p>}
+                              {bankSetting.beneficiary && <p><strong className="text-gray-900">Beneficiary:</strong> {bankSetting.beneficiary}</p>}
+                              {bankSetting.bankName && <p><strong className="text-gray-900">Bank:</strong> {bankSetting.bankName}</p>}
                             </div>
                           </div>
                         </div>
@@ -312,46 +312,46 @@ const Payment = ({
                     </Radio>
                   )}
                   {isPayuActive && (
-                    <Radio 
-                      value="payu-card" 
-                      className="flex items-start gap-x-3 p-4 bg-dark-700 border border-dark-600 rounded-xl mb-3 hover:border-primary-500 transition cursor-pointer"
+                    <Radio
+                      value="payu-card"
+                      className="flex items-start gap-x-3 p-4 bg-gray-100 border border-gray-200 rounded-xl mb-3 hover:border-blue-500 transition cursor-pointer"
                     >
                       {({ checked }: { checked: boolean }) => (
                         <div className="flex items-start gap-3 w-full">
                           <div className={clx(
                             "w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5",
-                            checked ? "border-primary-500 bg-primary-500" : "border-dark-400"
+                            checked ? "border-blue-500 bg-blue-600" : "border-gray-300"
                           )}>
                             {checked && <div className="w-2 h-2 bg-white rounded-full" />}
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-1">
-                              <span className="text-white font-medium">💳 Card Online (PayU)</span>
+                              <span className="text-gray-900 font-medium">💳 Card Online (PayU)</span>
                               <span className="px-2 py-0.5 bg-blue-500/20 text-blue-400 text-xs rounded-full">Secure</span>
                             </div>
-                            <p className="text-dark-300 text-sm">Secure payment with Visa / Mastercard via PayU</p>
+                            <p className="text-gray-600 text-sm">Secure payment with Visa / Mastercard via PayU</p>
                           </div>
                         </div>
                       )}
                     </Radio>
                   )}
                   {!isPayuActive && !isCardActive && (
-                    <Radio 
-                      value="card-online" 
-                      className="flex items-start gap-x-3 p-4 bg-dark-700/50 border border-dark-600 rounded-xl opacity-50 cursor-not-allowed"
+                    <Radio
+                      value="card-online"
+                      className="flex items-start gap-x-3 p-4 bg-gray-100 border border-gray-200 rounded-xl opacity-50 cursor-not-allowed"
                       disabled
                     >
                       {({ checked }: { checked: boolean }) => (
                         <div className="flex items-start gap-3 w-full">
-                          <div className="w-5 h-5 rounded-full border-2 border-dark-500 flex items-center justify-center mt-0.5">
-                            <div className="w-2 h-2 bg-dark-500 rounded-full" />
+                          <div className="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center mt-0.5">
+                            <div className="w-2 h-2 bg-gray-300 rounded-full" />
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-1">
-                              <span className="text-dark-400 font-medium">💳 Card Online</span>
-                              <span className="px-2 py-0.5 bg-dark-600 text-dark-400 text-xs rounded-full">Coming soon</span>
+                              <span className="text-gray-500 font-medium">💳 Card Online</span>
+                              <span className="px-2 py-0.5 bg-gray-200 text-gray-500 text-xs rounded-full">Coming soon</span>
                             </div>
-                            <p className="text-dark-400 text-sm">Secure card payment (coming soon)</p>
+                            <p className="text-gray-500 text-sm">Secure card payment (coming soon)</p>
                           </div>
                         </div>
                       )}
@@ -364,11 +364,11 @@ const Payment = ({
 
           {paidByGiftcard && (
             <div className="flex flex-col w-1/3">
-              <Text className="txt-medium-plus text-white font-semibold mb-1">
+              <Text className="txt-medium-plus text-gray-900 font-semibold mb-1">
                 Payment Method
               </Text>
               <Text
-                className="txt-medium text-dark-300"
+                className="txt-medium text-gray-600"
                 data-testid="payment-method-summary"
               >
                 Gift Card
@@ -383,7 +383,7 @@ const Payment = ({
 
           <Button
             size="large"
-            className="mt-6 w-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-bold rounded-xl"
+            className="mt-6 w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold rounded-xl"
             onClick={handleSubmit}
             isLoading={isLoading}
             disabled={
@@ -402,17 +402,17 @@ const Payment = ({
           {cart && paymentReady ? (
             <div className="flex items-start gap-x-1 w-full">
               <div className="flex flex-col w-1/3">
-                <Text className="txt-medium-plus text-white font-semibold mb-1">
+                <Text className="txt-medium-plus text-gray-900 font-semibold mb-1">
                   Payment Method
                 </Text>
                 <Text
-                  className="txt-medium text-dark-300"
+                  className="txt-medium text-gray-600"
                   data-testid="payment-method-summary"
                 >
                   {selectedPaymentMethod === "cod" ? "💵 Cash on Delivery" :
-                   selectedPaymentMethod === "bank-transfer" ? "🏦 Bank Transfer" :
-                   selectedPaymentMethod === "payu-card" ? "💳 Card Online (PayU)" :
-                   paymentInfoMap[activeSession?.provider_id]?.title || activeSession?.provider_id}
+                    selectedPaymentMethod === "bank-transfer" ? "🏦 Bank Transfer" :
+                      selectedPaymentMethod === "payu-card" ? "💳 Card Online (PayU)" :
+                        paymentInfoMap[activeSession?.provider_id]?.title || activeSession?.provider_id}
                 </Text>
               </div>
             </div>
@@ -422,7 +422,7 @@ const Payment = ({
                 Payment Method
               </Text>
               <Text
-                className="txt-medium text-dark-300"
+                className="txt-medium text-gray-600"
                 data-testid="payment-method-summary"
               >
                 Gift Card

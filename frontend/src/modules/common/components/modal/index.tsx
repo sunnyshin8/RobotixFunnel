@@ -1,4 +1,4 @@
-import { Dialog, Transition } from "@headlessui/react"
+﻿import { Dialog, Transition } from "@headlessui/react"
 import { clx } from "@/components/ui"
 import React, { Fragment } from "react"
 
@@ -34,7 +34,7 @@ const Modal = ({
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-dark-900 bg-opacity-80 backdrop-blur-md h-screen" />
+          <div className="fixed inset-0 bg-gray-50 bg-opacity-80 backdrop-blur-md h-screen" />
         </Transition.Child>
 
         <div className="fixed inset-0 overflow-y-hidden">
@@ -65,7 +65,7 @@ const Modal = ({
                     "max-w-xl": size === "medium",
                     "max-w-3xl": size === "large",
                     "bg-transparent shadow-none": search,
-                    "bg-dark-800 shadow-xl border border-dark-700 rounded-2xl": !search,
+                    "bg-white shadow-xl border border-gray-200 rounded-2xl": !search,
                   }
                 )}
               >
@@ -86,7 +86,7 @@ const Title: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     <Dialog.Title className="flex items-center justify-between">
       <div className="text-large-semi text-white">{children}</div>
       <div>
-        <button onClick={close} data-testid="close-modal-button" className="text-dark-400 hover:text-white transition-colors">
+        <button onClick={close} data-testid="close-modal-button" className="text-gray-500 hover:text-white transition-colors">
           <X size={20} />
         </button>
       </div>
@@ -96,7 +96,7 @@ const Title: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
 const Description: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
-    <Dialog.Description className="flex text-small-regular text-dark-300 items-center justify-center pt-2 pb-4 h-full">
+    <Dialog.Description className="flex text-small-regular text-gray-600 items-center justify-center pt-2 pb-4 h-full">
       {children}
     </Dialog.Description>
   )

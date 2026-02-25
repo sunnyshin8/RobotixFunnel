@@ -1,4 +1,4 @@
-import { Metadata } from "next"
+﻿import { Metadata } from "next"
 import { retrieveCustomer } from "@lib/data/customer"
 import { notFound } from "next/navigation"
 import CustomerInvoices from "@modules/account/components/invoices"
@@ -19,7 +19,7 @@ export default async function InvoicesPage() {
     <div className="w-full" data-testid="invoices-page">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-white">My Invoices</h1>
-        <p className="text-dark-400 mt-1">View and download invoices for your orders</p>
+        <p className="text-gray-500 mt-1">View and download invoices for your orders</p>
       </div>
       <CustomerInvoices customer={customer} />
     </div>

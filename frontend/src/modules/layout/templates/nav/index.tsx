@@ -32,7 +32,7 @@ export default async function Nav() {
   const countryCode = regions?.[0]?.countries?.[0]?.iso_2 || "ro"
 
   return (
-    <div>
+    <div className="relative z-[60]">
       {/* Top bar with phone & info - Light Theme */}
       <div className="bg-clay-bg text-clay-text-secondary py-1.5 text-[10px] uppercase tracking-widest hidden small:block border-b border-gray-200">
         <div className="content-container flex justify-between items-center px-6">
@@ -44,7 +44,7 @@ export default async function Nav() {
             <span className="font-medium">Premium European Logistics</span>
           </div>
           <div className="flex items-center gap-6">
-            <a href="/warehouse/" target="_blank" className="flex items-center gap-1.5 text-blue-600 hover:text-blue-700 transition-all duration-300 font-bold">
+            <a href="http://localhost:4000" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-blue-600 hover:text-blue-700 transition-all duration-300 font-bold">
               <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse"></span>
               LIVE CONSOLE
             </a>
@@ -53,7 +53,7 @@ export default async function Nav() {
       </div>
 
       {/* Main header - Premium Frosted Glass */}
-      <header className="relative h-20 mx-auto duration-500 header-dark group-hover:bg-white/90">
+      <header className="relative z-[60] h-20 mx-auto duration-500 header-clay group-hover:bg-white/90">
         <nav className="content-container flex items-center justify-between w-full h-full px-6" aria-label="Main navigation">
           {/* Left - Category Menu */}
           <div className="flex-1 basis-0 h-full flex items-center gap-4">

@@ -1,4 +1,4 @@
-import { Metadata } from "next"
+﻿import { Metadata } from "next"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { listCategories } from "@lib/data/categories"
 import CategoriesGrid from "@modules/categories/components/categories-grid"
@@ -13,16 +13,16 @@ export default async function CategoriesPage() {
 
   if (!categories || categories.length === 0) {
     return (
-      <div className="min-h-[50vh] flex items-center justify-center bg-dark-900">
-        <p className="text-dark-400">No categories available.</p>
+      <div className="min-h-[50vh] flex items-center justify-center bg-gray-50">
+        <p className="text-gray-500">No categories available.</p>
       </div>
     )
   }
 
   return (
-    <div className="bg-dark-900 min-h-screen">
+    <div className="bg-gray-50 min-h-screen">
       {/* Hero Section with Radio Waves */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-dark-950 to-dark-900 py-16">
+      <div className="relative overflow-hidden bg-gradient-to-b from-blue-100/50 to-gray-50 py-16">
         {/* Animated Radio Waves Background */}
         <div className="absolute inset-0 overflow-hidden opacity-20">
           <svg className="absolute w-[200%] h-[200%] -left-1/2 -top-1/2" viewBox="0 0 1000 1000">
@@ -51,16 +51,16 @@ export default async function CategoriesPage() {
         </div>
 
         <div className="relative content-container text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-500/10 rounded-full text-primary-400 text-sm font-medium mb-4 border border-primary-500/20">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 rounded-full text-blue-600 text-sm font-medium mb-4 border border-blue-500/20">
             <svg className="w-4 h-4 animate-pulse" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 6c-3.87 0-7 3.13-7 7h2c0-2.76 2.24-5 5-5s5 2.24 5 5h2c0-3.87-3.13-7-7-7zm0-4C6.48 2 2 6.48 2 12h2c0-4.42 3.58-8 8-8s8 3.58 8 8h2c0-5.52-4.48-10-10-10zm0 8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
             </svg>
             Radio Communications & Electronics
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Product <span className="text-primary-400">Categories</span>
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+            Product <span className="text-blue-600">Categories</span>
           </h1>
-          <p className="text-xl text-dark-300 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             Explore our complete range of professional communication equipment and accessories
           </p>
         </div>
@@ -72,14 +72,14 @@ export default async function CategoriesPage() {
       </div>
 
       {/* Bottom CTA */}
-      <div className="bg-gradient-to-r from-primary-900/50 via-dark-900 to-primary-900/50 py-16">
+      <div className="bg-gradient-to-r from-blue-50/50 via-white to-blue-50/50 py-16 border-y border-gray-100">
         <div className="content-container text-center">
-          <h2 className="text-2xl font-bold text-white mb-4">Didn&apos;t find what you&apos;re looking for?</h2>
-          <p className="text-dark-300 mb-6">Contact us for personalised assistance</p>
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">Didn&apos;t find what you&apos;re looking for?</h2>
+          <p className="text-gray-600 mb-6">Contact us for personalised assistance</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <LocalizedClientLink
               href="/store"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary-500 text-white font-medium rounded-lg hover:bg-primary-600 transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
@@ -88,7 +88,7 @@ export default async function CategoriesPage() {
             </LocalizedClientLink>
             <LocalizedClientLink
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-dark-700 text-white font-medium rounded-lg hover:bg-dark-600 transition-colors border border-dark-600"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gray-100 text-gray-700 font-medium rounded-lg hover:bg-gray-200 transition-colors border border-gray-200"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />

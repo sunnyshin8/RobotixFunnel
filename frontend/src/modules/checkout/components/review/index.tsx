@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { Heading, Text, clx } from "@/components/ui"
 
@@ -19,7 +19,7 @@ const Review = ({ cart }: { cart: any }) => {
   })
 
   return (
-    <div className="bg-dark-800 border border-dark-700 rounded-2xl p-6">
+    <div className="bg-white border border-gray-200 rounded-2xl p-6">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"
@@ -30,7 +30,7 @@ const Review = ({ cart }: { cart: any }) => {
             }
           )}
         >
-          <span className="w-8 h-8 bg-primary-500 rounded-full flex items-center justify-center text-sm">4</span>
+          <span className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-sm">4</span>
           Order Review
         </Heading>
       </div>
@@ -38,7 +38,7 @@ const Review = ({ cart }: { cart: any }) => {
         <>
           <div className="flex items-start gap-x-1 w-full mb-6">
             <div className="w-full">
-              <Text className="txt-medium-plus text-dark-300 leading-relaxed">
+              <Text className="txt-medium-plus text-gray-600 leading-relaxed">
                 By clicking Place Order, you confirm that you have read,
                 understood and accepted the Terms and Conditions, Sale Policy
                 and Return Policy, and that you have read the Privacy Policy

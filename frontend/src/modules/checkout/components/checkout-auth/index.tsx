@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState, useActionState } from "react"
 import { loginForCheckout, signupForCheckout } from "@lib/data/checkout-auth"
@@ -56,22 +56,22 @@ const CheckoutAuthPrompt = () => {
 
   if (mode === "prompt") {
     return (
-      <div className="bg-dark-800 border border-dark-700 rounded-xl p-6 mb-6">
+      <div className="bg-white border border-gray-200 rounded-xl p-6 mb-6">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-10 h-10 bg-primary-500/20 rounded-full flex items-center justify-center">
-            <svg className="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+            <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
             </svg>
           </div>
           <div>
             <h2 className="text-lg font-semibold text-white">Your Details</h2>
-            <p className="text-sm text-dark-400">Sign in to complete your order</p>
+            <p className="text-sm text-gray-500">Sign in to complete your order</p>
           </div>
         </div>
 
         <button
           onClick={handleGoogleLogin}
-          className="w-full flex items-center justify-center gap-3 py-3 px-4 border border-dark-600 rounded-lg bg-white hover:bg-gray-50 transition-colors font-medium text-gray-700 mb-3"
+          className="w-full flex items-center justify-center gap-3 py-3 px-4 border border-gray-200 rounded-lg bg-white hover:bg-gray-50 transition-colors font-medium text-gray-700 mb-3"
           data-testid="checkout-google-option"
         >
           <GoogleIcon />
@@ -80,19 +80,19 @@ const CheckoutAuthPrompt = () => {
 
         <div className="relative w-full my-4">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-dark-600"></div>
+            <div className="w-full border-t border-gray-200"></div>
           </div>
           <div className="relative flex justify-center text-xs">
-            <span className="bg-dark-800 px-3 text-dark-400">or with email</span>
+            <span className="bg-white px-3 text-gray-500">or with email</span>
           </div>
         </div>
 
         <button
           onClick={() => setMode("email")}
-          className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-dark-700 hover:bg-dark-600 border border-dark-600 rounded-lg transition-colors text-white font-medium mb-3"
+          className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-lg transition-colors text-white font-medium mb-3"
           data-testid="checkout-email-option"
         >
-          <svg className="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
           </svg>
           Continue with email
@@ -100,13 +100,13 @@ const CheckoutAuthPrompt = () => {
 
         <button
           onClick={() => setMode("guest")}
-          className="w-full text-center py-2 text-sm text-dark-400 hover:text-dark-300 transition-colors"
+          className="w-full text-center py-2 text-sm text-gray-500 hover:text-gray-600 transition-colors"
           data-testid="continue-as-guest"
         >
           Continue as guest
         </button>
 
-        <div className="mt-3 p-3 bg-primary-500/10 border border-primary-500/20 rounded-lg">
+        <div className="mt-3 p-3 bg-blue-50 border border-blue-500/20 rounded-lg">
           <p className="text-xs text-primary-300 flex items-center gap-2">
             <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -119,11 +119,11 @@ const CheckoutAuthPrompt = () => {
   }
 
   return (
-    <div className="bg-dark-800 border border-dark-700 rounded-xl p-6 mb-6">
+    <div className="bg-white border border-gray-200 rounded-xl p-6 mb-6">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-primary-500/20 rounded-full flex items-center justify-center">
-            <svg className="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+            <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
           </div>
@@ -133,7 +133,7 @@ const CheckoutAuthPrompt = () => {
               {emailStep === "login" && "Welcome back!"}
               {emailStep === "register" && "Create account"}
             </h2>
-            <p className="text-sm text-dark-400">
+            <p className="text-sm text-gray-500">
               {emailStep === "enter" && "We'll automatically check if you have an account"}
               {emailStep === "login" && email}
               {emailStep === "register" && email}
@@ -142,7 +142,7 @@ const CheckoutAuthPrompt = () => {
         </div>
         <button
           onClick={() => { setMode("prompt"); setEmailStep("enter"); setAuthError("") }}
-          className="text-dark-400 hover:text-white transition-colors p-1"
+          className="text-gray-500 hover:text-white transition-colors p-1"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -152,7 +152,7 @@ const CheckoutAuthPrompt = () => {
 
       <button
         onClick={handleGoogleLogin}
-        className="w-full flex items-center justify-center gap-3 py-2.5 px-4 border border-dark-600 rounded-lg bg-white hover:bg-gray-50 transition-colors font-medium text-gray-700 mb-4"
+        className="w-full flex items-center justify-center gap-3 py-2.5 px-4 border border-gray-200 rounded-lg bg-white hover:bg-gray-50 transition-colors font-medium text-gray-700 mb-4"
       >
         <GoogleIcon />
         <span className="text-sm">Continue with Google</span>
@@ -160,10 +160,10 @@ const CheckoutAuthPrompt = () => {
 
       <div className="relative w-full mb-4">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-dark-600"></div>
+          <div className="w-full border-t border-gray-200"></div>
         </div>
         <div className="relative flex justify-center text-xs">
-          <span className="bg-dark-800 px-3 text-dark-400">or with email</span>
+          <span className="bg-white px-3 text-gray-500">or with email</span>
         </div>
       </div>
 
@@ -183,7 +183,7 @@ const CheckoutAuthPrompt = () => {
           <button
             onClick={handleEmailCheck}
             disabled={checking}
-            className="w-full h-10 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-medium rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full h-10 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
           >
             {checking ? "Checking..." : "Continue"}
           </button>
@@ -214,12 +214,12 @@ const CheckoutAuthPrompt = () => {
             <button
               type="button"
               onClick={() => setEmailStep("enter")}
-              className="flex-1 h-10 bg-dark-700 hover:bg-dark-600 text-white font-medium rounded-lg transition-colors"
+              className="flex-1 h-10 bg-gray-100 hover:bg-gray-200 text-white font-medium rounded-lg transition-colors"
             >
               Back
             </button>
             <SubmitButton
-              className="flex-1 h-10 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-medium rounded-lg"
+              className="flex-1 h-10 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium rounded-lg"
               data-testid="checkout-login-submit"
             >
               Sign in
@@ -250,7 +250,7 @@ const CheckoutAuthPrompt = () => {
             <button
               type="button"
               onClick={() => setEmailStep("enter")}
-              className="flex-1 h-10 bg-dark-700 hover:bg-dark-600 text-white font-medium rounded-lg transition-colors"
+              className="flex-1 h-10 bg-gray-100 hover:bg-gray-200 text-white font-medium rounded-lg transition-colors"
             >
               Back
             </button>

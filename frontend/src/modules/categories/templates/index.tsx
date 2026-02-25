@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation"
+﻿import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
 import InteractiveLink from "@modules/common/components/interactive-link"
@@ -67,10 +67,10 @@ export default async function CategoryTemplate({
                 name="q"
                 defaultValue={searchQuery}
                 placeholder={`Search in ${category.name}...`}
-                className="w-full px-6 py-4 pl-14 bg-dark-800 border border-dark-700 rounded-2xl text-white placeholder-dark-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 text-lg shadow-xl"
+                className="w-full px-6 py-4 pl-14 bg-white border border-gray-200 rounded-2xl text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-lg shadow-xl"
               />
               <svg 
-                className="absolute left-5 top-1/2 -translate-y-1/2 w-6 h-6 text-dark-400"
+                className="absolute left-5 top-1/2 -translate-y-1/2 w-6 h-6 text-gray-500"
                 fill="none" 
                 stroke="currentColor" 
                 viewBox="0 0 24 24"
@@ -79,7 +79,7 @@ export default async function CategoryTemplate({
               </svg>
               <button
                 type="submit"
-                className="absolute right-2 top-1/2 -translate-y-1/2 px-6 py-2 bg-primary-500 text-white font-medium rounded-xl hover:bg-primary-600 transition-colors"
+                className="absolute right-2 top-1/2 -translate-y-1/2 px-6 py-2 bg-blue-600 text-white font-medium rounded-xl hover:bg-blue-700 transition-colors"
               >
                 Search
               </button>
@@ -104,22 +104,22 @@ export default async function CategoryTemplate({
           <div className="flex flex-wrap items-center gap-2 mb-4 text-sm">
             <LocalizedClientLink 
               href="/store" 
-              className="text-dark-400 hover:text-primary-400 transition-colors"
+              className="text-gray-500 hover:text-blue-600 transition-colors"
             >
               Store
             </LocalizedClientLink>
             {parents.reverse().map((parent) => (
               <span key={parent.id} className="flex items-center gap-2">
-                <span className="text-dark-600">/</span>
+                <span className="text-gray-300">/</span>
                 <LocalizedClientLink
-                  className="text-dark-400 hover:text-primary-400 transition-colors"
+                  className="text-gray-500 hover:text-blue-600 transition-colors"
                   href={`/categories/${parent.handle}`}
                 >
                   {parent.name}
                 </LocalizedClientLink>
               </span>
             ))}
-            <span className="text-dark-600">/</span>
+            <span className="text-gray-300">/</span>
             <span className="text-white font-medium">{category.name}</span>
           </div>
           
@@ -127,17 +127,17 @@ export default async function CategoryTemplate({
           <div className="flex flex-col small:flex-row small:items-center small:justify-between gap-4 mb-6">
             <div>
               <h1 className="text-2xl font-bold text-white flex items-center gap-3" data-testid="category-page-title">
-                <span className="w-1.5 h-7 bg-primary-500 rounded-full"></span>
+                <span className="w-1.5 h-7 bg-blue-600 rounded-full"></span>
                 {category.name}
               </h1>
               {category.description && (
-                <p className="text-dark-400 mt-2 text-sm">{category.description}</p>
+                <p className="text-gray-500 mt-2 text-sm">{category.description}</p>
               )}
             </div>
             
             {/* Sort Dropdown */}
             <div className="flex items-center gap-3">
-              <span className="text-dark-400 text-sm hidden small:inline">Sort:</span>
+              <span className="text-gray-500 text-sm hidden small:inline">Sort:</span>
               <SortDropdown sortBy={sort} />
             </div>
           </div>
@@ -149,7 +149,7 @@ export default async function CategoryTemplate({
                 <LocalizedClientLink
                   key={c.id}
                   href={`/categories/${c.handle}`}
-                  className="px-4 py-2 bg-dark-700 hover:bg-dark-600 text-dark-300 hover:text-white rounded-lg text-sm transition-colors border border-dark-600"
+                  className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 hover:text-white rounded-lg text-sm transition-colors border border-gray-200"
                 >
                   {c.name}
                 </LocalizedClientLink>

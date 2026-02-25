@@ -101,7 +101,7 @@ export async function signup(_currentState: unknown, formData: FormData) {
     return error.toString()
   }
 
-  redirect("/ro/account")
+  redirect("/account")
 }
 
 export async function login(_currentState: unknown, formData: FormData) {
@@ -111,7 +111,7 @@ export async function login(_currentState: unknown, formData: FormData) {
   try {
     const token = await sdk.auth.login("customer", "emailpass", { email, password })
     await setAuthToken(token as string)
-    
+
     const customerCacheTag = await getCacheTag("customers")
     revalidateTag(customerCacheTag)
 
@@ -129,7 +129,7 @@ export async function login(_currentState: unknown, formData: FormData) {
   }
 
   // Redirect to trigger a fresh server render with the new auth token
-  redirect("/ro/account")
+  redirect("/account")
 }
 
 export async function signout(countryCode: string) {

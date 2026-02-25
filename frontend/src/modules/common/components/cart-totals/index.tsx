@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { convertToLocale } from "@lib/util/money"
 import React, { useEffect, useState } from "react"
@@ -63,7 +63,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals, useFixedShipping = fals
 
   return (
     <div>
-      <div className="flex flex-col gap-y-3 txt-medium text-dark-300">
+      <div className="flex flex-col gap-y-3 txt-medium text-gray-600">
         <div className="flex items-center justify-between">
           <span>Subtotal (excl. shipping & VAT)</span>
           <span className="text-white" data-testid="cart-subtotal" data-value={item_subtotal || 0}>
@@ -74,7 +74,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals, useFixedShipping = fals
           <span className="flex items-center gap-2">
             Shipping
             {(!shipping_subtotal || shipping_subtotal === 0 || useFixedShipping) && (
-              <span className="text-xs text-primary-400">(flat rate)</span>
+              <span className="text-xs text-blue-600">(flat rate)</span>
             )}
           </span>
           <span className="text-white" data-testid="cart-shipping" data-value={effectiveShipping}>
@@ -104,18 +104,18 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals, useFixedShipping = fals
           </span>
         </div>
       </div>
-      <div className="h-px w-full border-b border-dark-600 my-4" />
+      <div className="h-px w-full border-b border-gray-200 my-4" />
       <div className="flex items-center justify-between text-white mb-2 txt-medium">
         <span className="text-lg font-semibold">Total</span>
         <span
-          className="text-2xl font-bold text-primary-400"
+          className="text-2xl font-bold text-blue-600"
           data-testid="cart-total"
           data-value={adjustedTotal}
         >
           {convertToLocale({ amount: adjustedTotal, currency_code })}
         </span>
       </div>
-      <div className="h-px w-full border-b border-dark-600 mt-4" />
+      <div className="h-px w-full border-b border-gray-200 mt-4" />
     </div>
   )
 }

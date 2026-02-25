@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { IconBadge, clx } from "@/components/ui"
 import {
@@ -66,7 +66,7 @@ const CartItemSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
           <select
             ref={innerRef}
             {...props}
-            className="appearance-none bg-dark-800 text-white border-none px-4 transition-colors duration-150 focus:border-gray-700 outline-none w-16 h-16 items-center justify-center"
+            className="appearance-none bg-white text-white border-none px-4 transition-colors duration-150 focus:border-gray-700 outline-none w-16 h-16 items-center justify-center"
             style={{ backgroundColor: '#1f2937', color: '#ffffff' }}
           >
             <option disabled value="" style={{ backgroundColor: '#1f2937', color: '#9ca3af' }}>

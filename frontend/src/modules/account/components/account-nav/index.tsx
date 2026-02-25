@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { clx } from "@/components/ui"
 import { LogOut } from "lucide-react"
@@ -30,7 +30,7 @@ const AccountNav = ({
         {route !== `/${countryCode}/account` ? (
           <LocalizedClientLink
             href="/account"
-            className="flex items-center gap-x-2 text-dark-300 py-2"
+            className="flex items-center gap-x-2 text-gray-600 py-2"
             data-testid="account-main-link"
           >
             <>
@@ -48,7 +48,7 @@ const AccountNav = ({
                 <li>
                   <LocalizedClientLink
                     href="/account/profile"
-                    className="flex items-center justify-between py-4 border-b border-dark-700 px-4 text-dark-300 hover:text-primary-400"
+                    className="flex items-center justify-between py-4 border-b border-gray-200 px-4 text-gray-600 hover:text-blue-600"
                     data-testid="profile-link"
                   >
                     <>
@@ -63,7 +63,7 @@ const AccountNav = ({
                 <li>
                   <LocalizedClientLink
                     href="/account/addresses"
-                    className="flex items-center justify-between py-4 border-b border-dark-700 px-4 text-dark-300 hover:text-primary-400"
+                    className="flex items-center justify-between py-4 border-b border-gray-200 px-4 text-gray-600 hover:text-blue-600"
                     data-testid="addresses-link"
                   >
                     <>
@@ -78,7 +78,7 @@ const AccountNav = ({
                 <li>
                   <LocalizedClientLink
                     href="/account/orders"
-                    className="flex items-center justify-between py-4 border-b border-dark-700 px-4 text-dark-300 hover:text-primary-400"
+                    className="flex items-center justify-between py-4 border-b border-gray-200 px-4 text-gray-600 hover:text-blue-600"
                     data-testid="orders-link"
                   >
                     <div className="flex items-center gap-x-2">
@@ -91,7 +91,7 @@ const AccountNav = ({
                 <li>
                   <LocalizedClientLink
                     href="/account/facturi"
-                    className="flex items-center justify-between py-4 border-b border-dark-700 px-4 text-dark-300 hover:text-primary-400"
+                    className="flex items-center justify-between py-4 border-b border-gray-200 px-4 text-gray-600 hover:text-blue-600"
                     data-testid="invoices-link"
                   >
                     <div className="flex items-center gap-x-2">
@@ -104,7 +104,7 @@ const AccountNav = ({
                 <li>
                   <LocalizedClientLink
                     href="/account/tracking"
-                    className="flex items-center justify-between py-4 border-b border-dark-700 px-4 text-dark-300 hover:text-primary-400"
+                    className="flex items-center justify-between py-4 border-b border-gray-200 px-4 text-gray-600 hover:text-blue-600"
                     data-testid="tracking-link"
                   >
                     <div className="flex items-center gap-x-2">
@@ -117,7 +117,7 @@ const AccountNav = ({
                 <li>
                   <button
                     type="button"
-                    className="flex items-center justify-between py-4 border-b border-dark-700 px-4 w-full text-red-400 hover:text-red-300"
+                    className="flex items-center justify-between py-4 border-b border-gray-200 px-4 w-full text-red-400 hover:text-red-300"
                     onClick={handleLogout}
                     data-testid="logout-button"
                   >
@@ -133,11 +133,11 @@ const AccountNav = ({
           </>
         )}
       </div>
-      <div className="hidden small:block bg-dark-800 border border-dark-700 rounded-2xl p-6" data-testid="account-nav">
+      <div className="hidden small:block bg-white border border-gray-200 rounded-2xl p-6" data-testid="account-nav">
         <div>
-          <div className="pb-4 mb-4 border-b border-dark-600">
+          <div className="pb-4 mb-4 border-b border-gray-200">
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
-              <svg className="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
               </svg>
               My Account
@@ -201,7 +201,7 @@ const AccountNav = ({
                   Package Tracking
                 </AccountNavLink>
               </li>
-              <li className="mt-4 pt-4 border-t border-dark-600 w-full">
+              <li className="mt-4 pt-4 border-t border-gray-200 w-full">
                 <button
                   type="button"
                   onClick={handleLogout}
@@ -242,8 +242,8 @@ const AccountNavLink = ({
     <LocalizedClientLink
       href={href}
       className={clx("px-4 py-2 rounded-lg transition-all duration-200 block flex items-center gap-2", {
-        "bg-primary-500/20 text-primary-400 font-semibold": active,
-        "text-dark-300 hover:text-primary-400 hover:bg-dark-700": !active,
+        "bg-blue-100 text-blue-600 font-semibold": active,
+        "text-gray-600 hover:text-blue-600 hover:bg-gray-100": !active,
       })}
       data-testid={dataTestId}
     >

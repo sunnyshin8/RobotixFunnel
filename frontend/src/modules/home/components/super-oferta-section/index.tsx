@@ -15,7 +15,7 @@ const SuperOfertaSection = ({ products, region }: SuperOfertaProps) => {
   }
 
   return (
-    <section className="bg-gradient-to-r from-red-900/20 via-dark-900 to-red-900/20 py-8 border-y border-red-500/30">
+    <section className="bg-gradient-to-r from-red-100/50 via-white to-red-100/50 py-8 border-y border-red-200">
       <div className="content-container">
         {/* Header with fire/deal icons */}
         <div className="flex items-center justify-between mb-6">
@@ -23,13 +23,13 @@ const SuperOfertaSection = ({ products, region }: SuperOfertaProps) => {
             <div className="flex items-center gap-2">
               <span className="text-3xl animate-pulse">🔥</span>
               <div>
-                <h2 className="text-2xl font-bold text-white">Special Offers</h2>
-                <p className="text-red-400 text-sm">Special discounts today only!</p>
+                <h2 className="text-2xl font-bold text-gray-900">Special Offers</h2>
+                <p className="text-red-600 text-sm">Special discounts today only!</p>
               </div>
             </div>
           </div>
-          
-          <LocalizedClientLink 
+
+          <LocalizedClientLink
             href="/store?tag=super-oferta"
             className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-medium flex items-center gap-2 transition-colors"
           >

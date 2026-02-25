@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { setAddresses } from "@lib/data/cart"
 import compareAddresses from "@lib/util/compare-addresses"
@@ -39,13 +39,13 @@ const Addresses = ({
   const [message, formAction] = useActionState(setAddresses, null)
 
   return (
-    <div className="bg-dark-800 border border-dark-700 rounded-2xl p-6">
+    <div className="bg-white border border-gray-200 rounded-2xl p-6">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"
           className="flex flex-row text-2xl font-bold text-white gap-x-2 items-baseline"
         >
-          <span className="w-8 h-8 bg-primary-500 rounded-full flex items-center justify-center text-sm">1</span>
+          <span className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-sm">1</span>
           Shipping Address
           {!isOpen && <CheckCircle2 className="text-accent-500" />}
         </Heading>
@@ -53,7 +53,7 @@ const Addresses = ({
           <Text>
             <button
               onClick={handleEdit}
-              className="text-primary-400 hover:text-primary-300 font-medium"
+              className="text-blue-600 hover:text-primary-300 font-medium"
               data-testid="edit-address-button"
             >
               Edit
@@ -102,19 +102,19 @@ const Addresses = ({
                     <Text className="txt-medium-plus text-white font-semibold mb-1">
                       Shipping Address
                     </Text>
-                    <Text className="txt-medium text-dark-300">
+                    <Text className="txt-medium text-gray-600">
                       {cart.shipping_address.first_name}{" "}
                       {cart.shipping_address.last_name}
                     </Text>
-                    <Text className="txt-medium text-dark-300">
+                    <Text className="txt-medium text-gray-600">
                       {cart.shipping_address.address_1}{" "}
                       {cart.shipping_address.address_2}
                     </Text>
-                    <Text className="txt-medium text-dark-300">
+                    <Text className="txt-medium text-gray-600">
                       {cart.shipping_address.postal_code},{" "}
                       {cart.shipping_address.city}
                     </Text>
-                    <Text className="txt-medium text-dark-300">
+                    <Text className="txt-medium text-gray-600">
                       {cart.shipping_address.country_code?.toUpperCase()}
                     </Text>
                   </div>
@@ -126,10 +126,10 @@ const Addresses = ({
                     <Text className="txt-medium-plus text-white font-semibold mb-1">
                       Contact
                     </Text>
-                    <Text className="txt-medium text-dark-300">
+                    <Text className="txt-medium text-gray-600">
                       {cart.shipping_address.phone}
                     </Text>
-                    <Text className="txt-medium text-dark-300">
+                    <Text className="txt-medium text-gray-600">
                       {cart.email}
                     </Text>
                   </div>
@@ -143,7 +143,7 @@ const Addresses = ({
                     </Text>
 
                     {sameAsBilling ? (
-                      <Text className="txt-medium text-dark-400 italic">
+                      <Text className="txt-medium text-gray-500 italic">
                         Billing address is the same as shipping address.
                       </Text>
                     ) : (

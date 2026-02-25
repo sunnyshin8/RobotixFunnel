@@ -1,4 +1,4 @@
-import { Metadata } from "next"
+﻿import { Metadata } from "next"
 import Image from "next/image"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
@@ -68,14 +68,14 @@ export default function BrandsPage({
     <div className="py-12 content-container">
       {/* Header */}
       <div className="text-center mb-12">
-        <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-500/10 rounded-full mb-4">
-          <span className="w-2 h-2 bg-primary-500 rounded-full animate-pulse"></span>
-          <span className="text-primary-400 text-sm font-medium">Brands</span>
+        <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 rounded-full mb-4">
+          <span className="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></span>
+          <span className="text-blue-600 text-sm font-medium">Brands</span>
         </div>
         <h1 className="text-4xl font-bold text-white mb-4">
           All Our Brands
         </h1>
-        <p className="text-dark-400 max-w-2xl mx-auto">
+        <p className="text-gray-500 max-w-2xl mx-auto">
           We partner with the most renowned manufacturers of radio and communication equipment in the world.
           Find your favourite brand and discover available products.
         </p>
@@ -83,33 +83,33 @@ export default function BrandsPage({
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-        <div className="bg-dark-800 border border-dark-700 rounded-xl p-4 text-center">
-          <p className="text-3xl font-bold text-primary-500">{BRANDS.length}</p>
-          <p className="text-sm text-dark-400">Total Brands</p>
+        <div className="bg-white border border-gray-200 rounded-xl p-4 text-center">
+          <p className="text-3xl font-bold text-blue-600">{BRANDS.length}</p>
+          <p className="text-sm text-gray-500">Total Brands</p>
         </div>
-        <div className="bg-dark-800 border border-dark-700 rounded-xl p-4 text-center">
+        <div className="bg-white border border-gray-200 rounded-xl p-4 text-center">
           <p className="text-3xl font-bold text-green-500">{BRANDS_WITH_PRODUCTS}</p>
-          <p className="text-sm text-dark-400">With Products in Stock</p>
+          <p className="text-sm text-gray-500">With Products in Stock</p>
         </div>
-        <div className="bg-dark-800 border border-dark-700 rounded-xl p-4 text-center">
+        <div className="bg-white border border-gray-200 rounded-xl p-4 text-center">
           <p className="text-3xl font-bold text-blue-500">{CATEGORIES.length}</p>
-          <p className="text-sm text-dark-400">Categories</p>
+          <p className="text-sm text-gray-500">Categories</p>
         </div>
-        <div className="bg-dark-800 border border-dark-700 rounded-xl p-4 text-center">
+        <div className="bg-white border border-gray-200 rounded-xl p-4 text-center">
           <p className="text-3xl font-bold text-amber-500">{BRANDS.reduce((sum, b) => sum + b.products, 0).toLocaleString()}+</p>
-          <p className="text-sm text-dark-400">Products</p>
+          <p className="text-sm text-gray-500">Products</p>
         </div>
       </div>
 
       {/* Category Filter Pills */}
       <div className="flex flex-wrap gap-2 justify-center mb-8">
-        <span className="px-4 py-2 bg-primary-500 text-white rounded-full text-sm font-medium">
+        <span className="px-4 py-2 bg-blue-600 text-white rounded-full text-sm font-medium">
           All ({BRANDS.length})
         </span>
         {CATEGORIES.map(cat => (
           <span
             key={cat}
-            className="px-4 py-2 bg-dark-700 text-dark-300 rounded-full text-sm hover:bg-dark-600 transition-colors cursor-pointer"
+            className="px-4 py-2 bg-gray-100 text-gray-600 rounded-full text-sm hover:bg-gray-200 transition-colors cursor-pointer"
           >
             {cat} ({BRANDS.filter(b => b.category === cat).length})
           </span>
@@ -124,7 +124,7 @@ export default function BrandsPage({
             href={`/store?brand=${brand.name}`}
             className="group"
           >
-            <div className={`bg-dark-800 border ${brand.products > 0 ? 'border-dark-700' : 'border-dark-700/50'} rounded-xl p-4 hover:border-primary-500 hover:shadow-lg hover:shadow-primary-500/10 transition-all duration-300 h-full flex flex-col`}>
+            <div className={`bg-white border ${brand.products > 0 ? 'border-gray-200' : 'border-gray-200/50'} rounded-xl p-4 hover:border-blue-400 hover:shadow-lg hover:shadow-primary-500/10 transition-all duration-300 h-full flex flex-col`}>
               {/* Logo */}
               <div className="w-full h-20 bg-white/5 rounded-lg flex items-center justify-center mb-4 overflow-hidden group-hover:bg-white/10 transition-colors">
                 <Image
@@ -139,7 +139,7 @@ export default function BrandsPage({
               {/* Info */}
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-semibold text-white group-hover:text-primary-400 transition-colors">
+                  <h3 className="font-semibold text-white group-hover:text-blue-600 transition-colors">
                     {brand.name}
                   </h3>
                   {brand.products > 0 && (
@@ -148,15 +148,15 @@ export default function BrandsPage({
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-dark-500 mb-2">{brand.country}</p>
-                <p className="text-xs text-dark-400 line-clamp-2">
+                <p className="text-xs text-gray-400 mb-2">{brand.country}</p>
+                <p className="text-xs text-gray-500 line-clamp-2">
                   {brand.description}
                 </p>
               </div>
 
               {/* Category Tag */}
-              <div className="mt-3 pt-3 border-t border-dark-700">
-                <span className="inline-block px-2 py-1 bg-dark-700 text-dark-300 text-xs rounded-full">
+              <div className="mt-3 pt-3 border-t border-gray-200">
+                <span className="inline-block px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">
                   {brand.category}
                 </span>
               </div>
@@ -166,17 +166,17 @@ export default function BrandsPage({
       </div>
 
       {/* CTA Section */}
-      <div className="mt-16 text-center bg-gradient-to-r from-primary-500/10 via-accent-500/10 to-primary-500/10 rounded-2xl p-8 border border-dark-700">
+      <div className="mt-16 text-center bg-gradient-to-r from-blue-500/10 via-accent-500/10 to-primary-500/10 rounded-2xl p-8 border border-gray-200">
         <h2 className="text-2xl font-bold text-white mb-4">
           Can&apos;t find the brand you&apos;re looking for?
         </h2>
-        <p className="text-dark-400 mb-6 max-w-xl mx-auto">
+        <p className="text-gray-500 mb-6 max-w-xl mx-auto">
           Contact us and we&apos;ll help you find the right product.
           We can order from any manufacturer in Europe.
         </p>
         <LocalizedClientLink
           href="/contact"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-primary-500 text-white font-semibold rounded-xl hover:bg-primary-600 transition-colors"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition-colors"
         >
           Contact Us
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

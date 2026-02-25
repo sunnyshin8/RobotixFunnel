@@ -4,7 +4,7 @@ import ProductPreview from "@modules/products/components/product-preview"
 import { Pagination } from "@modules/store/components/pagination"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 
-const PRODUCT_LIMIT = 12
+const PRODUCT_LIMIT = 24
 
 type PaginatedProductsParams = {
   limit: number
@@ -17,17 +17,17 @@ type PaginatedProductsParams = {
 // Helper function to filter products by search query
 function filterProductsBySearch(products: { title?: string | null; description?: string | null; handle?: string | null }[], query: string) {
   if (!query || query.trim() === "") return products
-  
+
   const searchTerms = query.toLowerCase().trim().split(/\s+/)
-  
+
   return products.filter((product) => {
     const title = (product.title || "").toLowerCase()
     const description = (product.description || "").toLowerCase()
     const handle = (product.handle || "").toLowerCase()
-    
-    return searchTerms.every(term => 
-      title.includes(term) || 
-      description.includes(term) || 
+
+    return searchTerms.every(term =>
+      title.includes(term) ||
+      description.includes(term) ||
       handle.includes(term)
     )
   })
@@ -36,9 +36,9 @@ function filterProductsBySearch(products: { title?: string | null; description?:
 // Helper function to filter products by brand (stored in subtitle)
 function filterProductsByBrand(products: { subtitle?: string | null }[], brand: string) {
   if (!brand || brand.trim() === "") return products
-  
+
   const brandLower = brand.toLowerCase().trim()
-  
+
   return products.filter((product) => {
     const subtitle = (product.subtitle || "").toLowerCase()
     return subtitle === brandLower || subtitle.includes(brandLower)
@@ -86,55 +86,53 @@ export default async function PaginatedProducts({
     return null
   }
 
-  // Use the optimized listProductsWithSort which now handles pagination properly
-  let {
-    response: { products, count },
-  } = await listProductsWithSort({
-    page: page,
-    queryParams,
-    sortBy: sortBy || "created_at",
-    countryCode,
-  })
+  let products: any[] = []
+  let count = 0
 
-  // Apply search filter if query is provided (for local filtering)
-  if (searchQuery) {
-    // For search, we need to get more products to filter from
-    const searchResult = await listProductsWithSort({
-      page: 1,
-      queryParams: {
-        ...queryParams,
-        limit: 100, // Get enough for search
-      },
+  try {
+    // Use the optimized listProductsWithSort which now handles pagination properly
+    const result = await listProductsWithSort({
+      page: page,
+      queryParams,
       sortBy: sortBy || "created_at",
       countryCode,
     })
-    
-    const filteredProducts = filterProductsBySearch(searchResult.response.products, searchQuery)
-    count = filteredProducts.length
-    
-    // Paginate filtered results
-    const startIndex = (page - 1) * PRODUCT_LIMIT
-    products = filteredProducts.slice(startIndex, startIndex + PRODUCT_LIMIT)
-  }
+    products = result.response.products
+    count = result.response.count
 
-  // Apply brand filter if brand is provided
-  if (brand) {
-    const brandResult = await listProductsWithSort({
-      page: 1,
-      queryParams: {
-        ...queryParams,
-        limit: 200, // Get enough products to filter by brand
-      },
-      sortBy: sortBy || "created_at",
-      countryCode,
-    })
-    
-    const filteredProducts = filterProductsByBrand(brandResult.response.products, brand)
-    count = filteredProducts.length
-    
-    // Paginate filtered results
-    const startIndex = (page - 1) * PRODUCT_LIMIT
-    products = filteredProducts.slice(startIndex, startIndex + PRODUCT_LIMIT)
+    // Apply search filter if query is provided (for local filtering)
+    if (searchQuery) {
+      const searchResult = await listProductsWithSort({
+        page: 1,
+        queryParams: { ...queryParams, limit: 200 },
+        sortBy: sortBy || "created_at",
+        countryCode,
+      }).catch(() => ({ response: { products: [], count: 0 } }))
+
+      const filteredProducts = filterProductsBySearch(searchResult.response.products, searchQuery)
+      count = filteredProducts.length
+      const startIndex = (page - 1) * PRODUCT_LIMIT
+      products = filteredProducts.slice(startIndex, startIndex + PRODUCT_LIMIT)
+    }
+
+    // Apply brand filter if brand is provided
+    if (brand) {
+      const brandResult = await listProductsWithSort({
+        page: 1,
+        queryParams: { ...queryParams, limit: 500 },
+        sortBy: sortBy || "created_at",
+        countryCode,
+      }).catch(() => ({ response: { products: [], count: 0 } }))
+
+      const filteredProducts = filterProductsByBrand(brandResult.response.products, brand)
+      count = filteredProducts.length
+      const startIndex = (page - 1) * PRODUCT_LIMIT
+      products = filteredProducts.slice(startIndex, startIndex + PRODUCT_LIMIT)
+    }
+  } catch (e) {
+    console.warn("PaginatedProducts: backend unreachable, showing empty state")
+    products = []
+    count = 0
   }
 
   const totalPages = Math.ceil(count / PRODUCT_LIMIT)
@@ -142,14 +140,14 @@ export default async function PaginatedProducts({
   if (products.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-center">
-        <svg className="w-16 h-16 text-dark-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-16 h-16 text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
-        <h3 className="text-lg font-semibold text-white mb-2">
+        <h3 className="text-lg font-semibold text-gray-800 mb-2">
           {searchQuery || brand ? "No products found" : "No products"}
         </h3>
-        <p className="text-dark-400">
-          {searchQuery 
+        <p className="text-gray-500">
+          {searchQuery
             ? `No products found for "${searchQuery}". Try a different search.`
             : brand
               ? `No products found from the brand "${brand}".`

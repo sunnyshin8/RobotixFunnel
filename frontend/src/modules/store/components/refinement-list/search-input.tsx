@@ -13,7 +13,6 @@ const SearchInput = ({ initialValue = "" }: SearchInputProps) => {
   const pathname = usePathname()
   const searchParams = useSearchParams()
 
-  // Update value when initialValue changes (e.g., from URL)
   useEffect(() => {
     setValue(initialValue)
   }, [initialValue])
@@ -26,7 +25,6 @@ const SearchInput = ({ initialValue = "" }: SearchInputProps) => {
       } else {
         params.delete(name)
       }
-      // Reset to page 1 when searching
       params.delete("page")
       return params.toString()
     },
@@ -53,33 +51,33 @@ const SearchInput = ({ initialValue = "" }: SearchInputProps) => {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Search products..."
-          className="w-full px-4 py-3 pl-11 bg-dark-700 border border-dark-600 rounded-lg text-white placeholder-dark-400 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-colors"
+          className="w-full px-4 py-3 pl-11 bg-white border border-gray-200 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
         />
-        <svg 
-          className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-dark-400"
-          fill="none" 
-          stroke="currentColor" 
+        <svg
+          className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
+          fill="none"
+          stroke="currentColor"
           viewBox="0 0 24 24"
         >
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
-        
+
         {value && (
           <button
             type="button"
             onClick={handleClear}
-            className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-dark-600 rounded-full transition-colors"
+            className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-gray-100 rounded-full transition-colors"
           >
-            <svg className="w-4 h-4 text-dark-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         )}
       </div>
-      
+
       <button
         type="submit"
-        className="mt-2 w-full py-2 bg-primary-500 text-white font-medium rounded-lg hover:bg-primary-600 transition-colors"
+        className="mt-2 w-full py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
       >
         Search
       </button>

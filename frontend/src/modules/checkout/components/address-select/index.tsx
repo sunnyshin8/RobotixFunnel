@@ -1,4 +1,4 @@
-import { Listbox, Transition } from "@headlessui/react"
+﻿import { Listbox, Transition } from "@headlessui/react"
 import { ChevronsUpDown } from "lucide-react"
 import { clx } from "@/components/ui"
 import { Fragment, useMemo } from "react"
@@ -36,7 +36,7 @@ const AddressSelect = ({
     <Listbox onChange={handleSelect} value={selectedAddress?.id}>
       <div className="relative">
         <Listbox.Button
-          className="relative w-full flex justify-between items-center px-4 py-[10px] text-left bg-dark-800 text-white cursor-default focus:outline-none border border-dark-600 rounded-xl focus-visible:ring-2 focus-visible:ring-opacity-75 focus-visible:ring-primary-500 focus-visible:ring-offset-dark-700 focus-visible:ring-offset-2 focus-visible:border-primary-500 text-base-regular"
+          className="relative w-full flex justify-between items-center px-4 py-[10px] text-left bg-white text-gray-700 cursor-default focus:outline-none border border-gray-200 rounded-xl focus-visible:ring-2 focus-visible:ring-opacity-75 focus-visible:ring-primary-500 focus-visible:ring-offset-white focus-visible:ring-offset-2 focus-visible:border-blue-500 text-base-regular"
           data-testid="shipping-address-select"
         >
           {({ open }) => (
@@ -47,7 +47,7 @@ const AddressSelect = ({
                   : "Choose an address"}
               </span>
               <ChevronsUpDown
-                className={clx("transition-rotate duration-200 text-dark-400", {
+                className={clx("transition-rotate duration-200 text-gray-500", {
                   "transform rotate-180": open,
                 })}
               />
@@ -61,7 +61,7 @@ const AddressSelect = ({
           leaveTo="opacity-0"
         >
           <Listbox.Options
-            className="absolute z-20 w-full overflow-auto text-small-regular bg-dark-800 border border-dark-600 rounded-xl max-h-60 focus:outline-none sm:text-sm shadow-xl"
+            className="absolute z-20 w-full overflow-auto text-small-regular bg-white border border-gray-200 rounded-xl max-h-60 focus:outline-none sm:text-sm shadow-xl"
             data-testid="shipping-address-options"
           >
             {addresses.map((address) => {
@@ -69,7 +69,7 @@ const AddressSelect = ({
                 <Listbox.Option
                   key={address.id}
                   value={address.id}
-                  className="cursor-default select-none relative pl-6 pr-10 hover:bg-dark-700 py-4 first:rounded-t-xl last:rounded-b-xl"
+                  className="cursor-default select-none relative pl-6 pr-10 hover:bg-gray-100 py-4 first:rounded-t-xl last:rounded-b-xl"
                   data-testid="shipping-address-option"
                 >
                   <div className="flex gap-x-4 items-start">
@@ -78,15 +78,15 @@ const AddressSelect = ({
                       data-testid="shipping-address-radio"
                     />
                     <div className="flex flex-col">
-                      <span className="text-left text-base-semi text-white">
+                      <span className="text-left text-base-semi text-gray-900">
                         {address.first_name} {address.last_name}
                       </span>
                       {address.company && (
-                        <span className="text-small-regular text-dark-300">
+                        <span className="text-small-regular text-gray-600">
                           {address.company}
                         </span>
                       )}
-                      <div className="flex flex-col text-left text-base-regular mt-2 text-dark-300">
+                      <div className="flex flex-col text-left text-base-regular mt-2 text-gray-600">
                         <span>
                           {address.address_1}
                           {address.address_2 && (

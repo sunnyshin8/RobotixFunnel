@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { HttpTypes } from "@/types/types-compat"
 import Image from "next/image"
@@ -30,7 +30,7 @@ const ImageGallery = ({ images, thumbnail }: ImageGalleryProps) => {
   return (
     <div className="flex flex-col gap-4 p-4">
       {/* Main Image */}
-      <div className="relative aspect-square w-full max-w-[500px] mx-auto overflow-hidden bg-white border-2 border-dark-600 rounded-2xl shadow-xl group">
+      <div className="relative aspect-square w-full max-w-[500px] mx-auto overflow-hidden bg-white border-2 border-gray-200 rounded-2xl shadow-xl group">
         {selectedImage?.url && !hasError[selectedImage.id || ''] ? (
           <>
             <Image
@@ -94,8 +94,8 @@ const ImageGallery = ({ images, thumbnail }: ImageGalleryProps) => {
               key={image.id || index}
               onClick={() => setSelectedIndex(index)}
               className={`relative w-16 h-16 sm:w-20 sm:h-20 overflow-hidden rounded-lg border-2 transition-all ${selectedIndex === index
-                ? 'border-primary-500 ring-2 ring-primary-500/30 scale-105'
-                : 'border-dark-600 hover:border-dark-400'
+                ? 'border-blue-500 ring-2 ring-primary-500/30 scale-105'
+                : 'border-gray-200 hover:border-gray-400'
                 }`}
             >
               {image.url && !hasError[image.id || ''] ? (

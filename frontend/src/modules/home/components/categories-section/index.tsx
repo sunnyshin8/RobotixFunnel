@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Image from "next/image"
@@ -9,9 +9,9 @@ const CATEGORIES = [
     name: "CB Radios",
     slug: "statii-radio-statii-cb",
     image: "https://cdn.mypni.com/products/37595_smsn.jpg",
-    color: "from-primary-500/20 to-primary-600/10",
-    borderColor: "border-primary-500/30",
-    textColor: "text-primary-400"
+    color: "from-blue-500/20 to-blue-600/10",
+    borderColor: "border-blue-200",
+    textColor: "text-blue-600"
   },
   {
     name: "CB Antennas",
@@ -57,7 +57,7 @@ const CATEGORIES = [
 
 const CategoriesSection = () => {
   return (
-    <section className="py-8 bg-dark-900">
+    <section className="py-8 bg-gray-50">
       <div className="content-container">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
@@ -67,7 +67,7 @@ const CategoriesSection = () => {
           </div>
           <LocalizedClientLink 
             href="/categories"
-            className="text-primary-400 hover:text-primary-300 text-sm font-medium flex items-center gap-1"
+            className="text-blue-600 hover:text-primary-300 text-sm font-medium flex items-center gap-1"
           >
             All categories
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -84,19 +84,19 @@ const CategoriesSection = () => {
               href={`/categories/${category.slug}`}
               className="group"
             >
-              <div className={`bg-gradient-to-br ${category.color} border border-dark-700 rounded-xl overflow-hidden hover:border-primary-500/50 transition-all duration-300 hover:-translate-y-1`}>
+              <div className={`bg-gradient-to-br ${category.color} border border-gray-200 rounded-xl overflow-hidden hover:border-blue-300 transition-all duration-300 hover:-translate-y-1`}>
                 {/* Product Image */}
-                <div className="aspect-square relative overflow-hidden bg-dark-800">
+                <div className="aspect-square relative overflow-hidden bg-white">
                   <img
                     src={category.image}
                     alt={category.name}
                     className="w-full h-full object-contain p-2 group-hover:scale-110 transition-transform duration-300"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-white/60 via-transparent to-transparent" />
                 </div>
                 {/* Label */}
                 <div className="p-3 text-center">
-                  <span className="text-sm font-medium text-white group-hover:text-primary-400 transition-colors">
+                  <span className="text-sm font-medium text-white group-hover:text-blue-600 transition-colors">
                     {category.name}
                   </span>
                 </div>

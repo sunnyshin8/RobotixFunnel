@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { Badge, Heading, Input, Label, Text } from "@/components/ui"
 import React from "react"
@@ -63,7 +63,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
             <button
               onClick={() => setIsOpen(!isOpen)}
               type="button"
-              className="txt-medium text-primary-400 hover:text-primary-300 font-medium transition-colors"
+              className="txt-medium text-blue-600 hover:text-primary-300 font-medium transition-colors"
               data-testid="add-discount-button"
             >
               Add promo code

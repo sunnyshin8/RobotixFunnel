@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui"
+﻿import { Button } from "@/components/ui"
 import { useMemo } from "react"
 
 import Thumbnail from "@modules/products/components/thumbnail"
@@ -24,11 +24,11 @@ const OrderCard = ({ order }: OrderCardProps) => {
   }, [order])
 
   return (
-    <div className="bg-dark-700/50 rounded-xl p-4 flex flex-col" data-testid="order-card">
+    <div className="bg-gray-100 rounded-xl p-4 flex flex-col" data-testid="order-card">
       <div className="uppercase text-large-semi text-white mb-1">
         #<span data-testid="order-display-id">{order.display_id}</span>
       </div>
-      <div className="flex items-center divide-x divide-dark-600 text-small-regular text-dark-300">
+      <div className="flex items-center divide-x divide-gray-200 text-small-regular text-gray-600">
         <span className="pr-2" data-testid="order-created-at">
           {new Date(order.created_at).toDateString()}
         </span>
@@ -73,7 +73,7 @@ const OrderCard = ({ order }: OrderCardProps) => {
                 >
                   {i.title}
                 </span>
-                <span className="ml-2 text-dark-400">x</span>
+                <span className="ml-2 text-gray-500">x</span>
                 <span data-testid="item-quantity">{i.quantity}</span>
               </div>
             </div>
@@ -81,10 +81,10 @@ const OrderCard = ({ order }: OrderCardProps) => {
         })}
         {numberOfProducts > 4 && (
           <div className="w-full h-full flex flex-col items-center justify-center">
-            <span className="text-small-regular text-dark-300">
+            <span className="text-small-regular text-gray-600">
               + {numberOfLines - 4}
             </span>
-            <span className="text-small-regular text-dark-300">more</span>
+            <span className="text-small-regular text-gray-600">more</span>
           </div>
         )}
       </div>

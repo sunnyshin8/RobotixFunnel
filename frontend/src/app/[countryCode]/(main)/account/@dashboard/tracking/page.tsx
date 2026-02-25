@@ -1,4 +1,4 @@
-import { Metadata } from "next"
+﻿import { Metadata } from "next"
 import AWBTracker from "@modules/account/components/awb-tracker"
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export default function TrackingPage() {
     <div className="w-full" data-testid="tracking-page">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-white mb-2">Package Tracking</h1>
-        <p className="text-dark-300">
+        <p className="text-gray-600">
           Check the status of your shipments from any courier
         </p>
       </div>

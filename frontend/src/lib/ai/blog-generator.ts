@@ -144,7 +144,7 @@ async function pickRandomProduct(): Promise<ProductForBlog> {
       throw new Error("No published products found in store")
     }
     const row = fallback.rows[0]
-    return { ...row, currency: "RON", product_url: `/ro/products/${row.handle}` }
+    return { ...row, currency: "RON", product_url: `/products/${row.handle}` }
   }
 
   const row = result.rows[0]
@@ -325,11 +325,11 @@ async function callAI(systemPrompt: string, userPrompt: string, preferredModel?:
     console.log("Groq failed, trying OpenAI...")
     result = await callOpenAI(systemPrompt, userPrompt)
   }
-  
+
   if (!result) {
     throw new Error("All AI providers failed (Gemini, Groq, OpenAI)")
   }
-  
+
   return result
 }
 
@@ -524,13 +524,13 @@ async function pickRandomBlogCategory(): Promise<string> {
 // Generate blog post using AI (topic-based, manual)
 export async function generateBlogPost(request: BlogGenerationRequest & { ai_model?: string }): Promise<GeneratedBlogPost> {
   const { topic, category, keywords = [], tone = "informative", length = "medium", ai_model } = request
-  
+
   const lengthGuide = {
     short: "500-700 words",
-    medium: "800-1200 words", 
+    medium: "800-1200 words",
     long: "1500-2000 words"
   }
-  
+
   const systemPrompt = `You are an expert in CB, VHF, UHF, and PMR radio communication equipment. 
 You write articles for a Romanian online store that sells radio stations and accessories.
 Write ONLY in English.
@@ -557,11 +557,11 @@ IMPORTANT: HTML content on a SINGLE LINE. Return ONLY the JSON.`
   console.log(`[Blog] Using AI model: ${ai_model || 'auto (fallback chain)'}`)
   const aiResponse = await callAI(systemPrompt, userPrompt, ai_model)
   const parsed = parseAIJson(aiResponse)
-  
+
   if (!parsed.title || !parsed.content) {
     throw new Error("AI response missing required fields")
   }
-  
+
   return {
     title: parsed.title,
     slug: generateSlug(parsed.title),
@@ -576,7 +576,7 @@ IMPORTANT: HTML content on a SINGLE LINE. Return ONLY the JSON.`
 // Save blog post to database (legacy/manual)
 export async function saveBlogPost(post: GeneratedBlogPost, category: string): Promise<string> {
   const id = crypto.randomUUID()
-  
+
   await pool.query(
     `INSERT INTO blog_posts (
       id, title, slug, excerpt, content,
@@ -595,7 +595,7 @@ export async function saveBlogPost(post: GeneratedBlogPost, category: string): P
       "Admin Statii Info Trafic", "published", true
     ]
   )
-  
+
   return id
 }
 

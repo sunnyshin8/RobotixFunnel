@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
 import { HttpTypes } from "@/types/types-compat"
@@ -199,52 +199,52 @@ export default function CustomerInvoices({ customer }: { customer: HttpTypes.Sto
 
   if (loading) {
     return (
-      <div className="bg-dark-800 rounded-xl p-6">
+      <div className="bg-white rounded-xl p-6">
         <div className="animate-pulse flex flex-col gap-4">
-          <div className="h-6 bg-dark-700 rounded w-1/3"></div>
-          <div className="h-20 bg-dark-700 rounded"></div>
-          <div className="h-20 bg-dark-700 rounded"></div>
+          <div className="h-6 bg-gray-100 rounded w-1/3"></div>
+          <div className="h-20 bg-gray-100 rounded"></div>
+          <div className="h-20 bg-gray-100 rounded"></div>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="bg-dark-800 rounded-xl overflow-hidden">
-      <div className="p-6 border-b border-dark-700">
+    <div className="bg-white rounded-xl overflow-hidden">
+      <div className="p-6 border-b border-gray-200">
         <div className="flex items-center gap-3">
-          <svg className="w-6 h-6 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
           </svg>
-          <h2 className="text-xl font-semibold text-white">My Invoices</h2>
+          <h2 className="text-xl font-semibold text-gray-900">My Invoices</h2>
         </div>
       </div>
 
       {invoices.length === 0 ? (
         <div className="p-8 text-center">
-          <svg className="w-16 h-16 mx-auto text-dark-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
           </svg>
-          <p className="text-dark-400">No invoices yet</p>
-          <p className="text-dark-500 text-sm mt-1">Invoices will appear here after placing orders</p>
+          <p className="text-gray-500">No invoices yet</p>
+          <p className="text-gray-400 text-sm mt-1">Invoices will appear here after placing orders</p>
         </div>
       ) : (
-        <div className="divide-y divide-dark-700">
+        <div className="divide-y divide-gray-200">
           {invoices.map((invoice) => (
-            <div key={invoice.id} className="p-4 hover:bg-dark-750 transition-colors">
+            <div key={invoice.id} className="p-4 hover:bg-gray-50 transition-colors">
               <div
                 className="flex items-center justify-between cursor-pointer"
                 onClick={() => setExpandedId(expandedId === invoice.id ? null : invoice.id)}
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-primary-500/10 flex items-center justify-center">
-                    <svg className="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center">
+                    <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                   </div>
                   <div>
-                    <div className="font-mono font-medium text-white">{invoice.invoice_number}</div>
-                    <div className="text-sm text-dark-400">{formatDate(invoice.created_at)}</div>
+                    <div className="font-mono font-medium text-gray-900">{invoice.invoice_number}</div>
+                    <div className="text-sm text-gray-500">{formatDate(invoice.created_at)}</div>
                   </div>
                 </div>
 
@@ -252,11 +252,11 @@ export default function CustomerInvoices({ customer }: { customer: HttpTypes.Sto
                   <span className={`px-3 py-1 rounded-full text-xs font-medium ${statusColors[invoice.status]}`}>
                     {statusLabels[invoice.status]}
                   </span>
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-gray-900">
                     {formatCurrency(invoice.total, invoice.currency_code)}
                   </span>
                   <svg
-                    className={`w-5 h-5 text-dark-400 transition-transform ${expandedId === invoice.id ? 'rotate-180' : ''}`}
+                    className={`w-5 h-5 text-gray-500 transition-transform ${expandedId === invoice.id ? 'rotate-180' : ''}`}
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -267,20 +267,20 @@ export default function CustomerInvoices({ customer }: { customer: HttpTypes.Sto
               </div>
 
               {expandedId === invoice.id && (
-                <div className="mt-4 pt-4 border-t border-dark-700">
+                <div className="mt-4 pt-4 border-t border-gray-200">
                   {invoice.items && invoice.items.length > 0 && (
                     <div className="space-y-2 mb-4">
                       {invoice.items.map((item) => (
                         <div key={item.id} className="flex items-center justify-between text-sm">
                           <div className="flex items-center gap-3">
                             {item.thumbnail && (
-                              <img src={item.thumbnail} alt="" className="w-10 h-10 rounded object-cover bg-dark-700" />
+                              <img src={item.thumbnail} alt="" className="w-10 h-10 rounded object-cover bg-gray-100" />
                             )}
-                            <span className="text-dark-300">
-                              {item.title} <span className="text-dark-500">× {item.quantity}</span>
+                            <span className="text-gray-600">
+                              {item.title} <span className="text-gray-400">× {item.quantity}</span>
                             </span>
                           </div>
-                          <span className="text-white">{formatCurrency(item.total, invoice.currency_code)}</span>
+                          <span className="text-gray-900">{formatCurrency(item.total, invoice.currency_code)}</span>
                         </div>
                       ))}
                     </div>
@@ -289,7 +289,7 @@ export default function CustomerInvoices({ customer }: { customer: HttpTypes.Sto
                   <div className="flex justify-end">
                     <button
                       onClick={(e) => { e.stopPropagation(); downloadInvoice(invoice); }}
-                      className="flex items-center gap-2 px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-lg text-sm font-medium transition-colors"
+                      className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />

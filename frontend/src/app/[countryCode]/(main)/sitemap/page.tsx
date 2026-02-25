@@ -1,4 +1,4 @@
-import { Metadata } from "next"
+﻿import { Metadata } from "next"
 import Link from "next/link"
 
 export const metadata: Metadata = {
@@ -80,39 +80,39 @@ export default async function SitemapPage({
   const { countryCode } = await params
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-dark-900 to-dark-800 py-12">
+    <div className="min-h-screen bg-white py-12">
       <div className="content-container">
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/10 border border-primary-500/20 mb-4">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-500/20 mb-4">
             <span className="text-xl">🗺️</span>
-            <span className="text-sm font-medium text-primary-400">Navigation</span>
+            <span className="text-sm font-medium text-blue-600">Navigation</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             Sitemap
           </h1>
-          <p className="text-lg text-dark-300 max-w-2xl mx-auto">
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Quickly find any page or section of our store
           </p>
         </div>
 
         {/* Quick Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-          <div className="bg-dark-800/50 rounded-xl p-4 text-center border border-dark-700">
-            <div className="text-3xl font-bold text-primary-400">{MAIN_PAGES.length}</div>
-            <div className="text-sm text-dark-400">Main Pages</div>
+          <div className="bg-white rounded-xl p-4 text-center border border-gray-200">
+            <div className="text-3xl font-bold text-blue-600">{MAIN_PAGES.length}</div>
+            <div className="text-sm text-gray-500">Main Pages</div>
           </div>
-          <div className="bg-dark-800/50 rounded-xl p-4 text-center border border-dark-700">
+          <div className="bg-white rounded-xl p-4 text-center border border-gray-200">
             <div className="text-3xl font-bold text-green-400">{CATEGORIES.length}</div>
-            <div className="text-sm text-dark-400">Main Categories</div>
+            <div className="text-sm text-gray-500">Main Categories</div>
           </div>
-          <div className="bg-dark-800/50 rounded-xl p-4 text-center border border-dark-700">
+          <div className="bg-white rounded-xl p-4 text-center border border-gray-200">
             <div className="text-3xl font-bold text-blue-400">{ALL_BRANDS.length}</div>
-            <div className="text-sm text-dark-400">Brands</div>
+            <div className="text-sm text-gray-500">Brands</div>
           </div>
-          <div className="bg-dark-800/50 rounded-xl p-4 text-center border border-dark-700">
+          <div className="bg-white rounded-xl p-4 text-center border border-gray-200">
             <div className="text-3xl font-bold text-purple-400">500+</div>
-            <div className="text-sm text-dark-400">Products</div>
+            <div className="text-sm text-gray-500">Products</div>
           </div>
         </div>
 
@@ -120,9 +120,9 @@ export default async function SitemapPage({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
           {/* Column 1: Main Pages */}
-          <div className="bg-dark-800/30 rounded-2xl p-6 border border-dark-700">
-            <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-              <span className="w-2 h-6 bg-primary-500 rounded-full"></span>
+          <div className="bg-white rounded-2xl p-6 border border-gray-200">
+            <h2 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+              <span className="w-2 h-6 bg-blue-600 rounded-full"></span>
               Main Pages
             </h2>
             <ul className="space-y-3">
@@ -130,10 +130,10 @@ export default async function SitemapPage({
                 <li key={page.href}>
                   <Link
                     href={`/${countryCode}${page.href}`}
-                    className="flex items-center gap-3 p-3 rounded-lg hover:bg-dark-700/50 transition-colors group"
+                    className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
                   >
                     <span className="text-xl">{page.icon}</span>
-                    <span className="text-dark-200 group-hover:text-white transition-colors">
+                    <span className="text-gray-700 group-hover:text-white transition-colors">
                       {page.name}
                     </span>
                   </Link>
@@ -141,8 +141,8 @@ export default async function SitemapPage({
               ))}
             </ul>
 
-            <div className="mt-8 pt-6 border-t border-dark-700">
-              <h3 className="text-sm font-semibold text-dark-400 uppercase tracking-wider mb-4">
+            <div className="mt-8 pt-6 border-t border-gray-200">
+              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">
                 Useful Information
               </h3>
               <ul className="space-y-2">
@@ -150,7 +150,7 @@ export default async function SitemapPage({
                   <li key={link.href}>
                     <Link
                       href={`/${countryCode}${link.href}`}
-                      className="text-sm text-dark-400 hover:text-primary-400 transition-colors"
+                      className="text-sm text-gray-500 hover:text-blue-600 transition-colors"
                     >
                       {link.name}
                     </Link>
@@ -161,8 +161,8 @@ export default async function SitemapPage({
           </div>
 
           {/* Column 2: Categories */}
-          <div className="bg-dark-800/30 rounded-2xl p-6 border border-dark-700">
-            <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
+          <div className="bg-white rounded-2xl p-6 border border-gray-200">
+            <h2 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
               <span className="w-2 h-6 bg-green-500 rounded-full"></span>
               Categories
             </h2>
@@ -171,7 +171,7 @@ export default async function SitemapPage({
                 <div key={category.href}>
                   <Link
                     href={`/${countryCode}${category.href}`}
-                    className="flex items-center gap-2 text-white font-medium hover:text-primary-400 transition-colors mb-2"
+                    className="flex items-center gap-2 text-gray-900 font-medium hover:text-blue-600 transition-colors mb-2"
                   >
                     <span className="text-lg">📁</span>
                     {category.name}
@@ -182,9 +182,9 @@ export default async function SitemapPage({
                         <li key={child.href}>
                           <Link
                             href={`/${countryCode}${child.href}`}
-                            className="text-sm text-dark-400 hover:text-primary-400 transition-colors flex items-center gap-1.5"
+                            className="text-sm text-gray-500 hover:text-blue-600 transition-colors flex items-center gap-1.5"
                           >
-                            <span className="w-1 h-1 rounded-full bg-dark-500"></span>
+                            <span className="w-1 h-1 rounded-full bg-gray-300"></span>
                             {child.name}
                           </Link>
                         </li>
@@ -197,26 +197,26 @@ export default async function SitemapPage({
           </div>
 
           {/* Column 3: Brands A-Z */}
-          <div className="bg-dark-800/30 rounded-2xl p-6 border border-dark-700">
-            <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
+          <div className="bg-white rounded-2xl p-6 border border-gray-200">
+            <h2 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
               <span className="w-2 h-6 bg-blue-500 rounded-full"></span>
               Brands A-Z
             </h2>
-            <div className="grid grid-cols-2 gap-2 max-h-[500px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-dark-600 scrollbar-track-dark-800">
+            <div className="grid grid-cols-2 gap-2 max-h-[500px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-200 scrollbar-track-transparent">
               {ALL_BRANDS.map((brand) => (
                 <Link
                   key={brand}
                   href={`/${countryCode}/store?brand=${brand}`}
-                  className="text-sm text-dark-300 hover:text-primary-400 transition-colors p-2 rounded hover:bg-dark-700/30"
+                  className="text-sm text-gray-600 hover:text-blue-600 transition-colors p-2 rounded hover:bg-gray-50"
                 >
                   {brand}
                 </Link>
               ))}
             </div>
-            <div className="mt-4 pt-4 border-t border-dark-700">
+            <div className="mt-4 pt-4 border-t border-gray-200">
               <Link
                 href={`/${countryCode}/brands`}
-                className="flex items-center justify-center gap-2 w-full py-3 bg-primary-500/10 hover:bg-primary-500/20 border border-primary-500/30 rounded-lg text-primary-400 font-medium transition-colors"
+                className="flex items-center justify-center gap-2 w-full py-3 bg-blue-50 hover:bg-blue-50 border border-blue-200 rounded-lg text-blue-600 font-medium transition-colors"
               >
                 <span>🏷️</span>
                 View All Brands
@@ -227,13 +227,13 @@ export default async function SitemapPage({
 
         {/* Footer Section */}
         <div className="mt-12 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dark-800/50 border border-dark-700">
-            <span className="text-sm text-dark-400">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200">
+            <span className="text-sm text-gray-500">
               For search engines:
             </span>
             <a
               href="/sitemap.xml"
-              className="text-sm text-primary-400 hover:text-primary-300 underline"
+              className="text-sm text-blue-600 hover:text-primary-300 underline"
               target="_blank"
             >
               sitemap.xml

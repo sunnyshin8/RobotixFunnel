@@ -1,4 +1,4 @@
-import { login } from "@lib/data/customer"
+﻿import { login } from "@lib/data/customer"
 import { LOGIN_VIEW } from "@modules/account/templates/login-template"
 import ErrorMessage from "@modules/checkout/components/error-message"
 import { SubmitButton } from "@modules/checkout/components/submit-button"
@@ -27,23 +27,23 @@ const Login = ({ setCurrentView }: Props) => {
 
   return (
     <div
-      className="max-w-sm w-full flex flex-col items-center bg-dark-800 border border-dark-700 rounded-2xl p-5 small:p-7"
+      className="max-w-sm w-full flex flex-col items-center bg-white border border-gray-200 rounded-2xl p-5 small:p-7"
       data-testid="login-page"
     >
-      <div className="w-12 h-12 bg-primary-500/20 rounded-full flex items-center justify-center mb-4">
-        <svg className="w-6 h-6 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+        <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
         </svg>
       </div>
       <h1 className="text-xl font-bold text-white mb-1">Welcome back</h1>
-      <p className="text-center text-dark-400 text-sm mb-5">
+      <p className="text-center text-gray-500 text-sm mb-5">
         Sign in to access your account.
       </p>
 
       {/* Google Login Button */}
       <button
         onClick={handleGoogleLogin}
-        className="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 border border-dark-600 rounded-xl bg-white hover:bg-gray-50 active:scale-[0.98] transition-all font-medium text-gray-700 text-sm shadow-sm"
+        className="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 border border-gray-200 rounded-xl bg-white hover:bg-gray-50 active:scale-[0.98] transition-all font-medium text-gray-700 text-sm shadow-sm"
         data-testid="google-login-button"
       >
         <GoogleIcon />
@@ -52,10 +52,10 @@ const Login = ({ setCurrentView }: Props) => {
 
       <div className="relative w-full my-4">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-dark-600"></div>
+          <div className="w-full border-t border-gray-200"></div>
         </div>
         <div className="relative flex justify-center text-xs">
-          <span className="bg-dark-800 px-3 text-dark-400">or with email</span>
+          <span className="bg-white px-3 text-gray-500">or with email</span>
         </div>
       </div>
 
@@ -80,15 +80,15 @@ const Login = ({ setCurrentView }: Props) => {
           />
         </div>
         <ErrorMessage error={message} data-testid="login-error-message" />
-        <SubmitButton data-testid="sign-in-button" className="w-full mt-4 h-11 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 active:scale-[0.98] text-white font-bold rounded-xl text-sm transition-all shadow-md">
+        <SubmitButton data-testid="sign-in-button" className="w-full mt-4 h-11 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 active:scale-[0.98] text-white font-bold rounded-xl text-sm transition-all shadow-md">
           Sign In
         </SubmitButton>
       </form>
-      <span className="text-center text-dark-400 text-sm mt-5">
+      <span className="text-center text-gray-500 text-sm mt-5">
         Don't have an account?{" "}
         <button
           onClick={() => setCurrentView(LOGIN_VIEW.REGISTER)}
-          className="text-primary-400 hover:text-primary-300 font-medium underline-offset-2 hover:underline"
+          className="text-blue-600 hover:text-primary-300 font-medium underline-offset-2 hover:underline"
           data-testid="register-button"
         >
           Sign Up

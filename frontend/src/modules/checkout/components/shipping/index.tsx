@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { Radio, RadioGroup } from "@headlessui/react"
 import { setShippingMethod, updateCart } from "@lib/data/cart"
@@ -242,7 +242,7 @@ const Shipping: React.FC<ShippingProps> = ({
     .map(c => c.name).join(', ')
 
   return (
-    <div className="bg-dark-800 border border-dark-700 rounded-2xl p-6">
+    <div className="bg-white border border-gray-200 rounded-2xl p-6">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"
@@ -254,7 +254,7 @@ const Shipping: React.FC<ShippingProps> = ({
             }
           )}
         >
-          <span className="w-8 h-8 bg-primary-500 rounded-full flex items-center justify-center text-sm">2</span>
+          <span className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-sm">2</span>
           Shipping
           {!isOpen && (selectedCourier || (cart.shipping_methods?.length ?? 0) > 0) && (
             <CheckCircle2 className="text-accent-500" />
@@ -267,7 +267,7 @@ const Shipping: React.FC<ShippingProps> = ({
             <Text>
               <button
                 onClick={handleEdit}
-                className="text-primary-400 hover:text-primary-300 font-medium"
+                className="text-blue-600 hover:text-primary-300 font-medium"
                 data-testid="edit-delivery-button"
               >
                 Edit
@@ -282,8 +282,8 @@ const Shipping: React.FC<ShippingProps> = ({
               <span className="font-medium txt-medium text-white">
                 Shipping Method
               </span>
-              <span className="mb-4 text-dark-400 txt-medium">
-                Flat rate shipping: <span className="text-primary-400 font-semibold">{shippingRate} RON</span> for all products
+              <span className="mb-4 text-gray-500 txt-medium">
+                Flat rate shipping: <span className="text-blue-600 font-semibold">{shippingRate} RON</span> for all products
               </span>
             </div>
             <div data-testid="delivery-options-container">
@@ -310,9 +310,9 @@ const Shipping: React.FC<ShippingProps> = ({
                           className={clx(
                             "flex items-center justify-between text-small-regular cursor-pointer py-4 border rounded-xl px-6 mb-2 transition-all",
                             {
-                              "border-primary-500 bg-primary-500/10":
+                              "border-blue-500 bg-blue-50":
                                 showPickupOptions === PICKUP_OPTION_ON,
-                              "border-dark-600 bg-dark-700 hover:border-dark-500":
+                              "border-gray-200 bg-gray-100 hover:border-gray-300":
                                 showPickupOptions !== PICKUP_OPTION_ON,
                             }
                           )}
@@ -354,9 +354,9 @@ const Shipping: React.FC<ShippingProps> = ({
                             className={clx(
                               "flex items-center justify-between text-small-regular cursor-pointer py-4 border rounded-xl px-6 mb-2 transition-all duration-200",
                               {
-                                "border-primary-500 bg-primary-500/10":
+                                "border-blue-500 bg-blue-50":
                                   option.id === shippingMethodId,
-                                "border-dark-600 bg-dark-700 hover:border-dark-500":
+                                "border-gray-200 bg-gray-100 hover:border-gray-300":
                                   option.id !== shippingMethodId,
                                 "opacity-50 cursor-not-allowed":
                                   isDisabled,
@@ -371,7 +371,7 @@ const Shipping: React.FC<ShippingProps> = ({
                                 {option.name}
                               </span>
                             </div>
-                            <span className="justify-self-end text-primary-400 font-semibold">
+                            <span className="justify-self-end text-blue-600 font-semibold">
                               {option.price_type === "flat" ? (
                                 convertToLocale({
                                   amount: option.amount!,
@@ -397,8 +397,8 @@ const Shipping: React.FC<ShippingProps> = ({
                   /* Fixed Rate Courier Selection - 30 RON */
                   <div className="space-y-3">
                     {/* Info Banner */}
-                    <div className="bg-primary-500/10 border border-primary-500/30 rounded-xl p-4 mb-4">
-                      <p className="text-primary-400 text-sm flex items-center gap-2">
+                    <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-4">
+                      <p className="text-blue-600 text-sm flex items-center gap-2">
                         <span className="text-lg">🚚</span>
                         <span>
                           <strong>Flat rate shipping: {shippingRate} RON</strong> - We ship via: {courierList}
@@ -415,9 +415,9 @@ const Shipping: React.FC<ShippingProps> = ({
                           className={clx(
                             "flex items-center justify-between cursor-pointer py-4 border rounded-xl px-6 mb-2 transition-all duration-200",
                             {
-                              "border-primary-500 bg-primary-500/10":
+                              "border-blue-500 bg-blue-50":
                                 courier.id === selectedCourier,
-                              "border-dark-600 bg-dark-700 hover:border-dark-500":
+                              "border-gray-200 bg-gray-100 hover:border-gray-300":
                                 courier.id !== selectedCourier,
                             }
                           )}
@@ -429,10 +429,10 @@ const Shipping: React.FC<ShippingProps> = ({
                                 <span>{courier.icon}</span>
                                 {courier.name}
                               </span>
-                              <span className="text-xs text-dark-400">{courier.eta}</span>
+                              <span className="text-xs text-gray-500">{courier.eta}</span>
                             </div>
                           </div>
-                          <span className="text-primary-400 font-semibold">
+                          <span className="text-blue-600 font-semibold">
                             {shippingRate.toFixed(2)} RON
                           </span>
                         </Radio>
@@ -445,7 +445,7 @@ const Shipping: React.FC<ShippingProps> = ({
                         "flex items-center justify-between cursor-pointer py-4 border rounded-xl px-6 transition-all duration-200",
                         {
                           "border-accent-500 bg-accent-500/10": selectedCourier === 'pickup',
-                          "border-dark-600 bg-dark-700 hover:border-dark-500": selectedCourier !== 'pickup',
+                          "border-gray-200 bg-gray-100 hover:border-gray-300": selectedCourier !== 'pickup',
                         }
                       )}
                       onClick={() => handleSelectCourier('pickup')}
@@ -457,7 +457,7 @@ const Shipping: React.FC<ShippingProps> = ({
                             <span>🏪</span>
                             Self pickup from warehouse
                           </span>
-                          <span className="text-xs text-dark-400">{pickupAddress}</span>
+                          <span className="text-xs text-gray-500">{pickupAddress}</span>
                         </div>
                       </div>
                       <span className="text-accent-400 font-semibold">
@@ -466,16 +466,16 @@ const Shipping: React.FC<ShippingProps> = ({
                     </div>
 
                     {/* Delivery Note Info */}
-                    <div className="mt-4 p-3 bg-dark-700/50 border border-dark-600 rounded-lg">
-                      <p className="text-dark-300 text-xs text-center mb-2">
+                    <div className="mt-4 p-3 bg-gray-100 border border-gray-200 rounded-lg">
+                      <p className="text-gray-600 text-xs text-center mb-2">
                         ℹ️ The seller will choose the most suitable courier for fast delivery based on availability and your location.
                       </p>
                       <div className="mt-2">
-                        <label className="text-dark-400 text-xs block mb-1">
+                        <label className="text-gray-500 text-xs block mb-1">
                           Delivery notes (optional):
                         </label>
                         <textarea
-                          className="w-full bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-white placeholder-dark-400 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 resize-none"
+                          className="w-full bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-none"
                           placeholder="E.g.: Call before delivery, leave at gate, etc."
                           rows={2}
                           maxLength={200}
@@ -524,9 +524,9 @@ const Shipping: React.FC<ShippingProps> = ({
                           className={clx(
                             "flex items-center justify-between text-small-regular cursor-pointer py-4 border rounded-xl px-6 mb-2 transition-all",
                             {
-                              "border-primary-500 bg-primary-500/10":
+                              "border-blue-500 bg-blue-50":
                                 option.id === shippingMethodId,
-                              "border-dark-600 bg-dark-700 hover:border-dark-500":
+                              "border-gray-200 bg-gray-100 hover:border-gray-300":
                                 option.id !== shippingMethodId,
                               "opacity-50 cursor-not-allowed":
                                 option.insufficient_inventory,
@@ -541,7 +541,7 @@ const Shipping: React.FC<ShippingProps> = ({
                               <span className="text-base-regular text-white">
                                 {option.name}
                               </span>
-                              <span className="text-sm text-dark-400">
+                              <span className="text-sm text-gray-500">
                                 {formatAddress(
                                   option.service_zone?.fulfillment_set?.location
                                     ?.address
@@ -571,7 +571,7 @@ const Shipping: React.FC<ShippingProps> = ({
             />
             <Button
               size="large"
-              className="mt-4 w-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700"
+              className="mt-4 w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700"
               onClick={handleSubmit}
               isLoading={isLoading}
               disabled={hasShippingMethods && !cart.shipping_methods?.[0]}
@@ -590,9 +590,9 @@ const Shipping: React.FC<ShippingProps> = ({
                   Shipping Method
                 </Text>
                 {hasShippingMethods ? (
-                  <Text className="txt-medium text-dark-300">
+                  <Text className="txt-medium text-gray-600">
                     {(cart.shipping_methods?.at(-1)?.name || 'Courier Delivery')}{" "}
-                    <span className="text-primary-400">
+                    <span className="text-blue-600">
                       {convertToLocale({
                         amount: (cart.shipping_methods?.at(-1)?.amount || 0),
                         currency_code: cart?.currency_code,
@@ -600,15 +600,15 @@ const Shipping: React.FC<ShippingProps> = ({
                     </span>
                   </Text>
                 ) : (
-                  <Text className="txt-medium text-dark-300">
+                  <Text className="txt-medium text-gray-600">
                     {selectedCourier === 'pickup' ? (
                       <>🏪 Self Pickup <span className="text-accent-400">Free</span></>
                     ) : (
                       <>
                         {AVAILABLE_COURIERS.find(c => c.id === selectedCourier)?.icon}{' '}
                         {AVAILABLE_COURIERS.find(c => c.id === selectedCourier)?.name}{' '}
-                        <span className="text-primary-400">{shippingRate.toFixed(2)} RON</span>
-                        <span className="text-dark-400 text-xs ml-2">
+                        <span className="text-blue-600">{shippingRate.toFixed(2)} RON</span>
+                        <span className="text-gray-500 text-xs ml-2">
                           ({courierList})
                         </span>
                       </>

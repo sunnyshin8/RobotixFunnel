@@ -1,4 +1,4 @@
-import { Metadata } from "next"
+﻿import { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Terms & Conditions | RobotixFunnel",
@@ -7,33 +7,33 @@ export const metadata: Metadata = {
 
 export default function TermeniPage() {
   return (
-    <div className="bg-dark-900 min-h-screen py-16">
+    <div className="bg-gray-50 min-h-screen py-16">
       <div className="content-container max-w-4xl mx-auto">
         <h1 className="text-4xl font-bold text-white mb-4">Terms & Conditions</h1>
-        <p className="text-dark-400 text-sm mb-10">Last updated: February 2026</p>
+        <p className="text-gray-500 text-sm mb-10">Last updated: February 2026</p>
 
         <div className="space-y-6">
 
           {/* ═══════ 1. COMPANY DETAILS ═══════ */}
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-xl font-bold text-primary-400 mb-4">1. Seller Identification</h2>
-            <p className="text-dark-300 mb-4">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-blue-600 mb-4">1. Seller Identification</h2>
+            <p className="text-gray-600 mb-4">
               The online store <strong className="text-white">RobotixFunnel</strong> is operated by:
             </p>
-            <div className="bg-dark-900 rounded-xl p-5 space-y-2 text-sm text-dark-300">
+            <div className="bg-gray-50 rounded-xl p-5 space-y-2 text-sm text-gray-600">
               <p><strong className="text-white text-base">Query Curious</strong></p>
               <div className="grid md:grid-cols-2 gap-x-6 gap-y-1.5 mt-3">
-                <p className="md:col-span-2"><strong className="text-dark-200">Registered Address:</strong> Query Curious, United Kingdom</p>
-                <p><strong className="text-dark-200">Email:</strong> <a href="mailto:vasatmedia@gmail.com" className="text-primary-400 hover:text-primary-300">vasatmedia@gmail.com</a></p>
-                <p><strong className="text-dark-200">Phone:</strong> <a href="tel:+40774077860" className="text-primary-400 hover:text-primary-300">+91 93295 44611</a></p>
+                <p className="md:col-span-2"><strong className="text-gray-700">Registered Address:</strong> Query Curious, United Kingdom</p>
+                <p><strong className="text-gray-700">Email:</strong> <a href="mailto:vasatmedia@gmail.com" className="text-blue-600 hover:text-primary-300">vasatmedia@gmail.com</a></p>
+                <p><strong className="text-gray-700">Phone:</strong> <a href="tel:+40774077860" className="text-blue-600 hover:text-primary-300">+91 93295 44611</a></p>
               </div>
             </div>
           </div>
 
           {/* ═══════ 2. DEFINITIONS ═══════ */}
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-xl font-bold text-primary-400 mb-4">2. Definitions</h2>
-            <ul className="space-y-3 text-dark-300 text-sm">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-blue-600 mb-4">2. Definitions</h2>
+            <ul className="space-y-3 text-gray-600 text-sm">
               <li><strong className="text-white">"Website"</strong> — the e-commerce platform operated by RobotixFunnel</li>
               <li><strong className="text-white">"Seller" / "Operator"</strong> — Query Curious</li>
               <li><strong className="text-white">"Buyer" / "Customer" / "User"</strong> — any natural person aged at least 18 years or legal entity that places an order or uses the website</li>
@@ -45,9 +45,9 @@ export default function TermeniPage() {
           </div>
 
           {/* ═══════ 3. SUBJECT OF THE CONTRACT ═══════ */}
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-xl font-bold text-primary-400 mb-4">3. Subject of the Contract</h2>
-            <div className="space-y-3 text-dark-300 text-sm">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-blue-600 mb-4">3. Subject of the Contract</h2>
+            <div className="space-y-3 text-gray-600 text-sm">
               <p>
                 These general terms of sale (hereinafter referred to as "Terms") govern the commercial
                 relationships between Query Curious and the customers of the RobotixFunnel online store.
@@ -65,9 +65,9 @@ export default function TermeniPage() {
           </div>
 
           {/* ═══════ 4. ORDERS ═══════ */}
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-xl font-bold text-primary-400 mb-4">4. Orders & Contract Formation</h2>
-            <div className="space-y-3 text-dark-300 text-sm">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-blue-600 mb-4">4. Orders & Contract Formation</h2>
+            <div className="space-y-3 text-gray-600 text-sm">
               <p>
                 Orders are placed online by following these steps: selecting products → adding to cart →
                 entering delivery and billing details → selecting the payment method → confirming the order.
@@ -83,17 +83,17 @@ export default function TermeniPage() {
               </p>
               <p>
                 By placing an order, the Buyer declares that they have read, understood and fully accepted
-                these Terms, the <a href="/confidentialitate" className="text-primary-400 hover:text-primary-300">Privacy Policy</a>,
-                the <a href="/retur" className="text-primary-400 hover:text-primary-300 ml-1">Return Policy</a> and
-                the <a href="/cookies" className="text-primary-400 hover:text-primary-300 ml-1">Cookie Policy</a>.
+                these Terms, the <a href="/confidentialitate" className="text-blue-600 hover:text-primary-300">Privacy Policy</a>,
+                the <a href="/retur" className="text-blue-600 hover:text-primary-300 ml-1">Return Policy</a> and
+                the <a href="/cookies" className="text-blue-600 hover:text-primary-300 ml-1">Cookie Policy</a>.
               </p>
             </div>
           </div>
 
           {/* ═══════ 5. PRICES ═══════ */}
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-xl font-bold text-primary-400 mb-4">5. Prices & Currency</h2>
-            <ul className="space-y-2 text-dark-300 text-sm">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-blue-600 mb-4">5. Prices & Currency</h2>
+            <ul className="space-y-2 text-gray-600 text-sm">
               <li>• All prices displayed on the website include applicable taxes</li>
               <li>• The applicable price is the one displayed on the website at the time of placing the order</li>
               <li>• Prices may be changed at any time by the Seller without prior notice; changes do not affect orders already confirmed</li>
@@ -103,49 +103,49 @@ export default function TermeniPage() {
           </div>
 
           {/* ═══════ 6. PAYMENT METHODS ═══════ */}
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-xl font-bold text-primary-400 mb-4">6. Payment Methods</h2>
-            <div className="space-y-4 text-dark-300 text-sm">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-blue-600 mb-4">6. Payment Methods</h2>
+            <div className="space-y-4 text-gray-600 text-sm">
               <p>The following payment methods are available:</p>
 
-              <div className="bg-dark-900 border border-primary-500/30 rounded-lg p-5">
+              <div className="bg-gray-50 border border-blue-200 rounded-lg p-5">
                 <h3 className="text-white font-semibold mb-2 flex items-center gap-2">
                   <span className="w-8 h-8 bg-[#a6c307] rounded-lg flex items-center justify-center text-white text-xs font-bold">PayU</span>
                   Online Card Payment — PayU
                 </h3>
-                <p className="text-dark-400 text-sm mb-2">
+                <p className="text-gray-500 text-sm mb-2">
                   Online payments are processed securely through <strong className="text-white">PayU</strong>.
                   Accepted cards: Visa, Mastercard, Visa Electron, Maestro.
                   Transactions are protected with <strong className="text-white">3D Secure 2.0</strong> authentication.
                 </p>
-                <p className="text-dark-400 text-xs">
+                <p className="text-gray-500 text-xs">
                   Card details are not stored on RobotixFunnel servers. Payment information
                   is encrypted and processed exclusively by PayU in compliance with PCI DSS standards.
                 </p>
               </div>
 
-              <div className="bg-dark-900 border border-dark-600 rounded-lg p-5">
+              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5">
                 <h3 className="text-white font-semibold mb-2">Cash on Delivery</h3>
-                <p className="text-dark-400">
+                <p className="text-gray-500">
                   Payment is made in cash or by card directly to the courier upon receiving the parcel.
                   <strong className="text-white"> No additional fees.</strong>
                 </p>
               </div>
 
-              <div className="bg-dark-900 border border-dark-600 rounded-lg p-5">
+              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5">
                 <h3 className="text-white font-semibold mb-2">Bank Transfer</h3>
-                <p className="text-dark-400 mb-3">
+                <p className="text-gray-500 mb-3">
                   Available for orders from businesses or international payments.
                 </p>
-                <div className="bg-dark-800 p-3 rounded text-xs">
+                <div className="bg-white p-3 rounded text-xs">
                   <p><strong className="text-white">Beneficiary:</strong> Query Curious</p>
-                  <p className="text-dark-500 mt-1">For bank transfer payments, the order is shipped after payment confirmation.</p>
+                  <p className="text-gray-400 mt-1">For bank transfer payments, the order is shipped after payment confirmation.</p>
                 </div>
               </div>
 
               <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-4 text-xs">
                 <p className="text-green-400 font-semibold mb-1">Payment Security</p>
-                <p className="text-dark-400">
+                <p className="text-gray-500">
                   The RobotixFunnel website uses an SSL certificate (HTTPS) for encrypting all
                   communications. Online payments are processed through PayU, a PCI DSS Level 1
                   certified service that guarantees the highest security for card data.
@@ -155,11 +155,11 @@ export default function TermeniPage() {
           </div>
 
           {/* ═══════ 7. DELIVERY ═══════ */}
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-xl font-bold text-primary-400 mb-4">7. Shipping & Delivery</h2>
-            <div className="space-y-3 text-dark-300 text-sm">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-blue-600 mb-4">7. Shipping & Delivery</h2>
+            <div className="space-y-3 text-gray-600 text-sm">
               <p>Delivery is carried out through express courier services.</p>
-              <div className="p-4 bg-primary-500/10 border border-primary-500/30 rounded-lg">
+              <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
                 <p className="text-white font-semibold mb-2">Shipping cost:</p>
                 <ul className="space-y-1">
                   <li>• Shipping fees are calculated at checkout based on your location</li>
@@ -175,16 +175,16 @@ export default function TermeniPage() {
                 Upon receipt, check the integrity of the parcel. In case of visible damage,
                 refuse the parcel and contact us immediately.
               </p>
-              <p className="text-dark-400 text-xs mt-2">
-                Full details on the <a href="/livrare" className="text-primary-400 hover:text-primary-300">Shipping & Delivery</a> page.
+              <p className="text-gray-500 text-xs mt-2">
+                Full details on the <a href="/livrare" className="text-blue-600 hover:text-primary-300">Shipping & Delivery</a> page.
               </p>
             </div>
           </div>
 
           {/* ═══════ 8. RIGHT OF WITHDRAWAL ═══════ */}
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-xl font-bold text-primary-400 mb-4">8. Right of Withdrawal & Returns</h2>
-            <div className="space-y-3 text-dark-300 text-sm">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-blue-600 mb-4">8. Right of Withdrawal & Returns</h2>
+            <div className="space-y-3 text-gray-600 text-sm">
               <p>
                 The Buyer (natural person) has the right to withdraw from the contract within
                 <strong className="text-white"> 14 calendar days</strong> of receiving the products,
@@ -194,7 +194,7 @@ export default function TermeniPage() {
                 RobotixFunnel offers an extended period of <strong className="text-white">30 days</strong> from
                 receiving the parcel for exercising the right of return.
               </p>
-              <div className="p-4 bg-dark-900 rounded-lg">
+              <div className="p-4 bg-gray-50 rounded-lg">
                 <p className="text-white font-semibold mb-2">Return conditions:</p>
                 <ul className="space-y-1 text-xs">
                   <li>• Products must be returned in their original condition and packaging, with all accessories</li>
@@ -203,7 +203,7 @@ export default function TermeniPage() {
                   <li>• The invoice or proof of purchase must be available</li>
                 </ul>
               </div>
-              <div className="p-4 bg-primary-500/10 border border-primary-500/30 rounded-lg">
+              <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
                 <p className="text-primary-300 text-xs">
                   <strong>Refund:</strong> Amounts are returned within a maximum of <strong className="text-white">14 business
                     days</strong> from receiving the returned products, using the same payment method used
@@ -215,16 +215,16 @@ export default function TermeniPage() {
                 products with broken security/hygiene seals, activated software/licences, products damaged
                 by the customer.
               </p>
-              <p className="text-dark-400 text-xs mt-2">
-                Full procedure on the <a href="/retur" className="text-primary-400 hover:text-primary-300">Return Policy</a> page.
+              <p className="text-gray-500 text-xs mt-2">
+                Full procedure on the <a href="/retur" className="text-blue-600 hover:text-primary-300">Return Policy</a> page.
               </p>
             </div>
           </div>
 
           {/* ═══════ 9. WARRANTY ═══════ */}
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-xl font-bold text-primary-400 mb-4">9. Warranty & Conformity</h2>
-            <div className="space-y-3 text-dark-300 text-sm">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-blue-600 mb-4">9. Warranty & Conformity</h2>
+            <div className="space-y-3 text-gray-600 text-sm">
               <p>
                 All products sold come with a <strong className="text-white">legal warranty of conformity
                   of 24 months</strong> from the date of purchase.
@@ -236,20 +236,20 @@ export default function TermeniPage() {
               </p>
               <p>
                 <strong className="text-white">Service & complaints:</strong> To report a non-conformity,
-                contact us at <a href="mailto:vasatmedia@gmail.com" className="text-primary-400">vasatmedia@gmail.com</a> or
-                by phone at <a href="tel:+40774077860" className="text-primary-400">+91 93295 44611</a> with your
+                contact us at <a href="mailto:vasatmedia@gmail.com" className="text-blue-600">vasatmedia@gmail.com</a> or
+                by phone at <a href="tel:+40774077860" className="text-blue-600">+91 93295 44611</a> with your
                 order number and a description of the issue.
               </p>
-              <p className="text-dark-400 text-xs mt-2">
-                Details on the <a href="/garantie" className="text-primary-400 hover:text-primary-300">Warranty & Service</a> page.
+              <p className="text-gray-500 text-xs mt-2">
+                Details on the <a href="/garantie" className="text-blue-600 hover:text-primary-300">Warranty & Service</a> page.
               </p>
             </div>
           </div>
 
           {/* ═══════ 10. INTELLECTUAL PROPERTY ═══════ */}
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-xl font-bold text-primary-400 mb-4">10. Intellectual Property</h2>
-            <div className="space-y-3 text-dark-300 text-sm">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-blue-600 mb-4">10. Intellectual Property</h2>
+            <div className="space-y-3 text-gray-600 text-sm">
               <p>
                 The content of the website (text, images, graphics, logos, design elements, databases,
                 software) is the property of Query Curious or its suppliers and is protected
@@ -263,9 +263,9 @@ export default function TermeniPage() {
           </div>
 
           {/* ═══════ 11. DATA PROTECTION ═══════ */}
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-xl font-bold text-primary-400 mb-4">11. Personal Data Protection (GDPR)</h2>
-            <div className="space-y-3 text-dark-300 text-sm">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-blue-600 mb-4">11. Personal Data Protection (GDPR)</h2>
+            <div className="space-y-3 text-gray-600 text-sm">
               <p>
                 Query Curious processes customers' personal data in accordance with
                 <strong className="text-white"> Regulation (EU) 2016/679 (GDPR)</strong> and applicable
@@ -293,17 +293,17 @@ export default function TermeniPage() {
                 Card data is not stored on our servers. Online payments are processed exclusively
                 by <strong className="text-white">PayU</strong> (PCI DSS Level 1 certified).
               </p>
-              <p className="text-dark-400 text-xs mt-2">
-                Full policy: <a href="/confidentialitate" className="text-primary-400 hover:text-primary-300">Privacy Policy</a> |
-                <a href="/cookies" className="text-primary-400 hover:text-primary-300 ml-1">Cookie Policy</a>
+              <p className="text-gray-500 text-xs mt-2">
+                Full policy: <a href="/confidentialitate" className="text-blue-600 hover:text-primary-300">Privacy Policy</a> |
+                <a href="/cookies" className="text-blue-600 hover:text-primary-300 ml-1">Cookie Policy</a>
               </p>
             </div>
           </div>
 
           {/* ═══════ 12. COOKIES ═══════ */}
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-xl font-bold text-primary-400 mb-4">12. Cookies</h2>
-            <div className="space-y-3 text-dark-300 text-sm">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-blue-600 mb-4">12. Cookies</h2>
+            <div className="space-y-3 text-gray-600 text-sm">
               <p>
                 The website uses cookies (small text files stored in your browser) for optimal
                 site operation, remembering preferences and traffic analysis.
@@ -318,16 +318,16 @@ export default function TermeniPage() {
                 You can disable cookies from your browser settings. Disabling essential cookies may
                 affect the proper functioning of the website.
               </p>
-              <p className="text-dark-400 text-xs mt-2">
-                Full details: <a href="/cookies" className="text-primary-400 hover:text-primary-300">Cookie Policy</a>
+              <p className="text-gray-500 text-xs mt-2">
+                Full details: <a href="/cookies" className="text-blue-600 hover:text-primary-300">Cookie Policy</a>
               </p>
             </div>
           </div>
 
           {/* ═══════ 13. LIMITATION OF LIABILITY ═══════ */}
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-xl font-bold text-primary-400 mb-4">13. Limitation of Liability</h2>
-            <div className="space-y-3 text-dark-300 text-sm">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-blue-600 mb-4">13. Limitation of Liability</h2>
+            <div className="space-y-3 text-gray-600 text-sm">
               <p>
                 The Seller makes every effort to ensure the accuracy of information on the website
                 (descriptions, specifications, images, prices). However, involuntary errors may occur.
@@ -349,9 +349,9 @@ export default function TermeniPage() {
           </div>
 
           {/* ═══════ 14. FORCE MAJEURE ═══════ */}
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-xl font-bold text-primary-400 mb-4">14. Force Majeure</h2>
-            <div className="space-y-3 text-dark-300 text-sm">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-blue-600 mb-4">14. Force Majeure</h2>
+            <div className="space-y-3 text-gray-600 text-sm">
               <p>
                 Neither party shall be liable for failure to perform contractual obligations if
                 this is caused by a force majeure event (natural disasters, war, general strikes,
@@ -365,27 +365,27 @@ export default function TermeniPage() {
           </div>
 
           {/* ═══════ 15. COMPLAINTS & DISPUTE RESOLUTION ═══════ */}
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-xl font-bold text-primary-400 mb-4">15. Complaints & Alternative Dispute Resolution</h2>
-            <div className="space-y-3 text-dark-300 text-sm">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-blue-600 mb-4">15. Complaints & Alternative Dispute Resolution</h2>
+            <div className="space-y-3 text-gray-600 text-sm">
               <p>
                 For any complaint or dissatisfaction related to products or services purchased
                 from RobotixFunnel, please contact us directly:
               </p>
-              <div className="bg-dark-900 p-4 rounded-lg text-xs space-y-1">
-                <p><strong className="text-white">Email:</strong> <a href="mailto:vasatmedia@gmail.com" className="text-primary-400">vasatmedia@gmail.com</a></p>
-                <p><strong className="text-white">Phone:</strong> <a href="tel:+40774077860" className="text-primary-400">+91 93295 44611</a></p>
-                <p className="text-dark-500">Response time: maximum 48 business hours</p>
+              <div className="bg-gray-50 p-4 rounded-lg text-xs space-y-1">
+                <p><strong className="text-white">Email:</strong> <a href="mailto:vasatmedia@gmail.com" className="text-blue-600">vasatmedia@gmail.com</a></p>
+                <p><strong className="text-white">Phone:</strong> <a href="tel:+40774077860" className="text-blue-600">+91 93295 44611</a></p>
+                <p className="text-gray-400">Response time: maximum 48 business hours</p>
               </div>
 
-              <div className="p-4 bg-primary-500/10 border border-primary-500/30 rounded-lg">
+              <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
                 <p className="text-primary-300 font-semibold text-xs mb-2">Alternative Dispute Resolution (ADR)</p>
-                <p className="text-dark-400 text-xs">
+                <p className="text-gray-500 text-xs">
                   In accordance with applicable regulations, consumers may resort to alternative
                   dispute resolution (ADR) procedures. The European Online Dispute Resolution (ODR) platform:
                 </p>
                 <p className="mt-2">
-                  <a href="https://ec.europa.eu/consumers/odr" className="text-primary-400 hover:text-primary-300 text-xs font-semibold" target="_blank" rel="noopener noreferrer">
+                  <a href="https://ec.europa.eu/consumers/odr" className="text-blue-600 hover:text-primary-300 text-xs font-semibold" target="_blank" rel="noopener noreferrer">
                     https://ec.europa.eu/consumers/odr
                   </a>
                 </p>
@@ -394,9 +394,9 @@ export default function TermeniPage() {
           </div>
 
           {/* ═══════ 16. APPLICABLE LAW ═══════ */}
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
-            <h2 className="text-xl font-bold text-primary-400 mb-4">16. Applicable Law & Jurisdiction</h2>
-            <div className="space-y-3 text-dark-300 text-sm">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-blue-600 mb-4">16. Applicable Law & Jurisdiction</h2>
+            <div className="space-y-3 text-gray-600 text-sm">
               <p>
                 These Terms are governed by and construed in accordance with the laws of the United Kingdom.
               </p>
@@ -405,7 +405,7 @@ export default function TermeniPage() {
                 of the United Kingdom.
               </p>
               <p><strong className="text-white">Key applicable legislation:</strong></p>
-              <ul className="space-y-1 ml-4 text-xs text-dark-400">
+              <ul className="space-y-1 ml-4 text-xs text-gray-500">
                 <li>• Consumer Rights Act 2015</li>
                 <li>• Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013</li>
                 <li>• The Electronic Commerce (EC Directive) Regulations 2002</li>
@@ -416,33 +416,33 @@ export default function TermeniPage() {
           </div>
 
           {/* ═══════ 17. CONTACT ═══════ */}
-          <div className="bg-gradient-to-r from-primary-500/20 to-accent-500/20 border border-primary-500/30 rounded-2xl p-8">
+          <div className="bg-gradient-to-r from-blue-500/20 to-accent-500/20 border border-blue-200 rounded-2xl p-8">
             <h2 className="text-xl font-bold text-white mb-4">17. Contact</h2>
-            <p className="text-dark-300 text-sm mb-4">
+            <p className="text-gray-600 text-sm mb-4">
               For any questions related to these Terms and Conditions, you can contact us:
             </p>
-            <div className="bg-dark-900/80 rounded-xl p-5 space-y-2 text-sm">
+            <div className="bg-white rounded-xl p-5 space-y-2 text-sm">
               <p className="font-bold text-white text-base">Query Curious</p>
-              <div className="grid md:grid-cols-2 gap-x-6 gap-y-1.5 text-dark-300">
-                <p className="md:col-span-2"><strong className="text-dark-200">Registered Address:</strong> Query Curious, United Kingdom</p>
-                <p><strong className="text-dark-200">Email:</strong> <a href="mailto:vasatmedia@gmail.com" className="text-primary-400 hover:text-primary-300">vasatmedia@gmail.com</a></p>
-                <p><strong className="text-dark-200">Phone:</strong> <a href="tel:+40774077860" className="text-primary-400 hover:text-primary-300">+91 93295 44611</a></p>
+              <div className="grid md:grid-cols-2 gap-x-6 gap-y-1.5 text-gray-600">
+                <p className="md:col-span-2"><strong className="text-gray-700">Registered Address:</strong> Query Curious, United Kingdom</p>
+                <p><strong className="text-gray-700">Email:</strong> <a href="mailto:vasatmedia@gmail.com" className="text-blue-600 hover:text-primary-300">vasatmedia@gmail.com</a></p>
+                <p><strong className="text-gray-700">Phone:</strong> <a href="tel:+40774077860" className="text-blue-600 hover:text-primary-300">+91 93295 44611</a></p>
               </div>
-              <p className="text-dark-400 text-xs pt-2">Business Hours: Monday — Friday: 09:00 – 18:00 | Saturday: 10:00 – 14:00</p>
+              <p className="text-gray-500 text-xs pt-2">Business Hours: Monday — Friday: 09:00 – 18:00 | Saturday: 10:00 – 14:00</p>
             </div>
           </div>
 
           {/* ═══════ RELATED PAGES ═══════ */}
-          <div className="bg-dark-800/50 border border-dark-700 rounded-2xl p-6">
+          <div className="bg-white border border-gray-200 rounded-2xl p-6">
             <h3 className="text-sm font-semibold text-white mb-3">Related Pages</h3>
             <div className="flex flex-wrap gap-3 text-xs">
-              <a href="/confidentialitate" className="px-3 py-1.5 bg-dark-900 border border-dark-600 rounded-lg text-primary-400 hover:text-primary-300 hover:border-primary-500/30 transition-colors">Privacy Policy</a>
-              <a href="/cookies" className="px-3 py-1.5 bg-dark-900 border border-dark-600 rounded-lg text-primary-400 hover:text-primary-300 hover:border-primary-500/30 transition-colors">Cookie Policy</a>
-              <a href="/retur" className="px-3 py-1.5 bg-dark-900 border border-dark-600 rounded-lg text-primary-400 hover:text-primary-300 hover:border-primary-500/30 transition-colors">Return Policy</a>
-              <a href="/livrare" className="px-3 py-1.5 bg-dark-900 border border-dark-600 rounded-lg text-primary-400 hover:text-primary-300 hover:border-primary-500/30 transition-colors">Shipping & Delivery</a>
-              <a href="/plata" className="px-3 py-1.5 bg-dark-900 border border-dark-600 rounded-lg text-primary-400 hover:text-primary-300 hover:border-primary-500/30 transition-colors">Payment Methods</a>
-              <a href="/garantie" className="px-3 py-1.5 bg-dark-900 border border-dark-600 rounded-lg text-primary-400 hover:text-primary-300 hover:border-primary-500/30 transition-colors">Warranty & Service</a>
-              <a href="/contact" className="px-3 py-1.5 bg-dark-900 border border-dark-600 rounded-lg text-primary-400 hover:text-primary-300 hover:border-primary-500/30 transition-colors">Contact</a>
+              <a href="/confidentialitate" className="px-3 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-blue-600 hover:text-primary-300 hover:border-blue-400/30 transition-colors">Privacy Policy</a>
+              <a href="/cookies" className="px-3 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-blue-600 hover:text-primary-300 hover:border-blue-400/30 transition-colors">Cookie Policy</a>
+              <a href="/retur" className="px-3 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-blue-600 hover:text-primary-300 hover:border-blue-400/30 transition-colors">Return Policy</a>
+              <a href="/livrare" className="px-3 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-blue-600 hover:text-primary-300 hover:border-blue-400/30 transition-colors">Shipping & Delivery</a>
+              <a href="/plata" className="px-3 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-blue-600 hover:text-primary-300 hover:border-blue-400/30 transition-colors">Payment Methods</a>
+              <a href="/garantie" className="px-3 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-blue-600 hover:text-primary-300 hover:border-blue-400/30 transition-colors">Warranty & Service</a>
+              <a href="/contact" className="px-3 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-blue-600 hover:text-primary-300 hover:border-blue-400/30 transition-colors">Contact</a>
             </div>
           </div>
 

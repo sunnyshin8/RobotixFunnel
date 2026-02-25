@@ -62,40 +62,38 @@ export default async function ProductPreview({
   })
 
   const brand = product.subtitle || extractBrand(product.title || '')
-  const brandClass = brand ? brandColors[brand] || 'bg-dark-600' : 'bg-dark-600'
+  const brandClass = brand ? brandColors[brand] || 'bg-gray-500' : 'bg-gray-500'
   const stockBadge = getStockBadge(product)
 
   return (
     <LocalizedClientLink href={`/products/${product.handle}`} className="group h-full">
       <div
         data-testid="product-wrapper"
-        className="h-full flex flex-col bg-dark-900/80 backdrop-blur-xl border border-dark-700/50 rounded-2xl overflow-hidden hover:border-primary-500/40 hover:bg-dark-800/80 hover:shadow-[0_8px_40px_rgba(168,85,247,0.12)] transition-all duration-500 group hover:-translate-y-1"
+        className="h-full flex flex-col bg-white border border-gray-200 rounded-2xl overflow-hidden hover:border-blue-300 hover:shadow-lg hover:shadow-blue-100/50 transition-all duration-500 group hover:-translate-y-1"
       >
         {/* Image container */}
-        <div className="relative aspect-[4/5] overflow-hidden">
+        <div className="relative aspect-[4/5] overflow-hidden bg-gray-50">
           <Thumbnail
             thumbnail={product.thumbnail}
             images={product.images}
             size="full"
             isFeatured={isFeatured}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-transparent to-transparent opacity-60"></div>
 
           {/* Brand badge */}
           {brand && (
-            <span className="absolute top-3 left-3 px-2.5 py-0.5 bg-dark-900/70 backdrop-blur-sm border border-dark-600/50 text-white/90 text-[10px] font-bold uppercase tracking-wider rounded-md">
+            <span className="absolute top-3 left-3 px-2.5 py-0.5 bg-white/80 backdrop-blur-sm border border-gray-200 text-gray-700 text-[10px] font-bold uppercase tracking-wider rounded-md shadow-sm">
               {brand}
             </span>
           )}
           {/* Stock badge */}
           {stockBadge && (
-            <span className={`absolute top-3 right-3 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md ${
-              stockBadge.color === 'bg-red-600' 
-                ? 'bg-red-500/90 text-white' 
+            <span className={`absolute top-3 right-3 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md ${stockBadge.color === 'bg-red-600'
+                ? 'bg-red-500/90 text-white'
                 : stockBadge.color === 'bg-orange-500'
-                  ? 'bg-amber-500/90 text-dark-900'
-                  : 'bg-emerald-500/90 text-dark-900'
-            }`}>
+                  ? 'bg-amber-500/90 text-white'
+                  : 'bg-emerald-500/90 text-white'
+              }`}>
               {stockBadge.label}
             </span>
           )}
@@ -105,7 +103,7 @@ export default async function ProductPreview({
         <div className="flex flex-col flex-1 p-5">
           {/* Title */}
           <h3
-            className="text-sm font-semibold text-white/90 leading-snug line-clamp-2 group-hover:text-primary-400 transition-colors duration-300 min-h-[2.5rem]"
+            className="text-sm font-semibold text-gray-800 leading-snug line-clamp-2 group-hover:text-blue-600 transition-colors duration-300 min-h-[2.5rem]"
             data-testid="product-title"
             title={product.title}
           >
@@ -115,11 +113,11 @@ export default async function ProductPreview({
           {/* Price section */}
           <div className="mt-auto pt-4 flex items-end justify-between">
             <div className="flex flex-col">
-              <span className="text-[10px] text-dark-500 uppercase tracking-wider font-semibold mb-0.5">Price</span>
+              <span className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold mb-0.5">Price</span>
               {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
             </div>
             {/* Quick view arrow */}
-            <div className="w-9 h-9 rounded-xl bg-dark-800 border border-dark-700 flex items-center justify-center text-dark-500 group-hover:text-primary-400 group-hover:bg-primary-500/10 group-hover:border-primary-500/30 transition-all duration-300 group-hover:translate-x-0.5">
+            <div className="w-9 h-9 rounded-xl bg-gray-100 border border-gray-200 flex items-center justify-center text-gray-400 group-hover:text-blue-600 group-hover:bg-blue-50 group-hover:border-blue-200 transition-all duration-300 group-hover:translate-x-0.5">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>

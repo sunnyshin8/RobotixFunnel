@@ -73,7 +73,7 @@ export const listProducts = async ({
     throw new Error("Country code or region ID is required")
   }
 
-  const limit = queryParams?.limit || 12
+  const limit = queryParams?.limit || 24
   const _pageParam = Math.max(pageParam, 1)
   const offset = _pageParam === 1 ? 0 : (_pageParam - 1) * limit
 
@@ -93,22 +93,31 @@ export const listProducts = async ({
   }
 
   // Use cached products fetch
-  const { products, count } = await getCachedProducts(
-    region.id,
-    limit,
-    offset,
-    JSON.stringify(queryParams || {})
-  )
+  try {
+    const { products, count } = await getCachedProducts(
+      region.id,
+      limit,
+      offset,
+      JSON.stringify(queryParams || {})
+    )
 
-  const nextPage = count > offset + limit ? pageParam + 1 : null
+    const nextPage = count > offset + limit ? pageParam + 1 : null
 
-  return {
-    response: {
-      products,
-      count,
-    },
-    nextPage: nextPage,
-    queryParams,
+    return {
+      response: {
+        products,
+        count,
+      },
+      nextPage: nextPage,
+      queryParams,
+    }
+  } catch (e) {
+    console.warn("listProducts: backend unreachable, returning empty")
+    return {
+      response: { products: [], count: 0 },
+      nextPage: null,
+      queryParams,
+    }
   }
 }
 
@@ -130,7 +139,7 @@ export const listProductsWithSort = async ({
   nextPage: number | null
   queryParams?: HttpTypes.FindParams & HttpTypes.StoreProductParams
 }> => {
-  const limit = queryParams?.limit || 12
+  const limit = queryParams?.limit || 24
   const offset = (page - 1) * limit
 
   if (sortBy === "price_asc" || sortBy === "price_desc") {
@@ -198,35 +207,40 @@ export const listProductsWithSort = async ({
  */
 const getCachedBrands = unstable_cache(
   async (regionId: string, categoryId?: string) => {
-    const queryParams: Record<string, any> = {
-      limit: 500,
-      offset: 0,
-      region_id: regionId,
-      fields: "id,subtitle",
-    }
-    
-    if (categoryId) {
-      queryParams.category_id = [categoryId]
-    }
-
-    const { products } = await sdk.client.fetch<{ products: { id: string; subtitle?: string }[] }>(
-      `/store/products`,
-      {
-        method: "GET",
-        query: queryParams,
+    try {
+      const queryParams: Record<string, any> = {
+        limit: 500,
+        offset: 0,
+        region_id: regionId,
+        fields: "id,subtitle",
       }
-    )
-
-    const brandCounts: Record<string, number> = {}
-    products.forEach(p => {
-      if (p.subtitle) {
-        brandCounts[p.subtitle] = (brandCounts[p.subtitle] || 0) + 1
+      
+      if (categoryId) {
+        queryParams.category_id = [categoryId]
       }
-    })
 
-    return Object.entries(brandCounts)
-      .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => b.count - a.count)
+      const { products } = await sdk.client.fetch<{ products: { id: string; subtitle?: string }[] }>(
+        `/store/products`,
+        {
+          method: "GET",
+          query: queryParams,
+        }
+      )
+
+      const brandCounts: Record<string, number> = {}
+      products.forEach(p => {
+        if (p.subtitle) {
+          brandCounts[p.subtitle] = (brandCounts[p.subtitle] || 0) + 1
+        }
+      })
+
+      return Object.entries(brandCounts)
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count)
+    } catch (e) {
+      console.warn("getCachedBrands: backend unreachable, returning []")
+      return []
+    }
   },
   ['brands'],
   { revalidate: 600 } // Cache brands for 10 minutes
@@ -239,8 +253,12 @@ export const listBrandsOnly = async ({
   countryCode: string
   categoryId?: string
 }): Promise<{ name: string; count: number }[]> => {
-  const region = await getCachedRegion(countryCode)
-  if (!region) return []
-
-  return getCachedBrands(region.id, categoryId)
+  try {
+    const region = await getCachedRegion(countryCode)
+    if (!region) return []
+    return getCachedBrands(region.id, categoryId)
+  } catch (e) {
+    console.warn("listBrandsOnly: backend unreachable, returning []")
+    return []
+  }
 }

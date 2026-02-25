@@ -26,11 +26,11 @@ const CategoryMenu = ({ countryCode }: CategoryMenuProps) => {
   const [activeChild, setActiveChild] = useState<string | null>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
-  
+
   useEffect(() => {
     fetchCategories()
   }, [])
-  
+
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -42,7 +42,7 @@ const CategoryMenu = ({ countryCode }: CategoryMenuProps) => {
     document.addEventListener("mousedown", handleClickOutside)
     return () => document.removeEventListener("mousedown", handleClickOutside)
   }, [])
-  
+
   const fetchCategories = async () => {
     try {
       const res = await fetch(`/api/product-categories`)
@@ -54,14 +54,14 @@ const CategoryMenu = ({ countryCode }: CategoryMenuProps) => {
       console.error("Failed to fetch categories:", error)
     }
   }
-  
+
   const handleMouseEnter = () => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current)
     }
     setIsOpen(true)
   }
-  
+
   const handleMouseLeave = () => {
     timeoutRef.current = setTimeout(() => {
       setIsOpen(false)
@@ -69,15 +69,15 @@ const CategoryMenu = ({ countryCode }: CategoryMenuProps) => {
       setActiveChild(null)
     }, 150)
   }
-  
+
   const getChildren = (parentId: string | null): Category[] => {
     return categories.filter(cat => cat.parent_category_id === parentId)
   }
-  
+
   const parentCategories = getChildren(null)
-  
+
   return (
-    <div 
+    <div
       ref={menuRef}
       className="relative h-full"
       onMouseEnter={handleMouseEnter}
@@ -85,36 +85,31 @@ const CategoryMenu = ({ countryCode }: CategoryMenuProps) => {
     >
       {/* Trigger Button */}
       <button
-        className={`
-          h-full px-4 flex items-center gap-2 text-sm font-medium transition-all duration-200
-          ${isOpen 
-            ? 'text-primary-400 bg-dark-800' 
-            : 'text-dark-300 hover:text-primary-400'
-          }
-        `}
+        className={"h-full px-4 flex items-center gap-2 text-sm font-medium transition-all duration-200 " + (isOpen ? "text-blue-600 bg-blue-50" : "text-clay-text-secondary hover:text-blue-600")}
+        onClick={() => setIsOpen(!isOpen)}
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
         </svg>
         <span className="hidden medium:inline">Categories</span>
-        <svg 
-          className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} 
-          fill="none" 
-          stroke="currentColor" 
+        <svg
+          className={"w-4 h-4 transition-transform duration-200 " + (isOpen ? "rotate-180" : "")}
+          fill="none"
+          stroke="currentColor"
           viewBox="0 0 24 24"
         >
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>
       </button>
-      
+
       {/* Mega Menu Dropdown */}
       {isOpen && (
-        <div className="absolute top-full left-0 w-[min(800px,calc(100vw-2rem))] bg-dark-900 border border-dark-700 rounded-b-xl shadow-2xl z-50 overflow-hidden">
+        <div className="absolute top-full left-0 w-[min(800px,calc(100vw-2rem))] bg-white border border-gray-200 rounded-b-2xl shadow-xl shadow-black/8 z-[70] overflow-hidden">
           <div className="flex">
             {/* Level 1 - Parent Categories */}
-            <div className="w-64 bg-dark-850 border-r border-dark-700 max-h-[70vh] overflow-y-auto">
-              <div className="p-3 border-b border-dark-700">
-                <h3 className="text-xs font-semibold text-dark-500 uppercase tracking-wider">
+            <div className="w-64 bg-gray-50 border-r border-gray-200 max-h-[70vh] overflow-y-auto">
+              <div className="p-3 border-b border-gray-200">
+                <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
                   All Categories
                 </h3>
               </div>
@@ -122,15 +117,15 @@ const CategoryMenu = ({ countryCode }: CategoryMenuProps) => {
                 {parentCategories.map((cat) => {
                   const children = getChildren(cat.id)
                   const hasChildren = children.length > 0
-                  
+
                   return (
                     <li key={cat.id}>
                       <div
                         className={`
                           flex items-center justify-between px-4 py-3 cursor-pointer transition-all duration-150
-                          ${activeParent === cat.id 
-                            ? 'bg-primary-500/10 text-primary-400 border-l-2 border-primary-500' 
-                            : 'text-dark-200 hover:bg-dark-800 hover:text-white border-l-2 border-transparent'
+                          ${activeParent === cat.id
+                            ? 'bg-blue-50 text-blue-600 border-l-2 border-blue-500'
+                            : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900 border-l-2 border-transparent'
                           }
                         `}
                         onMouseEnter={() => {
@@ -138,14 +133,14 @@ const CategoryMenu = ({ countryCode }: CategoryMenuProps) => {
                           setActiveChild(null)
                         }}
                       >
-                        <LocalizedClientLink 
+                        <LocalizedClientLink
                           href={`/categories/${cat.handle}`}
                           className="flex-1 flex items-center gap-3"
                           onClick={() => setIsOpen(false)}
                         >
                           {cat.metadata?.thumbnail && (
-                            <img 
-                              src={cat.metadata.thumbnail} 
+                            <img
+                              src={cat.metadata.thumbnail}
                               alt={cat.name}
                               className="w-8 h-8 rounded object-cover"
                             />
@@ -153,7 +148,7 @@ const CategoryMenu = ({ countryCode }: CategoryMenuProps) => {
                           <span className="font-medium">{cat.name}</span>
                         </LocalizedClientLink>
                         {hasChildren && (
-                          <svg className="w-4 h-4 text-dark-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                           </svg>
                         )}
@@ -163,12 +158,12 @@ const CategoryMenu = ({ countryCode }: CategoryMenuProps) => {
                 })}
               </ul>
             </div>
-            
+
             {/* Level 2 - Subcategories */}
             {activeParent && (
-              <div className="w-64 border-r border-dark-700 max-h-[70vh] overflow-y-auto">
-                <div className="p-3 border-b border-dark-700 bg-dark-800/50">
-                  <h3 className="text-sm font-semibold text-white">
+              <div className="w-64 border-r border-gray-200 max-h-[70vh] overflow-y-auto">
+                <div className="p-3 border-b border-gray-200 bg-gray-50/50">
+                  <h3 className="text-sm font-semibold text-gray-800">
                     {categories.find(c => c.id === activeParent)?.name}
                   </h3>
                 </div>
@@ -176,20 +171,20 @@ const CategoryMenu = ({ countryCode }: CategoryMenuProps) => {
                   {getChildren(activeParent).map((subcat) => {
                     const subChildren = getChildren(subcat.id)
                     const hasSubChildren = subChildren.length > 0
-                    
+
                     return (
                       <li key={subcat.id}>
                         <div
                           className={`
                             flex items-center justify-between px-4 py-2.5 cursor-pointer transition-all duration-150
-                            ${activeChild === subcat.id 
-                              ? 'bg-primary-500/10 text-primary-400' 
-                              : 'text-dark-300 hover:bg-dark-800 hover:text-white'
+                            ${activeChild === subcat.id
+                              ? 'bg-blue-50 text-blue-600'
+                              : 'text-gray-600 hover:bg-gray-100 hover:text-gray-800'
                             }
                           `}
                           onMouseEnter={() => setActiveChild(subcat.id)}
                         >
-                          <LocalizedClientLink 
+                          <LocalizedClientLink
                             href={`/categories/${subcat.handle}`}
                             className="flex-1"
                             onClick={() => setIsOpen(false)}
@@ -197,7 +192,7 @@ const CategoryMenu = ({ countryCode }: CategoryMenuProps) => {
                             {subcat.name}
                           </LocalizedClientLink>
                           {hasSubChildren && (
-                            <svg className="w-4 h-4 text-dark-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                             </svg>
                           )}
@@ -208,21 +203,21 @@ const CategoryMenu = ({ countryCode }: CategoryMenuProps) => {
                 </ul>
               </div>
             )}
-            
+
             {/* Level 3 - Sub-subcategories */}
             {activeChild && getChildren(activeChild).length > 0 && (
               <div className="w-64 max-h-[70vh] overflow-y-auto">
-                <div className="p-3 border-b border-dark-700 bg-dark-800/50">
-                  <h3 className="text-sm font-semibold text-white">
+                <div className="p-3 border-b border-gray-200 bg-gray-50/50">
+                  <h3 className="text-sm font-semibold text-gray-800">
                     {categories.find(c => c.id === activeChild)?.name}
                   </h3>
                 </div>
                 <ul className="py-2">
                   {getChildren(activeChild).map((subsubcat) => (
                     <li key={subsubcat.id}>
-                      <LocalizedClientLink 
+                      <LocalizedClientLink
                         href={`/categories/${subsubcat.handle}`}
-                        className="block px-4 py-2.5 text-dark-300 hover:bg-dark-800 hover:text-white transition-colors"
+                        className="block px-4 py-2.5 text-gray-600 hover:bg-gray-100 hover:text-gray-800 transition-colors"
                         onClick={() => setIsOpen(false)}
                       >
                         {subsubcat.name}
@@ -232,69 +227,55 @@ const CategoryMenu = ({ countryCode }: CategoryMenuProps) => {
                 </ul>
               </div>
             )}
-            
+
             {/* Featured/Promo Area */}
-            <div className="flex-1 p-6 bg-gradient-to-br from-dark-850 to-dark-900 min-w-[240px]">
+            <div className="flex-1 p-6 bg-gradient-to-br from-blue-50/60 to-purple-50/60 min-w-[240px]">
               <div className="h-full flex flex-col">
-                <h4 className="text-xs font-semibold text-primary-400 uppercase tracking-wider mb-4">
+                <h4 className="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-4">
                   🔥 Popular now
                 </h4>
                 <div className="grid grid-cols-1 gap-3 flex-1">
-                  <LocalizedClientLink 
+                  <LocalizedClientLink
                     href="/store"
-                    className="group flex items-center gap-3 p-3 bg-dark-800/50 rounded-lg hover:bg-dark-800 transition-colors"
+                    className="group flex items-center gap-3 p-3 bg-white/70 rounded-xl hover:bg-white hover:shadow-md transition-all"
                     onClick={() => setIsOpen(false)}
                   >
-                    <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-600 rounded-lg flex items-center justify-center">
+                    <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center shadow-sm">
                       <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                       </svg>
                     </div>
                     <div>
-                      <p className="text-white font-medium group-hover:text-primary-400 transition-colors">All Products</p>
-                      <p className="text-xs text-dark-400">View entire store</p>
+                      <p className="text-gray-800 font-medium group-hover:text-blue-600 transition-colors">All Products</p>
+                      <p className="text-xs text-gray-400">View entire store</p>
                     </div>
                   </LocalizedClientLink>
-                  
-                  <LocalizedClientLink 
+
+                  <LocalizedClientLink
                     href="/categories"
-                    className="group flex items-center gap-3 p-3 bg-dark-800/50 rounded-lg hover:bg-dark-800 transition-colors"
+                    className="group flex items-center gap-3 p-3 bg-white/70 rounded-xl hover:bg-white hover:shadow-md transition-all"
                     onClick={() => setIsOpen(false)}
                   >
-                    <div className="w-10 h-10 bg-gradient-to-br from-accent-500 to-accent-600 rounded-lg flex items-center justify-center">
+                    <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center shadow-sm">
                       <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                       </svg>
                     </div>
                     <div>
-                      <p className="text-white font-medium group-hover:text-accent-400 transition-colors">Categories</p>
-                      <p className="text-xs text-dark-400">Browse by Category</p>
+                      <p className="text-gray-800 font-medium group-hover:text-purple-600 transition-colors">Categories</p>
+                      <p className="text-xs text-gray-400">Browse by Category</p>
                     </div>
                   </LocalizedClientLink>
-                </div>
-                
-                {/* Radio Wave Decoration */}
-                <div className="mt-4 relative h-12 opacity-30">
-                  <svg className="w-full h-full" viewBox="0 0 200 50" fill="none">
-                    <path d="M0 25 Q50 10 100 25 T200 25" stroke="url(#wave-gradient)" strokeWidth="2" fill="none" />
-                    <path d="M0 25 Q50 40 100 25 T200 25" stroke="url(#wave-gradient)" strokeWidth="1" fill="none" opacity="0.5" />
-                    <defs>
-                      <linearGradient id="wave-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#0ea5e9" />
-                        <stop offset="100%" stopColor="#6366f1" />
-                      </linearGradient>
-                    </defs>
-                  </svg>
                 </div>
               </div>
             </div>
           </div>
-          
+
           {/* Bottom Bar */}
-          <div className="bg-dark-800/50 border-t border-dark-700 px-6 py-3 flex items-center justify-between">
-            <LocalizedClientLink 
+          <div className="bg-gray-50 border-t border-gray-200 px-6 py-3 flex items-center justify-between">
+            <LocalizedClientLink
               href="/categories"
-              className="text-sm text-primary-400 hover:text-primary-300 font-medium flex items-center gap-2"
+              className="text-sm text-blue-600 hover:text-blue-700 font-medium flex items-center gap-2"
               onClick={() => setIsOpen(false)}
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -302,7 +283,7 @@ const CategoryMenu = ({ countryCode }: CategoryMenuProps) => {
               </svg>
               View all categories
             </LocalizedClientLink>
-            <span className="text-xs text-dark-500">
+            <span className="text-xs text-gray-400">
               {parentCategories.length} main categories
             </span>
           </div>

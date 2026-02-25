@@ -26,7 +26,7 @@ const FilterRadioGroup = ({
 
   return (
     <div className="flex gap-x-3 flex-col gap-y-3">
-      <span className="text-xs font-semibold text-dark-400 uppercase tracking-wider">
+      <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
         {title}
       </span>
       <div data-testid={dataTestId} role="radiogroup" className="flex flex-col gap-2">
@@ -40,8 +40,8 @@ const FilterRadioGroup = ({
               className={cn(
                 "flex items-center gap-2 cursor-pointer text-sm transition-colors",
                 isSelected
-                  ? "text-white font-medium"
-                  : "text-dark-400 hover:text-primary-400"
+                  ? "text-gray-800 font-medium"
+                  : "text-gray-500 hover:text-blue-600"
               )}
               data-testid="radio-label"
               data-active={isSelected}
@@ -59,8 +59,8 @@ const FilterRadioGroup = ({
                 className={cn(
                   "w-4 h-4 rounded-full border-2 flex items-center justify-center transition-colors",
                   isSelected
-                    ? "border-primary-500 bg-primary-500"
-                    : "border-dark-500"
+                    ? "border-blue-600 bg-blue-600"
+                    : "border-gray-300"
                 )}
               >
                 {isSelected && (

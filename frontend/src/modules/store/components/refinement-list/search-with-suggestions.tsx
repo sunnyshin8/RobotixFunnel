@@ -28,12 +28,10 @@ const SearchWithSuggestions = ({ initialValue = "", allProducts = [], isTopSearc
   const searchParams = useSearchParams()
   const wrapperRef = useRef<HTMLDivElement>(null)
 
-  // Update value when initialValue changes
   useEffect(() => {
     setValue(initialValue)
   }, [initialValue])
 
-  // Handle click outside to close suggestions
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (wrapperRef.current && !wrapperRef.current.contains(event.target as Node)) {
@@ -44,7 +42,6 @@ const SearchWithSuggestions = ({ initialValue = "", allProducts = [], isTopSearc
     return () => document.removeEventListener("mousedown", handleClickOutside)
   }, [])
 
-  // Filter products for suggestions
   useEffect(() => {
     if (value.trim().length < 2) {
       setSuggestions([])
@@ -53,7 +50,7 @@ const SearchWithSuggestions = ({ initialValue = "", allProducts = [], isTopSearc
 
     setIsLoading(true)
     const searchTerms = value.toLowerCase().trim().split(/\s+/)
-    
+
     const filtered = allProducts.filter((product) => {
       const title = (product.title || "").toLowerCase()
       return searchTerms.every(term => title.includes(term))
@@ -104,52 +101,52 @@ const SearchWithSuggestions = ({ initialValue = "", allProducts = [], isTopSearc
             }}
             onFocus={() => setShowSuggestions(true)}
             placeholder={isTopSearch ? "Search all products..." : "Search products..."}
-            className={isTopSearch 
-              ? "w-full px-6 py-4 pl-14 bg-dark-800 border border-dark-700 rounded-2xl text-white placeholder-dark-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 text-lg shadow-xl"
-              : "w-full px-4 py-3 pl-11 bg-dark-700 border border-dark-600 rounded-lg text-white placeholder-dark-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all"
+            className={isTopSearch
+              ? "w-full px-6 py-4 pl-14 bg-white border border-gray-300 rounded-2xl text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-lg shadow-sm"
+              : "w-full px-4 py-3 pl-11 bg-white border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
             }
           />
-          <svg 
-            className={isTopSearch 
-              ? "absolute left-5 top-1/2 -translate-y-1/2 w-6 h-6 text-dark-400"
-              : "absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-dark-400"
+          <svg
+            className={isTopSearch
+              ? "absolute left-5 top-1/2 -translate-y-1/2 w-6 h-6 text-gray-400"
+              : "absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
             }
-            fill="none" 
-            stroke="currentColor" 
+            fill="none"
+            stroke="currentColor"
             viewBox="0 0 24 24"
           >
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
-          
+
           {value && (
             <button
               type="button"
               onClick={handleClear}
               className={isTopSearch
-                ? "absolute right-24 top-1/2 -translate-y-1/2 p-1 hover:bg-dark-700 rounded-full transition-colors"
-                : "absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-dark-600 rounded-full transition-colors"
+                ? "absolute right-24 top-1/2 -translate-y-1/2 p-1 hover:bg-gray-100 rounded-full transition-colors"
+                : "absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-gray-100 rounded-full transition-colors"
               }
             >
-              <svg className="w-4 h-4 text-dark-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
           )}
-          
+
           {isTopSearch && (
             <button
               type="submit"
-              className="absolute right-2 top-1/2 -translate-y-1/2 px-6 py-2 bg-primary-500 text-white font-medium rounded-xl hover:bg-primary-600 transition-colors"
+              className="absolute right-2 top-1/2 -translate-y-1/2 px-6 py-2 bg-blue-600 text-white font-medium rounded-xl hover:bg-blue-700 transition-colors"
             >
               Search
             </button>
           )}
         </div>
-        
+
         {!isTopSearch && (
           <button
             type="submit"
-            className="mt-2 w-full py-2.5 bg-primary-500 text-white font-medium rounded-lg hover:bg-primary-600 transition-colors flex items-center justify-center gap-2"
+            className="mt-2 w-full py-2.5 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-2"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -161,38 +158,38 @@ const SearchWithSuggestions = ({ initialValue = "", allProducts = [], isTopSearc
 
       {/* Suggestions Dropdown */}
       {showSuggestions && value.trim().length >= 2 && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-dark-800 border border-dark-600 rounded-xl shadow-xl overflow-hidden z-50">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden z-50">
           {isLoading ? (
-            <div className="p-4 text-center text-dark-400">
+            <div className="p-4 text-center text-gray-400">
               <svg className="animate-spin h-5 w-5 mx-auto" fill="none" viewBox="0 0 24 24">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
               </svg>
             </div>
           ) : suggestions.length > 0 ? (
-            <ul className="divide-y divide-dark-700">
+            <ul className="divide-y divide-gray-100">
               {suggestions.map((product) => (
                 <li key={product.id}>
                   <LocalizedClientLink
                     href={`/products/${product.handle}`}
                     onClick={() => setShowSuggestions(false)}
-                    className="flex items-center gap-3 p-3 hover:bg-dark-700 transition-colors"
+                    className="flex items-center gap-3 p-3 hover:bg-gray-50 transition-colors"
                   >
                     {product.thumbnail ? (
-                      <img 
-                        src={product.thumbnail} 
+                      <img
+                        src={product.thumbnail}
                         alt={product.title}
-                        className="w-10 h-10 object-cover rounded-lg bg-dark-600"
+                        className="w-10 h-10 object-cover rounded-lg bg-gray-100"
                       />
                     ) : (
-                      <div className="w-10 h-10 bg-dark-600 rounded-lg flex items-center justify-center">
-                        <svg className="w-5 h-5 text-dark-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
+                        <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
                       </div>
                     )}
-                    <span className="text-sm text-white line-clamp-2 flex-1">{product.title}</span>
-                    <svg className="w-4 h-4 text-dark-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <span className="text-sm text-gray-800 line-clamp-2 flex-1">{product.title}</span>
+                    <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
                   </LocalizedClientLink>
@@ -200,7 +197,7 @@ const SearchWithSuggestions = ({ initialValue = "", allProducts = [], isTopSearc
               ))}
             </ul>
           ) : (
-            <div className="p-4 text-center text-dark-400 text-sm">
+            <div className="p-4 text-center text-gray-400 text-sm">
               No products found for "{value}"
             </div>
           )}

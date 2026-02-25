@@ -1,4 +1,4 @@
-import { convertToLocale } from "@lib/util/money"
+﻿import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@/types/types-compat"
 import { Heading, Text } from "@/components/ui"
 
@@ -22,19 +22,19 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
           <Text className="txt-medium-plus text-white font-semibold mb-1">
             Shipping Address
           </Text>
-          <Text className="txt-medium text-dark-300">
+          <Text className="txt-medium text-gray-600">
             {order.shipping_address?.first_name}{" "}
             {order.shipping_address?.last_name}
           </Text>
-          <Text className="txt-medium text-dark-300">
+          <Text className="txt-medium text-gray-600">
             {order.shipping_address?.address_1}{" "}
             {order.shipping_address?.address_2}
           </Text>
-          <Text className="txt-medium text-dark-300">
+          <Text className="txt-medium text-gray-600">
             {order.shipping_address?.postal_code},{" "}
             {order.shipping_address?.city}
           </Text>
-          <Text className="txt-medium text-dark-300">
+          <Text className="txt-medium text-gray-600">
             {order.shipping_address?.country_code?.toUpperCase()}
           </Text>
         </div>
@@ -44,10 +44,10 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
           data-testid="shipping-contact-summary"
         >
           <Text className="txt-medium-plus text-white font-semibold mb-1">Contact</Text>
-          <Text className="txt-medium text-dark-300">
+          <Text className="txt-medium text-gray-600">
             {order.shipping_address?.phone}
           </Text>
-          <Text className="txt-medium text-dark-300">{order.email}</Text>
+          <Text className="txt-medium text-gray-600">{order.email}</Text>
         </div>
 
         <div
@@ -55,9 +55,9 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
           data-testid="shipping-method-summary"
         >
           <Text className="txt-medium-plus text-white font-semibold mb-1">Method</Text>
-          <Text className="txt-medium text-dark-300">
+          <Text className="txt-medium text-gray-600">
             {(order as any).shipping_methods[0]?.name} (
-            <span className="text-primary-400">
+            <span className="text-blue-600">
               {convertToLocale({
                 amount: order.shipping_methods?.[0].total ?? 0,
                 currency_code: order.currency_code,

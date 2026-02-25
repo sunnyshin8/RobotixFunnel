@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 
@@ -14,7 +14,7 @@ const LoginTemplate = () => {
   const [currentView, setCurrentView] = useState("sign-in")
 
   return (
-    <div className="w-full flex justify-center px-4 small:px-8 py-8 small:py-12 bg-dark-900 min-h-[calc(100vh-200px)]">
+    <div className="w-full flex justify-center px-4 small:px-8 py-8 small:py-12 bg-gray-50 min-h-[calc(100vh-200px)]">
       {currentView === "sign-in" ? (
         <Login setCurrentView={setCurrentView} />
       ) : (

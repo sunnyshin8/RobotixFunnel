@@ -1,4 +1,4 @@
-import { Metadata } from "next"
+﻿import { Metadata } from "next"
 // ISR - Revalidate every 300 seconds
 export const revalidate = 300
 
@@ -99,7 +99,7 @@ export default async function Home(props: {
   }
 
   return (
-    <div className="bg-dark-900">
+    <div className="bg-gray-50">
       <Hero />
       <CategoriesSection />
       <BrandsBar />

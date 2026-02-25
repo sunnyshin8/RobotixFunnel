@@ -3,6 +3,7 @@ import { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 import "styles/globals.css"
 import ScrollToTop from "@modules/common/components/scroll-to-top"
+import AiChatBox from "@modules/layout/components/ai-chat-box"
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
@@ -41,7 +42,9 @@ export default function RootLayout(props: { children: React.ReactNode }) {
       <body className={inter.className} suppressHydrationWarning>
         <main className="relative">{props.children}</main>
         <ScrollToTop />
+        <AiChatBox />
       </body>
     </html>
   )
 }
+

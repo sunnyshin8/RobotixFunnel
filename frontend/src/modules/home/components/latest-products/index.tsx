@@ -1,4 +1,4 @@
-import { HttpTypes } from "@/types/types-compat"
+﻿import { HttpTypes } from "@/types/types-compat"
 import { getProductPrice } from "@lib/util/get-product-price"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Thumbnail from "@modules/products/components/thumbnail"
@@ -42,7 +42,7 @@ const LatestProducts = ({ products, region }: LatestProductsProps) => {
   const items = products.slice(0, 15)
 
   return (
-    <div className="bg-dark-900 py-6 small:py-8">
+    <div className="bg-gray-50 py-6 small:py-8">
       <div className="content-container">
         {/* Header */}
         <div className="flex items-center justify-between mb-3 small:mb-4">
@@ -52,7 +52,7 @@ const LatestProducts = ({ products, region }: LatestProductsProps) => {
           </div>
           <LocalizedClientLink
             href="/store?sort=created_at"
-            className="text-primary-400 hover:text-primary-300 text-sm font-medium flex items-center gap-1"
+            className="text-blue-600 hover:text-primary-300 text-sm font-medium flex items-center gap-1"
           >
             Vezi toate
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -70,7 +70,7 @@ const LatestProducts = ({ products, region }: LatestProductsProps) => {
             const featured = FEATURED.has(idx)
             const { cheapestPrice } = getProductPrice({ product })
             const brand = product.subtitle || extractBrand(product.title || '')
-            const brandClass = brand ? brandColors[brand] || 'bg-dark-600' : 'bg-dark-600'
+            const brandClass = brand ? brandColors[brand] || 'bg-gray-200' : 'bg-gray-200'
             const stockBadge = getStockBadge(product)
 
             if (featured) {
@@ -81,7 +81,7 @@ const LatestProducts = ({ products, region }: LatestProductsProps) => {
                   href={`/products/${product.handle}`}
                   className="group col-span-2 row-span-2"
                 >
-                  <div className="h-full flex flex-col bg-dark-800 border border-dark-700 rounded-lg overflow-hidden hover:border-primary-500/50 hover:shadow-lg hover:shadow-primary-500/10 transition-all duration-300">
+                  <div className="h-full flex flex-col bg-white border border-gray-200 rounded-lg overflow-hidden hover:border-blue-300 hover:shadow-lg hover:shadow-primary-500/10 transition-all duration-300">
                     <div className="relative">
                       <Thumbnail
                         thumbnail={product.thumbnail}
@@ -108,7 +108,7 @@ const LatestProducts = ({ products, region }: LatestProductsProps) => {
                     </div>
                     <div className="p-2.5 small:p-3 flex flex-col flex-1">
                       <h3
-                        className="text-xs small:text-sm font-medium text-white leading-snug line-clamp-2 group-hover:text-primary-400 transition-colors"
+                        className="text-xs small:text-sm font-medium text-white leading-snug line-clamp-2 group-hover:text-blue-600 transition-colors"
                         title={product.title}
                       >
                         {product.title}
@@ -116,17 +116,17 @@ const LatestProducts = ({ products, region }: LatestProductsProps) => {
                       {cheapestPrice && (
                         <div className="mt-auto pt-1.5 flex flex-wrap items-baseline gap-x-1.5">
                           {cheapestPrice.price_type === "sale" && (
-                            <span className="line-through text-dark-500 text-[10px] small:text-xs">
+                            <span className="line-through text-gray-400 text-[10px] small:text-xs">
                               {cheapestPrice.original_price}
                             </span>
                           )}
                           <span
                             className={`text-sm small:text-base font-bold ${
-                              cheapestPrice.price_type === "sale" ? "text-sale" : "text-primary-400"
+                              cheapestPrice.price_type === "sale" ? "text-sale" : "text-blue-600"
                             }`}
                           >
                             {cheapestPrice.calculated_price}
-                            <span className="text-[10px] small:text-xs font-normal text-dark-400 ml-0.5">
+                            <span className="text-[10px] small:text-xs font-normal text-gray-500 ml-0.5">
                               +TVA
                             </span>
                           </span>
@@ -145,7 +145,7 @@ const LatestProducts = ({ products, region }: LatestProductsProps) => {
                 href={`/products/${product.handle}`}
                 className="group"
               >
-                <div className="h-full flex flex-col bg-dark-800 border border-dark-700 rounded-lg overflow-hidden hover:border-primary-500/50 hover:shadow-md hover:shadow-primary-500/10 transition-all duration-200">
+                <div className="h-full flex flex-col bg-white border border-gray-200 rounded-lg overflow-hidden hover:border-blue-300 hover:shadow-md hover:shadow-primary-500/10 transition-all duration-200">
                   <div className="relative">
                     <Thumbnail
                       thumbnail={product.thumbnail}
@@ -165,7 +165,7 @@ const LatestProducts = ({ products, region }: LatestProductsProps) => {
                   </div>
                   <div className="flex flex-col flex-1 p-1.5 small:p-2">
                     <h3
-                      className="text-[10px] xsmall:text-[11px] small:text-xs font-medium text-white leading-tight line-clamp-2 group-hover:text-primary-400 transition-colors"
+                      className="text-[10px] xsmall:text-[11px] small:text-xs font-medium text-white leading-tight line-clamp-2 group-hover:text-blue-600 transition-colors"
                       title={product.title}
                     >
                       {product.title}
@@ -173,17 +173,17 @@ const LatestProducts = ({ products, region }: LatestProductsProps) => {
                     {cheapestPrice && (
                       <div className="mt-auto pt-1 flex flex-wrap items-baseline gap-x-1">
                         {cheapestPrice.price_type === "sale" && (
-                          <span className="line-through text-dark-500 text-[8px] small:text-[10px]">
+                          <span className="line-through text-gray-400 text-[8px] small:text-[10px]">
                             {cheapestPrice.original_price}
                           </span>
                         )}
                         <span
                           className={`text-[11px] xsmall:text-xs small:text-sm font-bold ${
-                            cheapestPrice.price_type === "sale" ? "text-sale" : "text-primary-400"
+                            cheapestPrice.price_type === "sale" ? "text-sale" : "text-blue-600"
                           }`}
                         >
                           {cheapestPrice.calculated_price}
-                          <span className="text-[8px] small:text-[9px] font-normal text-dark-400 ml-0.5">
+                          <span className="text-[8px] small:text-[9px] font-normal text-gray-500 ml-0.5">
                             +TVA
                           </span>
                         </span>

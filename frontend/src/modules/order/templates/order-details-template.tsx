@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { X } from "lucide-react"
 import { HttpTypes } from "@/types/types-compat"
@@ -24,7 +24,7 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
         <h1 className="text-2xl font-bold text-white">Order Details</h1>
         <LocalizedClientLink
           href="/account/orders"
-          className="flex gap-2 items-center text-dark-300 hover:text-primary-400 transition-colors"
+          className="flex gap-2 items-center text-gray-600 hover:text-blue-600 transition-colors"
           data-testid="back-to-overview-button"
         >
           <X /> Back to Orders

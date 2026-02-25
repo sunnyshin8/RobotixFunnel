@@ -1,4 +1,4 @@
-import { Metadata } from "next"
+﻿import { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Contact | RobotixFunnel",
@@ -7,28 +7,28 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="bg-dark-900 min-h-screen py-16">
+    <div className="bg-gray-50 min-h-screen py-16">
       <div className="content-container max-w-4xl mx-auto">
         <h1 className="text-4xl font-bold text-white mb-8">Contact Us</h1>
 
         <div className="grid md:grid-cols-2 gap-8">
           <div className="space-y-6">
-            <div className="bg-dark-800 border border-dark-700 rounded-2xl p-6">
+            <div className="bg-white border border-gray-200 rounded-2xl p-6">
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 bg-primary-500/20 rounded-lg flex items-center justify-center">
-                  <svg className="w-6 h-6 text-primary-400" fill="currentColor" viewBox="0 0 20 20">
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                  <svg className="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                   </svg>
                 </div>
                 <div>
                   <h3 className="text-white font-semibold">Phone</h3>
-                  <a href="tel:+40774077860" className="text-primary-400 text-lg font-bold hover:text-primary-300">+91 93295 44611</a>
+                  <a href="tel:+40774077860" className="text-blue-600 text-lg font-bold hover:text-primary-300">+91 93295 44611</a>
                 </div>
               </div>
-              <p className="text-dark-400 text-sm">Monday - Friday: 09:00 - 18:00</p>
+              <p className="text-gray-500 text-sm">Monday - Friday: 09:00 - 18:00</p>
             </div>
 
-            <div className="bg-dark-800 border border-dark-700 rounded-2xl p-6">
+            <div className="bg-white border border-gray-200 rounded-2xl p-6">
               <div className="flex items-center gap-4 mb-4">
                 <div className="w-12 h-12 bg-accent-500/20 rounded-lg flex items-center justify-center">
                   <svg className="w-6 h-6 text-accent-400" fill="currentColor" viewBox="0 0 20 20">
@@ -41,10 +41,10 @@ export default function ContactPage() {
                   <a href="mailto:vasatmedia@gmail.com" className="text-accent-400 hover:text-accent-300">vasatmedia@gmail.com</a>
                 </div>
               </div>
-              <p className="text-dark-400 text-sm">We respond within 24 hours</p>
+              <p className="text-gray-500 text-sm">We respond within 24 hours</p>
             </div>
 
-            <div className="bg-dark-800 border border-dark-700 rounded-2xl p-6">
+            <div className="bg-white border border-gray-200 rounded-2xl p-6">
               <div className="flex items-center gap-4 mb-4">
                 <div className="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center">
                   <svg className="w-6 h-6 text-green-400" fill="currentColor" viewBox="0 0 24 24">
@@ -56,64 +56,64 @@ export default function ContactPage() {
                   <a href="https://wa.me/40774077860" className="text-green-400 hover:text-green-300">+91 93295 44611</a>
                 </div>
               </div>
-              <p className="text-dark-400 text-sm">Instant response during business hours</p>
+              <p className="text-gray-500 text-sm">Instant response during business hours</p>
             </div>
 
-            <div className="bg-dark-800 border border-dark-700 rounded-2xl p-6">
+            <div className="bg-white border border-gray-200 rounded-2xl p-6">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-primary-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <svg className="w-6 h-6 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
                 </div>
                 <div>
                   <h3 className="text-white font-semibold mb-2">Address</h3>
-                  <p className="text-dark-300 font-medium">Query Curious</p>
-                  <p className="text-dark-400 text-sm mt-1">United Kingdom</p>
+                  <p className="text-gray-600 font-medium">Query Curious</p>
+                  <p className="text-gray-500 text-sm mt-1">United Kingdom</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8">
+          <div className="bg-white border border-gray-200 rounded-2xl p-8">
             <h2 className="text-xl font-bold text-white mb-6">Send Us a Message</h2>
             <form className="space-y-4">
               <div>
-                <label className="block text-dark-300 text-sm mb-2">Full Name</label>
+                <label className="block text-gray-600 text-sm mb-2">Full Name</label>
                 <input
                   type="text"
-                  className="w-full px-4 py-3 bg-dark-900 border border-dark-600 rounded-lg text-white placeholder-dark-500 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20"
+                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                   placeholder="John Smith"
                 />
               </div>
               <div>
-                <label className="block text-dark-300 text-sm mb-2">Email</label>
+                <label className="block text-gray-600 text-sm mb-2">Email</label>
                 <input
                   type="email"
-                  className="w-full px-4 py-3 bg-dark-900 border border-dark-600 rounded-lg text-white placeholder-dark-500 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20"
+                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                   placeholder="john@example.com"
                 />
               </div>
               <div>
-                <label className="block text-dark-300 text-sm mb-2">Phone</label>
+                <label className="block text-gray-600 text-sm mb-2">Phone</label>
                 <input
                   type="tel"
-                  className="w-full px-4 py-3 bg-dark-900 border border-dark-600 rounded-lg text-white placeholder-dark-500 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20"
+                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                   placeholder="+44 xxx xxx xxxx"
                 />
               </div>
               <div>
-                <label className="block text-dark-300 text-sm mb-2">Message</label>
+                <label className="block text-gray-600 text-sm mb-2">Message</label>
                 <textarea
                   rows={4}
-                  className="w-full px-4 py-3 bg-dark-900 border border-dark-600 rounded-lg text-white placeholder-dark-500 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 resize-none"
+                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 resize-none"
                   placeholder="Write your message here..."
                 />
               </div>
               <button
                 type="submit"
-                className="w-full py-3 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-bold rounded-xl transition-all"
+                className="w-full py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold rounded-xl transition-all"
               >
                 Send Message
               </button>

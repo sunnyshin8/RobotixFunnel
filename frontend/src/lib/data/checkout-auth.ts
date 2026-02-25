@@ -20,7 +20,7 @@ export async function loginForCheckout(_currentState: unknown, formData: FormDat
   try {
     const token = await sdk.auth.login("customer", "emailpass", { email, password })
     await setAuthToken(token as string)
-    
+
     const customerCacheTag = await getCacheTag("customers")
     revalidateTag(customerCacheTag)
   } catch (error: any) {
@@ -34,7 +34,7 @@ export async function loginForCheckout(_currentState: unknown, formData: FormDat
   }
 
   // Redirect back to checkout instead of account
-  redirect("/ro/checkout")
+  redirect("/checkout")
 }
 
 /**
@@ -82,7 +82,7 @@ export async function signupForCheckout(_currentState: unknown, formData: FormDa
     return error.toString()
   }
 
-  redirect("/ro/checkout")
+  redirect("/checkout")
 }
 
 async function transferCartForCheckout() {

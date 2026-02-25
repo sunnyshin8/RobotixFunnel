@@ -1,4 +1,4 @@
-import { HttpTypes } from "@/types/types-compat"
+﻿import { HttpTypes } from "@/types/types-compat"
 import { Text } from "@/components/ui"
 
 type OrderDetailsProps = {
@@ -14,18 +14,18 @@ const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
   }
 
   return (
-    <div className="bg-dark-700/50 rounded-xl p-4">
-      <Text className="text-dark-300">
+    <div className="bg-gray-100 rounded-xl p-4">
+      <Text className="text-gray-600">
         We sent an order confirmation to{" "}
         <span
-          className="text-primary-400 font-semibold"
+          className="text-blue-600 font-semibold"
           data-testid="order-email"
         >
           {order.email}
         </span>
         .
       </Text>
-      <Text className="mt-2 text-dark-300">
+      <Text className="mt-2 text-gray-600">
         Order date:{" "}
         <span data-testid="order-date" className="text-white">
           {new Date(order.created_at).toDateString()}
@@ -38,16 +38,16 @@ const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
       <div className="flex items-center text-compact-small gap-x-4 mt-4">
         {showStatus && (
           <>
-            <Text className="text-dark-300">
+            <Text className="text-gray-600">
               Order Status:{" "}
-              <span className="text-primary-400" data-testid="order-status">
+              <span className="text-blue-600" data-testid="order-status">
                 {formatStatus(order.fulfillment_status)}
               </span>
             </Text>
-            <Text className="text-dark-300">
+            <Text className="text-gray-600">
               Payment Status:{" "}
               <span
-                className="text-primary-400"
+                className="text-blue-600"
                 sata-testid="order-payment-status"
               >
                 {formatStatus(order.payment_status)}

@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { Popover, PopoverPanel, Transition } from "@headlessui/react"
 import { ArrowRight, X } from "lucide-react"
@@ -42,7 +42,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
               <div className="relative flex h-full">
                 <Popover.Button
                   data-testid="nav-menu-button"
-                  aria-label="Open navigation menu" className="relative h-full flex items-center gap-2 px-3 py-2 text-dark-300 hover:text-primary-400 transition-all ease-out duration-200 focus:outline-none min-w-[44px] min-h-[44px]"
+                  aria-label="Open navigation menu" className="relative h-full flex items-center gap-2 px-3 py-2 text-gray-600 hover:text-blue-600 transition-all ease-out duration-200 focus:outline-none min-w-[44px] min-h-[44px]"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
@@ -72,18 +72,18 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                 <PopoverPanel className="flex flex-col absolute w-full pr-4 small:pr-0 small:w-80 small:min-w-min h-[calc(100vh-1rem)] z-[51] inset-x-0 text-sm m-2">
                   <div
                     data-testid="nav-menu-popup"
-                    className="flex flex-col h-full bg-dark-900/95 backdrop-blur-xl border border-dark-700 rounded-2xl justify-between p-6 shadow-2xl"
+                    className="flex flex-col h-full bg-gray-50/95 backdrop-blur-xl border border-gray-200 rounded-2xl justify-between p-6 shadow-2xl"
                   >
                     <div className="flex justify-between items-center mb-6" id="X">
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center">
+                        <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
                           <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" strokeWidth="1.5" />
                           </svg>
                         </div>
-                        <span className="text-white font-bold">Menu</span>
+                        <span className="text-gray-900 font-bold">Menu</span>
                       </div>
-                      <button data-testid="close-menu-button" onClick={close} className="p-2 text-dark-400 hover:text-white hover:bg-dark-700 rounded-lg transition-colors">
+                      <button data-testid="close-menu-button" onClick={close} className="p-2 text-gray-500 hover:text-blue-600 hover:bg-gray-100 rounded-lg transition-colors">
                         <X />
                       </button>
                     </div>
@@ -93,11 +93,11 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                           <li key={name} className="w-full">
                             <LocalizedClientLink
                               href={href}
-                              className="flex items-center gap-3 px-4 py-3 text-lg text-dark-200 hover:text-primary-400 hover:bg-dark-800 rounded-xl transition-all duration-200"
+                              className="flex items-center gap-3 px-4 py-3 text-lg text-gray-700 hover:text-blue-600 hover:bg-white rounded-xl transition-all duration-200"
                               onClick={close}
                               data-testid={`${name.toLowerCase().replace(/\s/g, '-')}-link`}
                             >
-                              <svg className="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                               </svg>
                               {name}
@@ -114,7 +114,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                           onMouseLeave={languageToggleState.close}
                         >
                           <LanguageSelect
-                            toggleState={languageToggleState}
+                            toggleState={languageToggleState as any}
                             locales={locales}
                             currentLocale={currentLocale}
                           />
@@ -133,7 +133,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                       >
                         {regions && (
                           <CountrySelect
-                            toggleState={countryToggleState}
+                            toggleState={countryToggleState as any}
                             regions={regions}
                           />
                         )}
@@ -144,7 +144,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                           )}
                         />
                       </div>
-                      <Text className="flex justify-between txt-compact-small text-dark-500">
+                      <Text className="flex justify-between txt-compact-small text-gray-400">
                         © {new Date().getFullYear()} RobotixFunnel · Query Curious
                       </Text>
                     </div>

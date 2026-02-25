@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 
@@ -84,7 +84,7 @@ export default function BlogGeneratorPage() {
   }
 
   return (
-    <div className="bg-dark-900 min-h-screen py-8">
+    <div className="bg-gray-50 min-h-screen py-8">
       <div className="max-w-4xl mx-auto px-4">
         {/* Header */}
         <div className="mb-8">
@@ -96,11 +96,11 @@ export default function BlogGeneratorPage() {
             </div>
             <h1 className="text-3xl font-bold text-white">AI Blog Generator</h1>
           </div>
-          <p className="text-dark-400">Generate blog articles using AI (Groq/ChatGPT)</p>
+          <p className="text-gray-500">Generate blog articles using AI (Groq/ChatGPT)</p>
         </div>
 
         {/* Form */}
-        <div className="bg-dark-800 border border-dark-700 rounded-xl p-6 mb-6">
+        <div className="bg-white border border-gray-200 rounded-xl p-6 mb-6">
           {/* Topic Input */}
           <div className="mb-6">
             <label className="block text-white font-medium mb-2">
@@ -110,14 +110,14 @@ export default function BlogGeneratorPage() {
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               placeholder="e.g. How to choose the perfect CB radio for trucks"
-              className="w-full px-4 py-3 bg-dark-700 border border-dark-600 rounded-lg text-white placeholder-dark-500 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 resize-none"
+              className="w-full px-4 py-3 bg-gray-100 border border-gray-200 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 resize-none"
               rows={3}
             />
           </div>
 
           {/* Suggested Topics */}
           <div className="mb-6">
-            <label className="block text-dark-400 text-sm mb-2">
+            <label className="block text-gray-500 text-sm mb-2">
               Suggested topics:
             </label>
             <div className="flex flex-wrap gap-2">
@@ -125,7 +125,7 @@ export default function BlogGeneratorPage() {
                 <button
                   key={i}
                   onClick={() => setTopic(t)}
-                  className="px-3 py-1.5 bg-dark-700 hover:bg-dark-600 text-dark-300 hover:text-white text-xs rounded-full transition-colors"
+                  className="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-600 hover:text-white text-xs rounded-full transition-colors"
                 >
                   {t.length > 40 ? t.substring(0, 40) + "..." : t}
                 </button>
@@ -140,7 +140,7 @@ export default function BlogGeneratorPage() {
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-4 py-3 bg-dark-700 border border-dark-600 rounded-lg text-white focus:outline-none focus:border-primary-500"
+                className="w-full px-4 py-3 bg-gray-100 border border-gray-200 rounded-lg text-white focus:outline-none focus:border-blue-500"
               >
                 {CATEGORIES.map(cat => (
                   <option key={cat.id} value={cat.name}>{cat.name}</option>
@@ -153,7 +153,7 @@ export default function BlogGeneratorPage() {
               <select
                 value={tone}
                 onChange={(e) => setTone(e.target.value as any)}
-                className="w-full px-4 py-3 bg-dark-700 border border-dark-600 rounded-lg text-white focus:outline-none focus:border-primary-500"
+                className="w-full px-4 py-3 bg-gray-100 border border-gray-200 rounded-lg text-white focus:outline-none focus:border-blue-500"
               >
                 <option value="informativ">Informative</option>
                 <option value="prietenos">Friendly</option>
@@ -170,7 +170,7 @@ export default function BlogGeneratorPage() {
               <select
                 value={length}
                 onChange={(e) => setLength(e.target.value as any)}
-                className="w-full px-4 py-3 bg-dark-700 border border-dark-600 rounded-lg text-white focus:outline-none focus:border-primary-500"
+                className="w-full px-4 py-3 bg-gray-100 border border-gray-200 rounded-lg text-white focus:outline-none focus:border-blue-500"
               >
                 <option value="scurt">Short (500-700 words)</option>
                 <option value="mediu">Medium (800-1200 words)</option>
@@ -180,14 +180,14 @@ export default function BlogGeneratorPage() {
 
             <div>
               <label className="block text-white font-medium mb-2">
-                Keywords <span className="text-dark-500">(comma separated)</span>
+                Keywords <span className="text-gray-400">(comma separated)</span>
               </label>
               <input
                 type="text"
                 value={keywords}
                 onChange={(e) => setKeywords(e.target.value)}
                 placeholder="CB radio, antenna, communications"
-                className="w-full px-4 py-3 bg-dark-700 border border-dark-600 rounded-lg text-white placeholder-dark-500 focus:outline-none focus:border-primary-500"
+                className="w-full px-4 py-3 bg-gray-100 border border-gray-200 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-blue-500"
               />
             </div>
           </div>
@@ -198,8 +198,8 @@ export default function BlogGeneratorPage() {
             disabled={loading || !topic.trim()}
             className={`w-full py-4 rounded-lg font-semibold text-lg transition-all flex items-center justify-center gap-3 ${
               loading || !topic.trim()
-                ? "bg-dark-600 text-dark-400 cursor-not-allowed"
-                : "bg-gradient-to-r from-purple-500 to-primary-500 text-white hover:from-purple-600 hover:to-primary-600 shadow-lg hover:shadow-primary-500/30"
+                ? "bg-gray-200 text-gray-500 cursor-not-allowed"
+                : "bg-gradient-to-r from-purple-500 to-primary-500 text-white hover:from-purple-600 hover:to-blue-600 shadow-lg hover:shadow-blue-200"
             }`}
           >
             {loading ? (
@@ -244,24 +244,24 @@ export default function BlogGeneratorPage() {
               </div>
               <div>
                 <h3 className="text-lg font-bold text-white">Article generated successfully!</h3>
-                <p className="text-dark-400 text-sm">The article has been published on the blog</p>
+                <p className="text-gray-500 text-sm">The article has been published on the blog</p>
               </div>
             </div>
             
             <div className="space-y-3">
-              <div className="flex items-center justify-between bg-dark-800 rounded-lg p-3">
-                <span className="text-dark-400">Title:</span>
+              <div className="flex items-center justify-between bg-white rounded-lg p-3">
+                <span className="text-gray-500">Title:</span>
                 <span className="text-white font-medium">{result.title}</span>
               </div>
-              <div className="flex items-center justify-between bg-dark-800 rounded-lg p-3">
-                <span className="text-dark-400">Slug:</span>
-                <code className="text-primary-400">{result.slug}</code>
+              <div className="flex items-center justify-between bg-white rounded-lg p-3">
+                <span className="text-gray-500">Slug:</span>
+                <code className="text-blue-600">{result.slug}</code>
               </div>
               <a
                 href={`/ro/blog/${result.slug}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-lg font-medium transition-colors"
+                className="flex items-center justify-center gap-2 w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -274,17 +274,17 @@ export default function BlogGeneratorPage() {
 
         {/* Stats/Info */}
         <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-dark-800 border border-dark-700 rounded-xl p-4 text-center">
-            <div className="text-3xl font-bold text-primary-400">Groq</div>
-            <div className="text-dark-400 text-sm">Primary AI Provider</div>
+          <div className="bg-white border border-gray-200 rounded-xl p-4 text-center">
+            <div className="text-3xl font-bold text-blue-600">Groq</div>
+            <div className="text-gray-500 text-sm">Primary AI Provider</div>
           </div>
-          <div className="bg-dark-800 border border-dark-700 rounded-xl p-4 text-center">
+          <div className="bg-white border border-gray-200 rounded-xl p-4 text-center">
             <div className="text-3xl font-bold text-accent-400">GPT-4</div>
-            <div className="text-dark-400 text-sm">Fallback Provider</div>
+            <div className="text-gray-500 text-sm">Fallback Provider</div>
           </div>
-          <div className="bg-dark-800 border border-dark-700 rounded-xl p-4 text-center">
+          <div className="bg-white border border-gray-200 rounded-xl p-4 text-center">
             <div className="text-3xl font-bold text-purple-400">RO</div>
-            <div className="text-dark-400 text-sm">Article Language</div>
+            <div className="text-gray-500 text-sm">Article Language</div>
           </div>
         </div>
       </div>

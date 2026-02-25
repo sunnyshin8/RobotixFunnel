@@ -1,4 +1,4 @@
-import { convertToLocale } from "@lib/util/money"
+﻿import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@/types/types-compat"
 
 type OrderSummaryProps = {
@@ -20,8 +20,8 @@ const OrderSummary = ({ order }: OrderSummaryProps) => {
   return (
     <div>
       <h2 className="text-xl font-bold text-white mb-4">Order Summary</h2>
-      <div className="text-small-regular text-dark-300 my-2 bg-dark-700/50 rounded-xl p-4">
-        <div className="flex items-center justify-between text-base-regular text-dark-200 mb-2">
+      <div className="text-small-regular text-gray-600 my-2 bg-gray-100 rounded-xl p-4">
+        <div className="flex items-center justify-between text-base-regular text-gray-700 mb-2">
           <span>Subtotal</span>
           <span>{getAmount(order.subtotal)}</span>
         </div>
@@ -47,7 +47,7 @@ const OrderSummary = ({ order }: OrderSummaryProps) => {
             <span>{getAmount(order.tax_total)}</span>
           </div>
         </div>
-        <div className="h-px w-full border-b border-dark-600 border-dashed my-4" />
+        <div className="h-px w-full border-b border-gray-200 border-dashed my-4" />
         <div className="flex items-center justify-between text-base-regular text-white font-semibold mb-2">
           <span>Total</span>
           <span>{getAmount(order.total)}</span>

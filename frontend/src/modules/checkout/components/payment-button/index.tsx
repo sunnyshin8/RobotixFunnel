@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { isManual, isStripeLike } from "@lib/constants"
 import { placeOrder, completeCartForPayU } from "@lib/data/cart"
@@ -170,7 +170,7 @@ const StripePaymentButton = ({
         size="large"
         isLoading={submitting}
         data-testid={dataTestId}
-        className="w-full bg-gradient-to-r from-primary-500 to-accent-500 hover:from-primary-600 hover:to-accent-600 text-white font-bold py-4 rounded-xl transition-all shadow-lg"
+        className="w-full bg-gradient-to-r from-blue-500 to-accent-500 hover:from-blue-600 hover:to-accent-600 text-white font-bold py-4 rounded-xl transition-all shadow-lg"
       >
         💳 Place Order
       </Button>
@@ -215,7 +215,7 @@ const ManualTestPaymentButton = ({
         onClick={handlePayment}
         size="large"
         data-testid={dataTestId || "submit-order-button"}
-        className="w-full bg-gradient-to-r from-primary-500 to-accent-500 hover:from-primary-600 hover:to-accent-600 text-white font-bold py-4 rounded-xl transition-all shadow-lg"
+        className="w-full bg-gradient-to-r from-blue-500 to-accent-500 hover:from-blue-600 hover:to-accent-600 text-white font-bold py-4 rounded-xl transition-all shadow-lg"
       >
         🛒 Place Order
       </Button>
@@ -321,7 +321,7 @@ const PayUPaymentButton = ({
         💳 Pay by card via PayU
       </Button>
       {submitting && (
-        <p className="text-sm text-dark-400 text-center mt-2">
+        <p className="text-sm text-gray-500 text-center mt-2">
           You will be redirected to the secure PayU page...
         </p>
       )}
