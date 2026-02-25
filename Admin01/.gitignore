@@ -30,8 +30,19 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files and secrets
 .env*
+*.env.*.backup
+*.env.*.bak
+*.env.*.secret
+*.env.*.key
+*.pem
+*.key
+*.crt
+*.p12
+*.cert
+secrets/
+**/secrets/
 
 # vercel
 .vercel
