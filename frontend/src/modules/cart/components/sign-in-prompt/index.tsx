@@ -5,7 +5,7 @@ const SignInPrompt = () => {
   return (
     <div className="bg-gray-100 border border-gray-200 rounded-xl p-4 flex items-center justify-between">
       <div>
-        <Heading level="h2" className="text-lg font-semibold text-white">
+        <Heading level="h2" className="text-lg font-semibold text-gray-900">
           Already have an account?
         </Heading>
         <Text className="text-sm text-gray-500 mt-1">

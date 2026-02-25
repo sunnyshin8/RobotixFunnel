@@ -24,7 +24,7 @@ const Review = ({ cart }: { cart: any }) => {
         <Heading
           level="h2"
           className={clx(
-            "flex flex-row text-2xl font-bold text-white gap-x-2 items-baseline",
+            "flex flex-row text-2xl font-bold text-gray-900 gap-x-2 items-baseline",
             {
               "opacity-50 pointer-events-none select-none": !isOpen,
             }

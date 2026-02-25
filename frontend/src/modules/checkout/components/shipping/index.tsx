@@ -247,7 +247,7 @@ const Shipping: React.FC<ShippingProps> = ({
         <Heading
           level="h2"
           className={clx(
-            "flex flex-row text-2xl font-bold text-white gap-x-2 items-baseline",
+            "flex flex-row text-2xl font-bold text-gray-900 gap-x-2 items-baseline",
             {
               "opacity-50 pointer-events-none select-none":
                 !isOpen && !hasShippingMethods && !selectedCourier,
@@ -279,7 +279,7 @@ const Shipping: React.FC<ShippingProps> = ({
         <>
           <div className="grid">
             <div className="flex flex-col">
-              <span className="font-medium txt-medium text-white">
+              <span className="font-medium txt-medium text-gray-900">
                 Shipping Method
               </span>
               <span className="mb-4 text-gray-500 txt-medium">
@@ -321,7 +321,7 @@ const Shipping: React.FC<ShippingProps> = ({
                             <UiRadio
                               checked={showPickupOptions === PICKUP_OPTION_ON}
                             />
-                            <span className="text-base-regular text-white">
+                            <span className="text-base-regular text-gray-900">
                               🏪 Store Pickup
                             </span>
                           </div>
@@ -367,7 +367,7 @@ const Shipping: React.FC<ShippingProps> = ({
                               <UiRadio
                                 checked={option.id === shippingMethodId}
                               />
-                              <span className="text-base-regular text-white">
+                              <span className="text-base-regular text-gray-900">
                                 {option.name}
                               </span>
                             </div>
@@ -425,7 +425,7 @@ const Shipping: React.FC<ShippingProps> = ({
                           <div className="flex items-center gap-x-4">
                             <UiRadio checked={courier.id === selectedCourier} />
                             <div className="flex flex-col">
-                              <span className="text-base-regular text-white flex items-center gap-2">
+                              <span className="text-base-regular text-gray-900 flex items-center gap-2">
                                 <span>{courier.icon}</span>
                                 {courier.name}
                               </span>
@@ -453,7 +453,7 @@ const Shipping: React.FC<ShippingProps> = ({
                       <div className="flex items-center gap-x-4">
                         <UiRadio checked={selectedCourier === 'pickup'} />
                         <div className="flex flex-col">
-                          <span className="text-base-regular text-white flex items-center gap-2">
+                          <span className="text-base-regular text-gray-900 flex items-center gap-2">
                             <span>🏪</span>
                             Self pickup from warehouse
                           </span>
@@ -475,7 +475,7 @@ const Shipping: React.FC<ShippingProps> = ({
                           Delivery notes (optional):
                         </label>
                         <textarea
-                          className="w-full bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-none"
+                          className="w-full bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-none"
                           placeholder="E.g.: Call before delivery, leave at gate, etc."
                           rows={2}
                           maxLength={200}
@@ -538,7 +538,7 @@ const Shipping: React.FC<ShippingProps> = ({
                               checked={option.id === shippingMethodId}
                             />
                             <div className="flex flex-col">
-                              <span className="text-base-regular text-white">
+                              <span className="text-base-regular text-gray-900">
                                 {option.name}
                               </span>
                               <span className="text-sm text-gray-500">
@@ -586,7 +586,7 @@ const Shipping: React.FC<ShippingProps> = ({
           <div className="text-small-regular">
             {(selectedCourier || (cart.shipping_methods?.length ?? 0) > 0) && (
               <div className="flex flex-col w-full">
-                <Text className="txt-medium-plus text-white font-semibold mb-1">
+                <Text className="txt-medium-plus text-gray-900 font-semibold mb-1">
                   Shipping Method
                 </Text>
                 {hasShippingMethods ? (

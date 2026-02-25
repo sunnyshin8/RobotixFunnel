@@ -160,7 +160,7 @@ const ShippingAddress = ({
                 }`}
               />
             </div>
-            <span className="text-sm text-gray-600 group-hover:text-white transition-colors">
+            <span className="text-sm text-gray-600 group-hover:text-gray-900 transition-colors">
               I'm buying as a business
             </span>
           </label>

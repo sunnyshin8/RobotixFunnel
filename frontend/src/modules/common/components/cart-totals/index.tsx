@@ -66,7 +66,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals, useFixedShipping = fals
       <div className="flex flex-col gap-y-3 txt-medium text-gray-600">
         <div className="flex items-center justify-between">
           <span>Subtotal (excl. shipping & VAT)</span>
-          <span className="text-white" data-testid="cart-subtotal" data-value={item_subtotal || 0}>
+          <span className="text-gray-900" data-testid="cart-subtotal" data-value={item_subtotal || 0}>
             {convertToLocale({ amount: item_subtotal ?? 0, currency_code })}
           </span>
         </div>
@@ -77,7 +77,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals, useFixedShipping = fals
               <span className="text-xs text-blue-600">(flat rate)</span>
             )}
           </span>
-          <span className="text-white" data-testid="cart-shipping" data-value={effectiveShipping}>
+          <span className="text-gray-900" data-testid="cart-shipping" data-value={effectiveShipping}>
             {convertToLocale({ amount: effectiveShipping ?? 0, currency_code })}
           </span>
         </div>
@@ -99,13 +99,13 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals, useFixedShipping = fals
         )}
         <div className="flex justify-between">
           <span className="flex gap-x-1 items-center">VAT</span>
-          <span className="text-white" data-testid="cart-taxes" data-value={tax_total || 0}>
+          <span className="text-gray-900" data-testid="cart-taxes" data-value={tax_total || 0}>
             {convertToLocale({ amount: tax_total ?? 0, currency_code })}
           </span>
         </div>
       </div>
       <div className="h-px w-full border-b border-gray-200 my-4" />
-      <div className="flex items-center justify-between text-white mb-2 txt-medium">
+      <div className="flex items-center justify-between text-gray-900 mb-2 txt-medium">
         <span className="text-lg font-semibold">Total</span>
         <span
           className="text-2xl font-bold text-blue-600"

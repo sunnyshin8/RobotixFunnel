@@ -12,7 +12,12 @@ import { unstable_cache } from "next/cache"
 // Cached version of region fetch
 const getCachedRegion = unstable_cache(
   async (countryCode: string) => {
-    return getRegion(countryCode)
+    try {
+      return await getRegion(countryCode)
+    } catch (e) {
+      console.warn("getCachedRegion: failed to fetch region for", countryCode)
+      return null
+    }
   },
   ['region'],
   { revalidate: 3600, tags: ['region'] } // Cache for 1 hour
@@ -24,30 +29,40 @@ const fetchProductsFromAPI = async (
   limit: number,
   offset: number,
   queryParams: Record<string, any>
-) => {
-  return sdk.client
-    .fetch<{ products: HttpTypes.StoreProduct[]; count: number }>(
-      `/store/products`,
-      {
-        method: "GET",
-        query: {
-          limit,
-          offset,
-          region_id: regionId,
-          fields: "*variants.calculated_price,+variants.inventory_quantity,*variants.images,+metadata,+tags,",
-          ...queryParams,
-        },
-        next: {
-          revalidate: 300, // Cache for 5 minutes
-        },
-      }
-    )
+): Promise<{ products: HttpTypes.StoreProduct[]; count: number }> => {
+  try {
+    return await sdk.client
+      .fetch<{ products: HttpTypes.StoreProduct[]; count: number }>(
+        `/store/products`,
+        {
+          method: "GET",
+          query: {
+            limit,
+            offset,
+            region_id: regionId,
+            fields: "*variants.calculated_price,+variants.inventory_quantity,*variants.images,+metadata,+tags,",
+            ...queryParams,
+          },
+          next: {
+            revalidate: 300, // Cache for 5 minutes
+          },
+        }
+      )
+  } catch (e) {
+    console.warn("fetchProductsFromAPI: fetch failed", e instanceof Error ? e.message : e)
+    return { products: [], count: 0 }
+  }
 }
 
 // Cached product fetching
 const getCachedProducts = unstable_cache(
   async (regionId: string, limit: number, offset: number, queryParamsStr: string) => {
-    const queryParams = JSON.parse(queryParamsStr)
+    let queryParams: Record<string, any> = {}
+    try {
+      queryParams = JSON.parse(queryParamsStr)
+    } catch {
+      console.warn("getCachedProducts: failed to parse queryParams")
+    }
     return fetchProductsFromAPI(regionId, limit, offset, queryParams)
   },
   ['products'],

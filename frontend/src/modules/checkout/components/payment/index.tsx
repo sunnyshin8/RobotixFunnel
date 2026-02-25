@@ -418,7 +418,7 @@ const Payment = ({
             </div>
           ) : paidByGiftcard ? (
             <div className="flex flex-col w-1/3">
-              <Text className="txt-medium-plus text-white font-semibold mb-1">
+              <Text className="txt-medium-plus text-gray-900 font-semibold mb-1">
                 Payment Method
               </Text>
               <Text

@@ -12,7 +12,7 @@ const EmptyCartMessage = () => {
       </div>
       <Heading
         level="h1"
-        className="text-2xl font-bold text-white mb-4"
+        className="text-2xl font-bold text-gray-900 mb-4"
       >
         Your cart is empty
       </Heading>

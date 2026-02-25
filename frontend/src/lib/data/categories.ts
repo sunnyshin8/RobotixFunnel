@@ -11,7 +11,7 @@ export const listCategories = async (query?: Record<string, any>) => {
 
     const limit = query?.limit || 100
 
-    return sdk.client
+    const { product_categories } = await sdk.client
       .fetch<{ product_categories: HttpTypes.StoreProductCategory[] }>(
         "/store/product-categories",
         {
@@ -24,7 +24,7 @@ export const listCategories = async (query?: Record<string, any>) => {
           next,
         }
       )
-      .then(({ product_categories }) => product_categories)
+    return product_categories
   } catch (e) {
     console.warn("listCategories: backend unreachable, returning []")
     return []

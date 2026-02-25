@@ -30,15 +30,21 @@ load_dotenv()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:9000")
 
-# ── Gemini setup ────────────────────────────────────────────────────────────
-gemini_model = None
+# ── Gemini setup (new google-genai SDK) ──────────────────────────────────────
+gemini_client = None
+GEMINI_MODEL = "gemini-3-flash-preview"
 if GEMINI_API_KEY and GEMINI_API_KEY != "your-gemini-api-key-here":
     try:
-        import google.generativeai as genai
-        genai.configure(api_key=GEMINI_API_KEY)
-        gemini_model = genai.GenerativeModel("gemini-2.0-flash")
+        from google import genai
+        gemini_client = genai.Client(api_key=GEMINI_API_KEY)
+        # Quick test
+        test_resp = gemini_client.models.generate_content(
+            model=GEMINI_MODEL, contents="test"
+        )
+        print(f"✅ Gemini connected: {GEMINI_MODEL}")
     except Exception as e:
-        print(f"⚠️  Gemini init failed: {e}. Falling back to keyword mode.")
+        gemini_client = None
+        print(f"⚠️  Gemini init failed: {e}. Falling back to template mode.")
 
 # ── FastAPI app ─────────────────────────────────────────────────────────────
 app = FastAPI(title="RobotixFunnel AI Chat", version="1.0.0")
@@ -165,8 +171,11 @@ async def generate_ai_response(
 ) -> str:
     """Generate a response using Gemini, or fall back to a template."""
     product_context = format_products_for_ai(products)
+    import sys
 
-    if gemini_model:
+    if gemini_client:
+        print(f"🔄 Calling Gemini (is_chat={is_chat})...", flush=True)
+        sys.stdout.flush()
         system_prompt = (
             "You are a friendly, helpful shopping assistant for RobotixFunnel. "
             "Here is everything you know about the store:\n\n"
@@ -199,10 +208,15 @@ async def generate_ai_response(
             )
 
         try:
-            response = await gemini_model.generate_content_async(prompt)
+            response = gemini_client.models.generate_content(
+                model=GEMINI_MODEL, contents=prompt
+            )
+            with open("gemini_debug.log", "a") as f:
+                f.write(f"OK: {response.text[:100]}\n")
             return response.text.strip()
         except Exception as e:
-            print(f"Gemini error: {e}")
+            with open("gemini_debug.log", "a") as f:
+                f.write(f"ERROR: {type(e).__name__}: {e}\n")
             # Fall through to template response
 
     # ── Fallback: template-based response ───────────────────────────────
@@ -229,12 +243,17 @@ async def generate_ai_response(
 async def health():
     return {
         "status": "ok",
-        "ai_enabled": gemini_model is not None,
+        "ai_enabled": gemini_client is not None,
+        "model": GEMINI_MODEL if gemini_client else None,
     }
 
 
 @app.post("/chat", response_model=ChatResponse)
 async def chat(req: ChatRequest):
+    import sys
+    print(f"📨 Chat request: '{req.message}' | gemini_client={gemini_client is not None}", flush=True)
+    sys.stdout.flush()
+    
     if not req.message.strip():
         raise HTTPException(status_code=400, detail="Message cannot be empty")
 

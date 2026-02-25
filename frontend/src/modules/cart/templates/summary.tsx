@@ -29,7 +29,7 @@ const Summary = ({ cart }: SummaryProps) => {
 
   return (
     <div className="flex flex-col gap-y-4">
-      <Heading level="h2" className="text-2xl font-bold text-white flex items-center gap-2">
+      <Heading level="h2" className="text-2xl font-bold text-gray-900 flex items-center gap-2">
         <span className="w-1 h-6 bg-blue-600 rounded-full"></span>
         Order Summary
       </Heading>

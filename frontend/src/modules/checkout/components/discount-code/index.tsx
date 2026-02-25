@@ -104,7 +104,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
         {promotions.length > 0 && (
           <div className="w-full flex items-center">
             <div className="flex flex-col w-full">
-              <Heading className="txt-medium mb-2 text-white">
+              <Heading className="txt-medium mb-2 text-gray-900">
                 Applied promotions:
               </Heading>
 

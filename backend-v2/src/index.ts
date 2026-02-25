@@ -101,6 +101,20 @@ async function main() {
   // ── Error Handler ───────────────────────────────────────────────────
   await app.register(errorHandlerPlugin);
 
+  // ── Root ────────────────────────────────────────────────────────────
+  app.get("/", async () => ({
+    name: "RobotixFunnel Backend API",
+    version: process.env.npm_package_version ?? "0.1.0",
+    status: "running",
+    timestamp: new Date().toISOString(),
+    endpoints: {
+      health: "/health",
+      store: "/store/*",
+      admin: "/admin/*",
+      auth: "/auth/*",
+    },
+  }));
+
   // ── Health Check ────────────────────────────────────────────────────
   app.get("/health", async () => ({
     status: "ok",

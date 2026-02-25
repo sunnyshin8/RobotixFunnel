@@ -82,7 +82,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
           </div>
         </LocalizedClientLink>
         <div className="flex-1 min-w-0">
-          <p className="text-white font-medium text-sm truncate">{item.product_title}</p>
+          <p className="text-gray-900 font-medium text-sm truncate">{item.product_title}</p>
           <div className="text-gray-500 text-xs">
             <LineItemOptions variant={item.variant} />
           </div>
@@ -130,7 +130,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
       {/* Product Info - Mobile: Full width row, Desktop: In grid */}
       <div className="min-w-0 sm:col-span-1">
         <p 
-          className="text-white font-medium text-sm sm:text-base truncate"
+          className="text-gray-900 font-medium text-sm sm:text-base truncate"
           data-testid="product-title"
         >
           {item.product_title}
@@ -151,15 +151,15 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
             <button
               onClick={() => item.quantity > 1 && changeQuantity(item.quantity - 1)}
               disabled={item.quantity <= 1 || updating}
-              className="w-8 h-8 rounded bg-gray-100 border border-gray-200 text-white disabled:opacity-50 flex items-center justify-center"
+              className="w-8 h-8 rounded bg-gray-100 border border-gray-200 text-gray-700 disabled:opacity-50 flex items-center justify-center"
             >
               −
             </button>
-            <span className="w-8 text-center text-white font-medium">{item.quantity}</span>
+            <span className="w-8 text-center text-gray-900 font-medium">{item.quantity}</span>
             <button
               onClick={() => item.quantity < maxQuantity && changeQuantity(item.quantity + 1)}
               disabled={item.quantity >= maxQuantity || updating}
-              className="w-8 h-8 rounded bg-gray-100 border border-gray-200 text-white disabled:opacity-50 flex items-center justify-center"
+              className="w-8 h-8 rounded bg-gray-100 border border-gray-200 text-gray-700 disabled:opacity-50 flex items-center justify-center"
             >
               +
             </button>
@@ -176,15 +176,15 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
             <button
               onClick={() => item.quantity > 1 && changeQuantity(item.quantity - 1)}
               disabled={item.quantity <= 1 || updating}
-              className="w-8 h-8 rounded bg-gray-100 border border-gray-200 text-white hover:bg-gray-200 disabled:opacity-50 flex items-center justify-center transition-colors"
+              className="w-8 h-8 rounded bg-gray-100 border border-gray-200 text-gray-700 hover:bg-gray-200 disabled:opacity-50 flex items-center justify-center transition-colors"
             >
               −
             </button>
-            <span className="w-10 text-center text-white font-medium">{item.quantity}</span>
+            <span className="w-10 text-center text-gray-900 font-medium">{item.quantity}</span>
             <button
               onClick={() => item.quantity < maxQuantity && changeQuantity(item.quantity + 1)}
               disabled={item.quantity >= maxQuantity || updating}
-              className="w-8 h-8 rounded bg-gray-100 border border-gray-200 text-white hover:bg-gray-200 disabled:opacity-50 flex items-center justify-center transition-colors"
+              className="w-8 h-8 rounded bg-gray-100 border border-gray-200 text-gray-700 hover:bg-gray-200 disabled:opacity-50 flex items-center justify-center transition-colors"
             >
               +
             </button>

@@ -64,7 +64,7 @@ const CheckoutAuthPrompt = () => {
             </svg>
           </div>
           <div>
-            <h2 className="text-lg font-semibold text-white">Your Details</h2>
+            <h2 className="text-lg font-semibold text-gray-900">Your Details</h2>
             <p className="text-sm text-gray-500">Sign in to complete your order</p>
           </div>
         </div>
@@ -89,7 +89,7 @@ const CheckoutAuthPrompt = () => {
 
         <button
           onClick={() => setMode("email")}
-          className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-lg transition-colors text-white font-medium mb-3"
+          className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-lg transition-colors text-gray-700 font-medium mb-3"
           data-testid="checkout-email-option"
         >
           <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -128,7 +128,7 @@ const CheckoutAuthPrompt = () => {
             </svg>
           </div>
           <div>
-            <h2 className="text-lg font-semibold text-white">
+            <h2 className="text-lg font-semibold text-gray-900">
               {emailStep === "enter" && "Enter your email"}
               {emailStep === "login" && "Welcome back!"}
               {emailStep === "register" && "Create account"}
@@ -142,7 +142,7 @@ const CheckoutAuthPrompt = () => {
         </div>
         <button
           onClick={() => { setMode("prompt"); setEmailStep("enter"); setAuthError("") }}
-          className="text-gray-500 hover:text-white transition-colors p-1"
+          className="text-gray-500 hover:text-gray-900 transition-colors p-1"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -214,7 +214,7 @@ const CheckoutAuthPrompt = () => {
             <button
               type="button"
               onClick={() => setEmailStep("enter")}
-              className="flex-1 h-10 bg-gray-100 hover:bg-gray-200 text-white font-medium rounded-lg transition-colors"
+              className="flex-1 h-10 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-lg transition-colors"
             >
               Back
             </button>
@@ -250,7 +250,7 @@ const CheckoutAuthPrompt = () => {
             <button
               type="button"
               onClick={() => setEmailStep("enter")}
-              className="flex-1 h-10 bg-gray-100 hover:bg-gray-200 text-white font-medium rounded-lg transition-colors"
+              className="flex-1 h-10 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-lg transition-colors"
             >
               Back
             </button>

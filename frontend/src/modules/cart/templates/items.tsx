@@ -12,7 +12,7 @@ const ItemsTemplate = ({ cart }: ItemsTemplateProps) => {
     <div>
       <div className="pb-4 flex items-center gap-3">
         <span className="w-1 h-6 bg-accent-500 rounded-full"></span>
-        <Heading className="text-xl font-bold text-white">Items in Cart</Heading>
+        <Heading className="text-xl font-bold text-gray-900">Items in Cart</Heading>
         <span className="text-gray-500">({items?.length || 0} items)</span>
       </div>
       

@@ -27,13 +27,23 @@ export default async function StorePage(props: Params) {
   const searchParams = await props.searchParams;
   const { sortBy, page, q, brand } = searchParams
 
-  return (
-    <StoreTemplate
-      sortBy={sortBy}
-      page={page}
-      countryCode={params.countryCode}
-      searchQuery={q}
-      brand={brand}
-    />
-  )
+  try {
+    return (
+      <StoreTemplate
+        sortBy={sortBy}
+        page={page}
+        countryCode={params.countryCode}
+        searchQuery={q}
+        brand={brand}
+      />
+    )
+  } catch (e) {
+    console.error("StorePage render error:", e)
+    return (
+      <div className="py-12 content-container text-center">
+        <h1 className="text-2xl font-bold text-gray-800 mb-4">Store</h1>
+        <p className="text-gray-500">Loading products... Please refresh the page.</p>
+      </div>
+    )
+  }
 }
